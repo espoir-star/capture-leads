@@ -155,6 +155,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "claude-sage": {
+    slug: "claude-sage", resource: "claude-sage",
+    brevoListId: 30, brevoListName: "LM - Claude dans Sage",
+    vertical: "FINANCE", subsector: "EXPERTISE_COMPTABLE",
+    note: "Liste 30 et champs MG_*_30 créés et relus via API (npm run brevo:guide) le 30/11/2026. Post « J'ai connecté Claude à Sage » (experts-comptables, mot clé SAGE). Formulaire comme la saisie : entreprise obligatoire, sans horizon.",
+    sequence: "guide-claude-sage-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
 } as const satisfies Record<string, LeadMagnetConfig>;
 
 export type LeadMagnetSlug = keyof typeof LEAD_MAGNETS;

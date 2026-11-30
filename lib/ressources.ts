@@ -89,6 +89,24 @@ export const RESSOURCES: Record<string, Ressource> = {
     signature: "Espoir Mwami · Althoce",
     merci: { titre: "Votre ressource est dans votre boîte mail." },
   },
+  "claude-sage": {
+    slug: "claude-sage",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Une matinée de saisie par dossier, <accent>préparée en quelques minutes</accent> dans Sage.",
+    sousTitre:
+      "Pour les experts-comptables et leurs collaborateurs. Votre IA travaille directement dans Sage via le MCP Sage développé par Althoce, avec Claude, ChatGPT ou Copilot : la démo en live sur un vrai dossier, et les 10 prompts que j'utilise, de la lecture des pièces au contrôle de la TVA.",
+    resourceCard: {
+      titre: "L'IA dans Sage : la démo en live et les 10 prompts",
+      description: "Pièces, comptes de tiers, écritures, lettrage, balance et TVA, via le MCP Sage d'Althoce : la démo à réserver et les 10 prompts.",
+      meta: "Lecture estimée : 5 minutes",
+    },
+    pills: ["Démo en live, 100\u00a0% gratuite", "Claude, ChatGPT ou Copilot", "10 prompts prêts à copier", "Sage 100, Sage 300, Génération Experts"],
+    urlRessource: "/g/claude-sage",
+    style: "modal",
+    cta: "Recevoir les 10 prompts",
+    signature: "Espoir Mwami · Althoce",
+    merci: { titre: "Votre ressource est dans votre boîte mail." },
+  },
   /* ─────────────────────────────────────────────────────────────
    * Saisie des pièces comptables (post du 20/11/2026, lien sp1), experts-comptables.
    * Formulaire : entreprise obligatoire, sans horizon.
