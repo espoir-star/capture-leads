@@ -116,6 +116,14 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // Post « revue de dossier à partir du FEC » (experts-comptables, mot clé REVUE), date de publication à confirmer par Espoir.
     utm_content: "LI_EC_20261124_01",
   },
+  sg1: {
+    slug: "claude-sage",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "claude_sage",
+    // Post « J'ai connecté Claude à Sage » (experts-comptables, mot clé SAGE), pas encore publié au 30/11/2026 : date à confirmer par Espoir.
+    utm_content: "LI_EC_20261201_01",
+  },
   cl1: {
     slug: "10-prompts-cloture-exercice",
     utm_source: "linkedin",

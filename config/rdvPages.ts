@@ -140,6 +140,11 @@ export const PRE_AUDIT_BOOKING_URL = "https://calendar.app.google/JmhxjFqk2kybuF
 export const PRE_AUDIT_BOOKING_EMBED =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3fJwV7FRh514CDPeI7xaMilYOxLNenoXdF9ZNlL4NRkEUuO5fK3TUzHRcdNsf4A3IwA8Xx0Xbl?gv=true&hl=fr";
 
+/** Agenda « Connecteurs IA MCP - By Althoce » (le même que althoce.com/connecteurs) : démo des connecteurs, 30 min, Google Meet. */
+export const DEMO_CONNECTEURS_BOOKING_URL = "https://calendar.app.google/m6thfjDsXzEqKdkKA";
+export const DEMO_CONNECTEURS_BOOKING_EMBED =
+  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1V23SISY0aSuyhcnrP4bc_sW4fiTlVVr4FmYIMIGcBSEmD5RiEkyMrrO4YWE9SY_-YTHJxE6I_?gv=true&hl=fr";
+
 export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
   "audit-connecteurs": {
     slug: "audit-connecteurs",
@@ -153,9 +158,8 @@ export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
     ctaLabel: "Réserver ma démo gratuite",
     booking: {
       // Agenda « Connecteurs IA MCP - By Althoce » (le même que althoce.com/connecteurs) : 30 min, Google Meet.
-      url: "https://calendar.app.google/m6thfjDsXzEqKdkKA",
-      embedUrl:
-        "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1V23SISY0aSuyhcnrP4bc_sW4fiTlVVr4FmYIMIGcBSEmD5RiEkyMrrO4YWE9SY_-YTHJxE6I_?gv=true&hl=fr",
+      url: DEMO_CONNECTEURS_BOOKING_URL,
+      embedUrl: DEMO_CONNECTEURS_BOOKING_EMBED,
       title: "Démo gratuite",
       durationMin: 30,
     },

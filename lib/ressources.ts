@@ -89,6 +89,24 @@ export const RESSOURCES: Record<string, Ressource> = {
     signature: "Espoir Mwami · Althoce",
     merci: { titre: "Votre ressource est dans votre boîte mail." },
   },
+  "claude-sage": {
+    slug: "claude-sage",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Une matinée de saisie par dossier, <accent>préparée en quelques minutes</accent> dans Sage.",
+    sousTitre:
+      "Pour les experts-comptables et leurs collaborateurs. Les 10 prompts que j'utilise dans Sage, de la lecture des pièces au contrôle de la TVA, et la démo sur un vrai dossier. Claude propose, vous validez.",
+    resourceCard: {
+      titre: "Claude dans Sage : les 10 prompts et la démo",
+      description: "Pièces, comptes de tiers, écritures, lettrage, balance et TVA : les 10 prompts, et la démo à réserver.",
+      meta: "Lecture estimée : 5 minutes",
+    },
+    pills: ["10 prompts prêts à copier", "Pièces, tiers, écritures, lettrage", "Sage 100, Sage 300, Génération Experts", "Démo 100 % gratuite"],
+    urlRessource: "/g/claude-sage",
+    style: "modal",
+    cta: "Recevoir les 10 prompts",
+    signature: "Espoir Mwami · Althoce",
+    merci: { titre: "Votre ressource est dans votre boîte mail." },
+  },
   /* ─────────────────────────────────────────────────────────────
    * Saisie des pièces comptables (post du 20/11/2026, lien sp1), experts-comptables.
    * Formulaire : entreprise obligatoire, sans horizon.
