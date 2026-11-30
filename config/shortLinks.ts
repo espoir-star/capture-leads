@@ -121,8 +121,8 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     utm_source: "linkedin",
     utm_medium: "organic",
     utm_campaign: "claude_sage",
-    // Post « J'ai connecté Claude à Sage » (experts-comptables, mot clé SAGE), pas encore publié au 30/11/2026 : date à confirmer par Espoir.
-    utm_content: "LI_EC_20261201_01",
+    // Post « J'ai connecté Claude à Sage » (experts-comptables, mot clé SAGE), publié par Espoir le 30/11/2026 vers 11 h.
+    utm_content: "LI_EC_20261130_01",
   },
   cl1: {
     slug: "10-prompts-cloture-exercice",

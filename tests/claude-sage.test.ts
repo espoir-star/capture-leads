@@ -73,7 +73,7 @@ test("Claude dans Sage : capture avec formulaire, liste 30, lien sg1, agenda de 
   assert.deepEqual(guideFormOptions(r.slug), { entrepriseRequise: true, sansHorizon: true });
   assert.equal(
     shortLinkTarget("sg1"),
-    "/r/claude-sage?utm_source=linkedin&utm_medium=organic&utm_campaign=claude_sage&utm_content=LI_EC_20261201_01"
+    "/r/claude-sage?utm_source=linkedin&utm_medium=organic&utm_campaign=claude_sage&utm_content=LI_EC_20261130_01"
   );
   // la démo du post : le même agenda que la page de démo des connecteurs
   assert.equal(getRdvPage("audit-connecteurs")?.booking.url, DEMO_CONNECTEURS_BOOKING_URL);
