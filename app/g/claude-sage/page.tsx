@@ -9,10 +9,11 @@ import { CLAUDE_SAGE as r } from "@/content/guides/claude-sage";
 import { DEMO_CONNECTEURS_BOOKING_EMBED, DEMO_CONNECTEURS_BOOKING_URL, ESPOIR } from "@/config/rdvPages";
 
 /**
- * Ressource « Claude dans Sage » (post « J'ai connecté Claude à Sage », mot clé SAGE), envoyée
- * par email après la page de capture /r/claude-sage. Même présentation que la fiche « Saisie des
- * pièces » : ce que Claude fait dans Sage, avant de commencer, les 10 prompts, et la démo promise
- * par le post, avec l'agenda de la démo des connecteurs sur la page même.
+ * Ressource « L'IA dans Sage » (post « J'ai connecté Claude à Sage », mot clé SAGE), envoyée par
+ * email après la page de capture /r/claude-sage. Objectif principal de la page : réserver la démo
+ * en live (consigne d'Espoir du 30/11/2026). Ordre : ce que l'IA fait dans le dossier via le MCP
+ * Sage d'Althoce, puis l'agenda de la démo, puis les IA compatibles, avant de commencer, les 10
+ * prompts, et un dernier rappel de la démo.
  */
 
 export const metadata: Metadata = {
@@ -53,6 +54,16 @@ function TextBlock({ text }: { text: string }) {
   return <pre className="whitespace-pre-wrap break-words rounded-xl border border-bordure bg-fond p-4 font-mono text-[12.5px] leading-relaxed text-texte">{text}</pre>;
 }
 
+/** Bouton principal de la page : la démo */
+function DemoButton() {
+  return (
+    <a href="#creneaux" className={primary}>
+      {r.ctaDemo}
+      <Icon name="arrowDown" size={14} />
+    </a>
+  );
+}
+
 export default function Page() {
   return (
     <main className="min-h-screen bg-fond text-texte antialiased">
@@ -69,12 +80,9 @@ export default function Page() {
           </h1>
           <p className="mt-6 max-w-[620px] text-[16px] leading-relaxed text-secondaire sm:text-[17px]">{r.subtitle}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#prompts" className={primary}>
+            <DemoButton />
+            <a href="#prompts" className={ghost}>
               Les 10 prompts
-              <Icon name="arrowDown" size={14} />
-            </a>
-            <a href="#creneaux" className={ghost}>
-              Réserver la démo gratuite
               <Icon name="arrowDown" size={14} />
             </a>
           </div>
@@ -88,8 +96,9 @@ export default function Page() {
           </ul>
         </div>
 
-        <Section id="sage" eyebrow="Dans Sage" title="Ce que Claude fait dans le dossier">
-          <ul className={`${card} divide-y divide-bordure`}>
+        <Section id="sage" eyebrow="Dans Sage" title="Ce que l'IA fait dans le dossier">
+          <p className="max-w-[620px] text-[14.5px] leading-relaxed text-secondaire">{r.capacitesIntro}</p>
+          <ul className={`${card} mt-6 divide-y divide-bordure`}>
             {r.capacites.map((c) => (
               <li key={c.title} className="flex gap-4 px-5 py-4 sm:px-6">
                 <span className={`${tile} mt-0.5`}><Icon name={c.icon} size={14} /></span>
@@ -100,10 +109,53 @@ export default function Page() {
               </li>
             ))}
           </ul>
-          <a href="#creneaux" className="mt-5 inline-flex items-center gap-2 text-[14px] font-medium text-accent hover:underline">
-            {r.capacitesCta}
-            <Icon name="arrowDown" size={14} />
-          </a>
+          <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
+            <DemoButton />
+            <p className="text-[13.5px] text-secondaire">{r.capacitesCta}, en 30 minutes.</p>
+          </div>
+        </Section>
+
+        <section id="creneaux" aria-labelledby="creneaux-titre" className="mt-20 scroll-mt-6 rounded-[18px] border border-accent/25 bg-accent/5 p-5 sm:p-8">
+          <div className="text-center">
+            <p className={`${label} text-accent`}>{r.demo.eyebrow}</p>
+            <h2 id="creneaux-titre" className="mt-3 text-[24px] font-semibold leading-[1.15] tracking-[-0.03em] text-balance sm:text-[28px]">
+              {r.demo.title}
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-secondaire">{r.demo.text}</p>
+            <div className="mt-5 flex items-center justify-center gap-3">
+              <Image src={ESPOIR.photo} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+              <p className="text-left text-[12.5px] leading-tight text-secondaire">
+                Avec <span className="font-medium text-texte">{ESPOIR.name}</span>
+                <br />
+                30 min · Google Meet · 100&nbsp;% gratuit
+              </p>
+            </div>
+          </div>
+          <ul className="mx-auto mt-6 grid max-w-[620px] gap-3 sm:grid-cols-2">
+            {r.demo.apports.map((a) => (
+              <li key={a.title} className="flex gap-3 rounded-xl border border-bordure bg-fond/60 px-4 py-3">
+                <span className={`${tile} mt-0.5`}><Icon name={a.icon} size={14} /></span>
+                <div className="min-w-0">
+                  <p className="text-[14px] font-semibold leading-snug">{a.title}</p>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-secondaire">{a.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6">
+            <BookingCalendar embedUrl={DEMO_CONNECTEURS_BOOKING_EMBED} url={DEMO_CONNECTEURS_BOOKING_URL} title="Démo gratuite" slug="demo-claude-sage" />
+          </div>
+        </section>
+
+        <Section id="ia" eyebrow="Votre IA" title="Avec Claude, ChatGPT ou Copilot">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {r.ias.map((i) => (
+              <div key={i.name} className={`${card} p-5`}>
+                <h3 className="text-[16px] font-semibold leading-snug">{i.name}</h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-secondaire">{i.text}</p>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <section id="avant" aria-labelledby="avant-titre" className="mt-16 scroll-mt-8">
@@ -152,24 +204,14 @@ export default function Page() {
           </p>
         </Section>
 
-        <section id="creneaux" aria-labelledby="creneaux-titre" className="mt-20 scroll-mt-6 rounded-[18px] border border-accent/25 bg-accent/5 p-5 sm:p-8">
-          <div className="text-center">
-            <p className={`${label} text-accent`}>{r.demo.eyebrow}</p>
-            <h2 id="creneaux-titre" className="mt-3 text-[24px] font-semibold leading-[1.15] tracking-[-0.03em] text-balance sm:text-[28px]">
-              {r.demo.title}
-            </h2>
-            <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-secondaire">{r.demo.text}</p>
-            <div className="mt-5 flex items-center justify-center gap-3">
-              <Image src={ESPOIR.photo} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
-              <p className="text-left text-[12.5px] leading-tight text-secondaire">
-                Avec <span className="font-medium text-texte">{ESPOIR.name}</span>
-                <br />
-                30 min · Google Meet · 100&nbsp;% gratuit
-              </p>
-            </div>
-          </div>
-          <div className="mt-6">
-            <BookingCalendar embedUrl={DEMO_CONNECTEURS_BOOKING_EMBED} url={DEMO_CONNECTEURS_BOOKING_URL} title="Démo gratuite" slug="demo-claude-sage" />
+        <section id="rappel" aria-labelledby="rappel-titre" className="mt-16 rounded-[18px] border border-accent/25 bg-accent/5 p-6 text-center sm:p-8">
+          <h2 id="rappel-titre" className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[24px]">{r.demo.rappelTitle}</h2>
+          <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-secondaire">{r.demo.rappelText}</p>
+          <div className="mt-5 flex justify-center">
+            <a href="#creneaux" className={primary}>
+              {r.ctaDemo}
+              <Icon name="arrowUpRight" size={14} />
+            </a>
           </div>
         </section>
 

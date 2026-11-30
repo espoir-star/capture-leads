@@ -14,6 +14,17 @@
  * personnalisés sont ouverts sur Free, Pro, Max, Team et Enterprise ; sur Team, seuls les
  * propriétaires les ajoutent, puis chacun s'y connecte ; Claude demande l'autorisation avant
  * d'utiliser un outil, « Allow always » seulement pour un outil de confiance.
+ * Copilot, ajouté à la demande d'Espoir le 30/11/2026 (« dis ce que l'IA fait, intègre aussi
+ * Copilot ») ; faits vérifiés le 30/11/2026 sur Microsoft Learn : un agent Copilot Studio se
+ * connecte à un serveur MCP existant (mcp-add-existing-server-to-agent), il se publie dans
+ * Microsoft 365 Copilot et Teams (publication-add-bot-to-microsoft-teams), l'usage professionnel
+ * de Copilot est couvert par le DPA et les Product Terms de Microsoft (enterprise-data-protection).
+ * La confirmation avant exécution d'un outil Copilot Studio est désactivée par défaut et la doc ne
+ * dit pas si elle existe pour les outils MCP : la page ne l'affirme pas, l'accord est porté par
+ * le réglage du connecteur à l'installation et par les prompts. ChatGPT : « les écritures
+ * demandent une confirmation par défaut », fait déjà publié sur /rdv/audit-connecteurs.
+ * Consigne d'Espoir du 30/11/2026 : préciser que ces actions passent par le MCP Sage développé
+ * par Althoce, et pousser à réserver la démo en live, objectif principal de la page.
  * Comptes du plan comptable général cités à titre de proposition (401, 411, 44551, 44562,
  * 44566, 44567, 44571, 471 à 475, classes 2, 6 et 7) : toujours « à valider ».
  */
@@ -34,13 +45,13 @@ export interface SagePrompt {
   prompt: string;
 }
 
-/** Ce que Claude fait dans Sage : les 5 lignes du post, dans l'ordre */
+/** Ce que l'IA fait dans Sage : les 5 lignes du post, dans l'ordre */
 const capacites: { icon: IconName; title: string; text: string }[] = [
-  { icon: "scanSearch", title: "Il lit les pièces du dossier", text: "Factures d'achat et de vente, notes de frais : tiers, date, HT, TVA, TTC, sans ressaisie." },
-  { icon: "users", title: "Il crée les comptes de tiers manquants", text: "Les fournisseurs et les clients absents du dossier, proposés avant les écritures." },
-  { icon: "receipt", title: "Il propose les écritures d'achat et de vente", text: "Équilibrées, avec les comptes déjà utilisés dans le dossier, chaque nouveau compte à valider." },
-  { icon: "arrowLeftRight", title: "Il lettre les clients et les fournisseurs", text: "Les règlements rapprochés des factures, les restes mis à part." },
-  { icon: "scale", title: "Il contrôle la balance et la TVA", text: "Soldes anormaux, comptes d'attente, TVA comptabilisée et TVA à déclarer, avant validation." },
+  { icon: "scanSearch", title: "Elle lit les pièces du dossier", text: "Factures d'achat et de vente, notes de frais : tiers, date, HT, TVA, TTC, sans ressaisie." },
+  { icon: "users", title: "Elle crée les comptes de tiers manquants", text: "Les fournisseurs et les clients absents du dossier, proposés avant les écritures." },
+  { icon: "receipt", title: "Elle propose les écritures d'achat et de vente", text: "Équilibrées, avec les comptes déjà utilisés dans le dossier, chaque nouveau compte à valider." },
+  { icon: "arrowLeftRight", title: "Elle lettre les clients et les fournisseurs", text: "Les règlements rapprochés des factures, les restes mis à part." },
+  { icon: "scale", title: "Elle contrôle la balance et la TVA", text: "Soldes anormaux, comptes d'attente, TVA comptabilisée et TVA à déclarer, avant validation." },
 ];
 
 /** Écrire dans Sage : toujours après l'accord explicite (post : « rien ne passe dans Sage sans ton accord ») */
@@ -177,38 +188,59 @@ ${EXCEL}`,
   },
 ];
 
+/** Les IA qui travaillent dans Sage avec le connecteur Althoce */
+const ias: { name: string; text: string }[] = [
+  { name: "Claude", text: "Le MCP Sage d'Althoce s'ajoute dans Claude. Sur Team ou Enterprise, un propriétaire de l'organisation l'ajoute d'abord, puis chacun s'y connecte." },
+  { name: "ChatGPT", text: "Le même MCP se branche sur ChatGPT, avec un compte Business ou Enterprise. Les écritures demandent une confirmation par défaut." },
+  { name: "Copilot", text: "Le MCP s'ajoute à un agent Copilot Studio, publié dans Microsoft 365 Copilot : vous l'utilisez depuis Copilot ou Teams." },
+];
+
 export const CLAUDE_SAGE = {
   slug: "claude-sage",
-  metaTitle: fr("Claude dans Sage : les 10 prompts et la démo sur un vrai dossier"),
+  metaTitle: fr("L'IA dans Sage : les 10 prompts et la démo sur un vrai dossier"),
   metaDescription: fr(
-    "Les 10 prompts pour faire travailler Claude dans Sage : pièces, comptes de tiers, écritures d'achat et de vente, lettrage, balance et TVA. Claude propose, vous validez."
+    "Votre IA travaille dans Sage via le MCP Sage développé par Althoce, avec Claude, ChatGPT ou Copilot : pièces, comptes de tiers, écritures, lettrage, balance et TVA. La démo en live et les 10 prompts."
   ),
-  eyebrow: "Ressource gratuite · Claude dans Sage",
+  eyebrow: "Ressource gratuite · L'IA dans Sage",
   /** <accent>…</accent> = mot mis en avant (bleu du site) */
   title: fr("Une matinée de saisie par dossier, <accent>préparée en quelques minutes</accent> dans Sage."),
   subtitle: fr(
-    "Claude travaille directement dans le dossier : pièces, comptes de tiers, écritures, lettrage, balance. Voici les 10 prompts que j'utilise dans Sage, et la démo sur un vrai dossier. Claude propose, vous validez."
+    "Via le MCP Sage développé par Althoce, votre IA travaille directement dans le dossier : pièces, comptes de tiers, écritures, lettrage, balance. Avec Claude, ChatGPT ou Copilot. Réservez la démo pour le voir en live sur un vrai dossier, et récupérez les 10 prompts que j'utilise."
   ),
-  promises: ["10 prompts prêts à copier", "La démo sur un vrai dossier", "Sage 100, Sage 300 et Sage Génération Experts"],
+  promises: ["Démo en live, 100 % gratuite", "Claude, ChatGPT ou Copilot", "10 prompts prêts à copier", "Sage 100, Sage 300 et Sage Génération Experts"].map(fr),
+  ctaDemo: "Réserver ma démo gratuite",
   capacites: capacites.map((c) => ({ ...c, title: fr(c.title), text: fr(c.text) })),
-  capacitesCta: fr("Le voir sur un vrai dossier : réservez la démo gratuite"),
+  capacitesIntro: fr("Ces actions passent par le MCP Sage développé par Althoce : il donne à votre IA l'accès au dossier, en lecture et en écriture. Sans lui, l'IA ne voit que des exports."),
+  capacitesCta: fr("Le voir en live sur un vrai dossier"),
+  ias: ias.map((i) => ({ name: i.name, text: fr(i.text) })),
   before: [
-    { icon: "plug" as IconName, title: "Le connecteur branché sur Sage", text: fr("Connecteur Althoce, en lecture et en écriture, installé avec vous. Ce n'est pas un connecteur officiel de Sage. Sur Claude Team ou Enterprise, un propriétaire de l'organisation l'ajoute d'abord, puis chacun s'y connecte.") },
-    { icon: "shieldCheck" as IconName, title: "Un compte IA professionnel", text: fr("Les dossiers contiennent des données de vos clients : Claude Team ou Enterprise, ChatGPT Business ou Enterprise, avec un accord de traitement des données.") },
-    { icon: "userCheck" as IconName, title: "Votre accord à chaque écriture", text: fr("Claude demande votre autorisation avant d'utiliser un outil du connecteur. Pour les outils qui écrivent dans Sage, ne l'autorisez pas une fois pour toutes : validez à chaque fois.") },
-    { icon: "download" as IconName, title: fr("Pas encore de connecteur ?"), text: fr("Les prompts marchent aussi sur un export de Sage (balance, grand livre, pièces en PDF) : l'IA vous rend un fichier Excel, que vous reprenez ou importez vous-même.") },
+    { icon: "plug" as IconName, title: "Le MCP Sage d'Althoce", text: fr("Développé par Althoce, en lecture et en écriture, installé avec vous, pour Claude, ChatGPT ou Copilot. Ce n'est pas un connecteur officiel de Sage.") },
+    { icon: "shieldCheck" as IconName, title: "Un compte IA professionnel", text: fr("Les dossiers contiennent des données de vos clients : Claude Team ou Enterprise, ChatGPT Business ou Enterprise, ou Copilot avec votre compte Microsoft professionnel, avec un accord de traitement des données.") },
+    { icon: "userCheck" as IconName, title: "Votre accord à chaque écriture", text: fr("À l'installation, le MCP Sage est réglé pour demander votre accord avant d'écrire dans Sage, quelle que soit l'IA. Ne l'autorisez pas une fois pour toutes : validez à chaque fois.") },
+    { icon: "download" as IconName, title: fr("Pas encore le MCP Sage ?"), text: fr("Les prompts marchent aussi sur un export de Sage (balance, grand livre, pièces en PDF) : l'IA vous rend un fichier Excel, que vous reprenez ou importez vous-même. Pour qu'elle travaille directement dans Sage, réservez la démo.") },
   ],
   prompts: prompts.map((p) => ({ ...p, title: fr(p.title), result: fr(p.result), prompt: fr(p.prompt) })),
-  promptsNote: fr("Dans la même conversation, dans l'ordre : on fait le point (01), on lit et on propose (02 à 05), vous validez, on enregistre (06), puis le lettrage et les contrôles (07 à 10). Pour Claude, ChatGPT ou une autre IA."),
-  guarantee: fr("Claude propose, vous validez : rien ne passe dans Sage sans votre accord."),
+  promptsNote: fr("Dans la même conversation, dans l'ordre : on fait le point (01), on lit et on propose (02 à 05), vous validez, on enregistre (06), puis le lettrage et les contrôles (07 à 10). Pour Claude, ChatGPT, Copilot ou une autre IA."),
+  guarantee: fr("Votre IA propose, vous validez : rien ne passe dans Sage sans votre accord."),
   demo: {
-    eyebrow: "La démo · 100 % gratuit",
-    title: fr("Claude dans Sage, sur un vrai dossier"),
-    text: fr("30 minutes en visio : vous voyez Claude lire les pièces, proposer les écritures et lettrer dans Sage, et vous savez ce qu'il peut prendre en charge dans vos dossiers. Sans engagement."),
+    eyebrow: fr("Démo en live · 100 % gratuit"),
+    title: fr("Voyez votre IA travailler dans Sage, en live"),
+    text: fr("30 minutes en visio, sur un vrai dossier : l'IA lit les pièces, crée les tiers, propose les écritures et lettre dans Sage, via le MCP Sage d'Althoce. Sans engagement."),
+    apports: [
+      { icon: "plug" as IconName, title: fr("Les 5 actions en direct"), text: fr("Pièces, tiers, écritures, lettrage, contrôles : dans un dossier Sage, sous vos yeux.") },
+      { icon: "listChecks" as IconName, title: fr("Ce que votre Sage permet"), text: fr("Sage 100, Sage 300 ou Sage Génération Experts : ce que l'IA peut lire et écrire chez vous.") },
+      { icon: "route" as IconName, title: fr("Les tâches à confier en premier"), text: fr("Et le temps gagné sur chacune.") },
+      { icon: "userCheck" as IconName, title: fr("Le bon compte IA"), text: fr("Claude, ChatGPT ou Copilot, pour traiter des données clients.") },
+    ],
+    rappelTitle: fr("Le voir en live sur un vrai dossier ?"),
+    rappelText: fr("30 minutes pour voir le MCP Sage d'Althoce à l'œuvre, et savoir ce que votre IA peut prendre en charge dans vos dossiers."),
   },
   sources: [
     { label: "Centre d'aide Claude : Getting started with custom connectors", href: "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" },
     { label: "Centre d'aide Claude : addendum de traitement des données", href: "https://support.claude.com/fr/articles/7996862-comment-puis-je-consulter-et-signer-votre-addendum-de-traitement-des-donnees-dpa" },
+    { label: "Microsoft Learn : connecter un agent Copilot Studio à un serveur MCP", href: "https://learn.microsoft.com/fr-fr/microsoft-copilot-studio/mcp-add-existing-server-to-agent" },
+    { label: "Microsoft Learn : publier un agent dans Microsoft 365 Copilot", href: "https://learn.microsoft.com/fr-fr/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams" },
+    { label: "Microsoft Learn : protection des données en entreprise dans Copilot", href: "https://learn.microsoft.com/fr-fr/copilot/microsoft-365/enterprise-data-protection" },
   ],
   verifiedOn: "30/11/2026",
   author: "Espoir Mwami",

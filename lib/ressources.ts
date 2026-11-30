@@ -94,13 +94,13 @@ export const RESSOURCES: Record<string, Ressource> = {
     badge: "RESSOURCE GRATUITE",
     titre: "Une matinée de saisie par dossier, <accent>préparée en quelques minutes</accent> dans Sage.",
     sousTitre:
-      "Pour les experts-comptables et leurs collaborateurs. Les 10 prompts que j'utilise dans Sage, de la lecture des pièces au contrôle de la TVA, et la démo sur un vrai dossier. Claude propose, vous validez.",
+      "Pour les experts-comptables et leurs collaborateurs. Votre IA travaille directement dans Sage via le MCP Sage développé par Althoce, avec Claude, ChatGPT ou Copilot : la démo en live sur un vrai dossier, et les 10 prompts que j'utilise, de la lecture des pièces au contrôle de la TVA.",
     resourceCard: {
-      titre: "Claude dans Sage : les 10 prompts et la démo",
-      description: "Pièces, comptes de tiers, écritures, lettrage, balance et TVA : les 10 prompts, et la démo à réserver.",
+      titre: "L'IA dans Sage : la démo en live et les 10 prompts",
+      description: "Pièces, comptes de tiers, écritures, lettrage, balance et TVA, via le MCP Sage d'Althoce : la démo à réserver et les 10 prompts.",
       meta: "Lecture estimée : 5 minutes",
     },
-    pills: ["10 prompts prêts à copier", "Pièces, tiers, écritures, lettrage", "Sage 100, Sage 300, Génération Experts", "Démo 100 % gratuite"],
+    pills: ["Démo en live, 100\u00a0% gratuite", "Claude, ChatGPT ou Copilot", "10 prompts prêts à copier", "Sage 100, Sage 300, Génération Experts"],
     urlRessource: "/g/claude-sage",
     style: "modal",
     cta: "Recevoir les 10 prompts",
