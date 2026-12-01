@@ -15,6 +15,7 @@ function texts(): string[] {
     ...r.families.flatMap((f): string[] => ("note" in f && f.note ? [f.label, f.note] : [f.label])),
     ...r.prompts.flatMap((p) => [p.title, p.result, p.prompt]),
     r.guarantee,
+    r.automatisation.title, r.automatisation.text, ...r.automatisation.etapes.flatMap((e) => [e.title, e.text]), r.automatisation.humain,
   ];
 }
 
@@ -80,4 +81,21 @@ test("Appels d'offres : capture avec formulaire, liste 31, séquence dédiée, l
   for (const id of ["avant", "prompts", "creneaux"]) assert.match(page, new RegExp(`id="${id}"`), id);
   // Le même agenda que le PS du post (pré-audit)
   assert.match(page, /<BookingCalendar embedUrl=\{PRE_AUDIT_BOOKING_EMBED\}/);
+});
+
+test("Appels d'offres : la préparation 100 % automatisée pousse au rendez-vous, hors segmentation finance", () => {
+  // Espoir, 01/12 : aller plus loin avec une préparation 100 % automatisée, puis réserver
+  assert.match(r.automatisation.title, /100\u00a0% automatisée/);
+  assert.equal(r.automatisation.etapes.length, 4);
+  assert.match(r.automatisation.humain, /décider, relire et signer/);
+  assert.ok(r.sources.some((s) => s.href.endsWith("LEGIARTI000053222317")), "R2132-2 en source");
+  const page = readFileSync(`app/g/${r.slug}/page.tsx`, "utf8");
+  const order = ['id="prompts"', 'id="automatiser"', 'href="#creneaux" className={primary}', 'id="creneaux"'].map((k) => page.indexOf(k));
+  assert.ok(order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1])), String(order));
+  assert.match(getRessource(r.slug)?.merci?.ctaTitre ?? "", /appels d'offres se préparaient tout seuls/);
+  assert.match(getRessource(r.slug)?.merci?.ctaTexte ?? "", /100\u00a0%/);
+  // Public généraliste : jamais rangé dans la finance (segments NEWSLETTER — FINANCE et suivants)
+  const lm = getLeadMagnet(r.slug);
+  assert.equal(lm?.vertical, "GENERAL");
+  assert.equal(lm?.subsector, null);
 });

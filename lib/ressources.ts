@@ -127,7 +127,13 @@ export const RESSOURCES: Record<string, Ressource> = {
     style: "modal",
     cta: "Recevoir les 10 prompts",
     signature: "Espoir Mwami · Althoce",
-    merci: { titre: "Votre ressource est dans votre boîte mail." },
+    // Espoir, 01/12 : pousser au rendez-vous avec la préparation 100 % automatisée
+    merci: {
+      titre: "Votre ressource est dans votre boîte mail.",
+      ctaTitre: "Et si vos appels d'offres se préparaient tout seuls\u00a0?",
+      ctaTexte:
+        "30 minutes pour voir comment automatiser à 100\u00a0% la préparation de vos réponses, de la veille au contrôle final. Vous gardez la décision et la signature. Sans engagement.",
+    },
   },
   /* ─────────────────────────────────────────────────────────────
    * Saisie des pièces comptables (post du 20/11/2026, lien sp1), experts-comptables.

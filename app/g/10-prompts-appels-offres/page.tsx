@@ -155,14 +155,46 @@ export default function Page() {
           </p>
         </Section>
 
+        <section id="automatiser" aria-labelledby="automatiser-titre" className={`${card} mt-20 scroll-mt-8 p-6 sm:p-8`}>
+          <p className={`${label} text-accent`}>{r.automatisation.eyebrow}</p>
+          <h2 id="automatiser-titre" className="mt-3 text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] text-balance sm:text-[28px]">
+            <Accent brut={r.automatisation.title} />
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-secondaire">{r.automatisation.text}</p>
+          <ol className="mt-7 grid gap-3 sm:grid-cols-2">
+            {r.automatisation.etapes.map((e, i) => (
+              <li key={e.title} className="flex gap-3 rounded-xl border border-bordure bg-fond p-4">
+                <span className={tile}><Icon name={e.icon} size={14} /></span>
+                <div className="min-w-0">
+                  <p className="text-[14.5px] font-semibold leading-snug">
+                    <span className="mr-1.5 tabular-nums text-discret">{i + 1}.</span>
+                    {e.title}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-secondaire">{e.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 flex items-start gap-2.5 text-[15px] font-medium leading-relaxed">
+            <Icon name="userCheck" size={16} className="mt-[3px] shrink-0 text-accent" />
+            {r.automatisation.humain}
+          </p>
+          <div className="mt-6">
+            <a href="#creneaux" className={primary}>
+              {r.automatisation.cta}
+              <Icon name="arrowDown" size={14} />
+            </a>
+          </div>
+        </section>
+
         <section id="creneaux" aria-labelledby="creneaux-titre" className="mt-20 scroll-mt-6 rounded-[18px] border border-accent/25 bg-accent/5 p-5 sm:p-8">
           <div className="text-center">
             <p className={`${label} text-accent`}>Pré-audit · 100&nbsp;% gratuit</p>
             <h2 id="creneaux-titre" className="mt-3 text-[24px] font-semibold leading-[1.15] tracking-[-0.03em] text-balance sm:text-[28px]">
-              Mettre l&apos;IA au travail dans votre entreprise&nbsp;?
+              Automatiser vos appels d&apos;offres&nbsp;?
             </h2>
             <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-secondaire">
-              30 minutes pour regarder vos appels d&apos;offres et vos tâches répétitives, et voir ce que l&apos;IA peut prendre en charge, ou comment former vos équipes. Sans engagement.
+              30 minutes pour regarder comment vous répondez aujourd&apos;hui et voir ce qui peut tourner tout seul, de la veille au contrôle final. Sans engagement.
             </p>
             <div className="mt-5 flex items-center justify-center gap-3">
               <Image src={ESPOIR.photo} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />

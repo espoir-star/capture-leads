@@ -14,7 +14,8 @@
  * - R2132-6 : en procédure formalisée, les renseignements complémentaires demandés en temps utile
  *   sont envoyés au plus tard six jours avant la date limite de réception des offres (quatre en
  *   cas d'urgence) ;
- * - R2143-4 : l'acheteur accepte une candidature présentée sous la forme du DUME.
+ * - R2143-4 : l'acheteur accepte une candidature présentée sous la forme du DUME ;
+ * - R2132-2 : documents de la consultation mis gratuitement à disposition (bloc « 100 % automatisée »).
  * Aucun autre fait daté ni chiffré : les seuils, délais et marges restent entre [crochets].
  */
 import type { IconName } from "@/components/icons/lucide";
@@ -234,8 +235,31 @@ export const PROMPTS_APPELS_OFFRES = {
   prompts: prompts.map((p) => ({ ...p, title: fr(p.title), result: fr(p.result), prompt: fr(p.prompt) })),
   /** Garantie, reprise du post : l'IA prépare, l'entreprise décide et signe */
   guarantee: fr("L'IA lit, structure et prépare. Elle ne connaît ni vos prix, ni vos équipes, ni vos chantiers : le mémoire qui gagne reste le vôtre. Vous relisez, vous ajustez, vous signez."),
+  /**
+   * Demande d'Espoir du 01/12/2026 : pousser au rendez-vous en montrant qu'on peut aller plus loin,
+   * une préparation 100 % automatisée. L'entreprise garde la décision, la relecture et la signature
+   * (promesse du post). R2132-2 (version en vigueur depuis le 01/04/2026, lue le 01/12/2026) : les
+   * documents de la consultation sont mis gratuitement à disposition, sur le profil d'acheteur pour
+   * les marchés d'au moins 60 000 € HT avec avis publié : leur récupération est automatisable.
+   */
+  automatisation: {
+    eyebrow: "Aller plus loin",
+    title: fr("Vos appels d'offres préparés de manière <accent>100 % automatisée</accent>"),
+    text: fr(
+      "Ces 10 prompts, vous les lancez un par un. On peut aller plus loin : un agent IA, installé chez vous, qui fait tout le travail de préparation, de bout en bout, sans que vous ayez à lancer quoi que ce soit."
+    ),
+    etapes: [
+      { icon: "scanSearch", title: "Il repère les marchés pour vous", text: fr("Chaque jour, les nouveaux avis qui correspondent à votre activité, à votre zone et à votre taille.") },
+      { icon: "folderCheck", title: "Il lit le DCE et vous donne son avis", text: fr("La synthèse, la grille de notation, les clauses à risque et sa recommandation : on y va ou pas.") },
+      { icon: "messageSquareText", title: "Il prépare la réponse", text: fr("La matrice des exigences, le plan et le premier jet du mémoire, à partir de vos références et de vos anciens mémoires.") },
+      { icon: "listChecks", title: "Il contrôle avant le dépôt", text: fr("Chaque exigence a sa réponse, le mémoire colle à l'offre financière, aucune pièce ne manque.") },
+    ] satisfies readonly { icon: IconName; title: string; text: string }[],
+    humain: fr("Vous n'intervenez que pour décider, relire et signer."),
+    cta: "Réserver mon pré-audit gratuit",
+  },
   sources: [
     { label: "Code de la commande publique, article R2132-6", href: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037730727" },
+    { label: "article R2132-2 (DCE mis à disposition gratuitement)", href: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053222317" },
     { label: "article R2143-4 (DUME)", href: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037730617" },
   ],
   verifiedOn: "01/12/2026",
