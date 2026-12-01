@@ -6,11 +6,13 @@ import BookingCalendar from "@/components/BookingCalendar";
 import OppositionNotice from "@/components/OppositionNotice";
 import DeliveryStatus from "@/components/DeliveryStatus";
 import GuideLink from "@/components/GuideLink";
-import { ESPOIR, PRE_AUDIT_BOOKING_EMBED, PRE_AUDIT_BOOKING_URL } from "@/config/rdvPages";
+import { ESPOIR, MERCI_AGENDAS } from "@/config/rdvPages";
 
 /**
  * Page merci de toutes les pages de capture.
  * - Action principale : l'agenda du pré-audit gratuit, affiché ouvert (choix d'Espoir du 18/11/2026).
+ *   Une ressource qui promet une démo (Sage) ouvre l'agenda de la démo des connecteurs
+ *   (merci.agenda, choix d'Espoir du 01/12/2026).
  * - Le guide part par email. Un bouton bleu de secours, SOUS l'agenda, l'ouvre directement
  *   (choix d'Espoir du 27/11/2026) : dans les cabinets, l'email finit parfois en quarantaine
  *   (Microsoft 365, Mimecast). Ce bouton ne doit jamais passer au-dessus de l'agenda.
@@ -34,6 +36,7 @@ export default async function PageMerci({ params }: Props) {
   const r = getRessource(slug);
   if (!r) notFound();
 
+  const agenda = MERCI_AGENDAS[r.merci?.agenda ?? "pre-audit"];
   const ctaTitre = r.merci?.ctaTitre ?? "Souhaitez-vous l'appliquer à votre situation ?";
   const ctaTexte =
     r.merci?.ctaTexte !== undefined
@@ -69,10 +72,10 @@ export default async function PageMerci({ params }: Props) {
           <OppositionNotice slug={r.slug} />
         </div>
 
-        {/* Conversion : le pré-audit, agenda ouvert sur la page */}
+        {/* Conversion : le pré-audit (ou la démo promise par la ressource), agenda ouvert sur la page */}
         <section id="creneaux" aria-labelledby="creneaux-titre" className="mt-12 rounded-[18px] border border-accent/25 bg-accent/5 p-5 sm:p-8">
           <div className="text-center">
-            <p className="text-xs font-semibold tracking-widest text-accent">PRÉ-AUDIT · 100 % GRATUIT</p>
+            <p className="text-xs font-semibold tracking-widest text-accent">{agenda.eyebrow}</p>
             <h2 id="creneaux-titre" className="mt-3 font-display text-xl sm:text-2xl font-semibold text-balance">{ctaTitre}</h2>
             {ctaTexte && (
               <p className="mx-auto mt-3 max-w-md text-sm text-secondaire leading-relaxed">{ctaTexte}</p>
@@ -87,7 +90,7 @@ export default async function PageMerci({ params }: Props) {
             </div>
           </div>
           <div className="mt-6">
-            <BookingCalendar embedUrl={PRE_AUDIT_BOOKING_EMBED} url={PRE_AUDIT_BOOKING_URL} title="Pré-audit IA offert" slug="pre-audit-merci" />
+            <BookingCalendar embedUrl={agenda.embedUrl} url={agenda.url} title={agenda.title} slug={agenda.slug} />
           </div>
         </section>
 
