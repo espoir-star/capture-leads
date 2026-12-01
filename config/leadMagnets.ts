@@ -28,6 +28,12 @@ export interface LeadMagnetConfig {
   sequence: SequenceId;
   legacy: LegacyAutomation;
   form?: GuideFormOptions;
+  /**
+   * Public professionnel sans verticale métier (GENERAL) : la capture compte quand même comme
+   * une capture B2B informée (mention et opposition sur le formulaire, entreprise demandée),
+   * donc B2B_ELIGIBLE et relance J+2. Sans cette option, une capture GENERAL reste TO_REVIEW.
+   */
+  captureB2b?: boolean;
 }
 
 export const LEAD_MAGNETS = {
@@ -172,6 +178,8 @@ export const LEAD_MAGNETS = {
     sequence: "guide-appels-offres-v1",
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
+    // Espoir, 01/12/2026 : ces inscrits reçoivent la relance J+2 (B2B_ELIGIBLE), sans entrer dans les segments finance.
+    captureB2b: true,
   },
 } as const satisfies Record<string, LeadMagnetConfig>;
 

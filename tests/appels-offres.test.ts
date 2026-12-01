@@ -6,6 +6,12 @@ import { getLeadMagnet, guideFormOptions } from "@/config/leadMagnets";
 import { getRessource } from "@/lib/ressources";
 import { OPEN_READERS, shortLinkTarget } from "@/config/shortLinks";
 import { SEQUENCES } from "@/config/sequences";
+import { LEAD_MAGNETS } from "@/config/leadMagnets";
+import { buildContactUpdate, type CaptureData } from "@/lib/lead/contactUpdate";
+import { marketingStatusForCapture } from "@/lib/marketing/status";
+import { decideStep } from "@/lib/sequences/plan";
+import { checkPhone } from "@/lib/data-quality/phone";
+import type { BrevoContact } from "@/lib/brevo/api";
 
 /** Tous les textes affichés ou copiés depuis la ressource */
 function texts(): string[] {
@@ -98,4 +104,31 @@ test("Appels d'offres : la préparation 100 % automatisée pousse au rendez-vous
   const lm = getLeadMagnet(r.slug);
   assert.equal(lm?.vertical, "GENERAL");
   assert.equal(lm?.subsector, null);
+});
+
+test("Appels d'offres : capture professionnelle généraliste, B2B éligible, la relance J+2 part", () => {
+  const source = LEAD_MAGNETS["10-prompts-appels-offres"];
+  assert.equal(source.captureB2b, true);
+  const capture = (over: Partial<CaptureData> = {}): CaptureData => ({
+    prenom: "Paul", nom: "Durand", entreprise: "Durand BTP", besoin: "AUTOMATISER_PROCESS", marketingOpposition: false,
+    phone: checkPhone("06 45 87 12 39", "FR"),
+    attribution: { utm_source: "linkedin", utm_medium: "organic", utm_campaign: "10_prompts_appels_offres", utm_content: "LI_GEN_20261201_01", landing_page: `/r/${r.slug}` },
+    source, now: new Date("2026-12-01T15:00:00Z"), ...over,
+  });
+  const u = buildContactUpdate(null, capture());
+  assert.equal(u.attributes.VERTICAL, "GENERAL");
+  assert.equal(u.attributes.SUBSECTOR, undefined);
+  assert.equal(u.marketingStatus, "B2B_ELIGIBLE");
+  const inscrit = { id: 7, email: "paul@durand-btp.fr", emailBlacklisted: false, listIds: [], attributes: { ...u.attributes, EMAIL_STATUS: "VALID" } } as BrevoContact;
+  assert.deepEqual(decideStep(inscrit, { category: "marketing" }), { send: true }, "relance J+2");
+  // Un expert-comptable déjà classé en finance le reste
+  const ec = { id: 8, email: "a@cabinet.fr", emailBlacklisted: false, listIds: [], attributes: { VERTICAL: "FINANCE", SUBSECTOR: "EXPERTISE_COMPTABLE", MARKETING_STATUS: "B2B_ELIGIBLE" } } as BrevoContact;
+  assert.equal(buildContactUpdate(ec, capture()).attributes.VERTICAL, undefined);
+  // Les oppositions et anciens refus restent prioritaires
+  assert.equal(buildContactUpdate(null, capture({ marketingOpposition: true })).marketingStatus, "OPPOSED");
+  const refus = { id: 9, email: "b@x.fr", emailBlacklisted: false, listIds: [], attributes: { OPT_IN: false } } as BrevoContact;
+  assert.equal(marketingStatusForCapture(refus, { explicitOpposition: false, vertical: "GENERAL", captureB2b: true }), "TO_REVIEW");
+  // Les autres guides généralistes ne changent pas
+  assert.equal(marketingStatusForCapture(null, { explicitOpposition: false, vertical: "GENERAL" }), "TO_REVIEW");
+  assert.equal("captureB2b" in LEAD_MAGNETS["claude-en-reunion"], false);
 });

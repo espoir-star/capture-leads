@@ -41,7 +41,7 @@ import { marketingStatusForCapture, type MarketingStatus } from "@/lib/marketing
 /** Ce qu'il faut savoir d'une source de capture (lead magnet ou webinar) */
 export type CaptureSource = Pick<
   LeadMagnetConfig,
-  "slug" | "resource" | "brevoListId" | "vertical" | "subsector"
+  "slug" | "resource" | "brevoListId" | "vertical" | "subsector" | "captureB2b"
 >;
 
 export interface CaptureData {
@@ -112,6 +112,7 @@ export function buildContactUpdate(existing: BrevoContact | null, data: CaptureD
   const marketingStatus = marketingStatusForCapture(existing, {
     explicitOpposition: data.marketingOpposition,
     vertical: data.source.vertical,
+    captureB2b: data.source.captureB2b === true,
   });
   if (String(ex.MARKETING_STATUS ?? "") !== marketingStatus) a.MARKETING_STATUS = marketingStatus;
   setIfEmpty("MARKETING_OPTOUT_TOKEN", data.marketingOptoutToken);
