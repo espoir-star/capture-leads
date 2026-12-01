@@ -124,6 +124,14 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // Post « J'ai connecté Claude à Sage » (experts-comptables, mot clé SAGE), publié par Espoir le 30/11/2026 vers 11 h.
     utm_content: "LI_EC_20261130_01",
   },
+  ao1: {
+    slug: "10-prompts-appels-offres",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "10_prompts_appels_offres",
+    // Post « Lire un DCE de 300 pages prenait deux jours » (PME, BE, BTP, ESN ; mot clé APPEL D'OFFRES), publié par Espoir le 01/12/2026 vers 12 h.
+    utm_content: "LI_GEN_20261201_01",
+  },
   cl1: {
     slug: "10-prompts-cloture-exercice",
     utm_source: "linkedin",

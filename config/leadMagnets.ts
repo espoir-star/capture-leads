@@ -164,6 +164,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "10-prompts-appels-offres": {
+    slug: "10-prompts-appels-offres", resource: "10-prompts-appels-offres",
+    brevoListId: 31, brevoListName: "LM - 10 prompts appels d'offres",
+    vertical: "GENERAL", subsector: null,
+    note: "Liste 31 et champs MG_*_31 créés et relus via API (npm run brevo:guide) le 01/12/2026. Post du 01/12 pour les dirigeants de PME, bureaux d'études, BTP et ESN qui répondent aux marchés publics : sans cible métier de la taxonomie (comme Claude en réunion). Formulaire comme Sage : entreprise obligatoire, sans horizon.",
+    sequence: "guide-appels-offres-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
 } as const satisfies Record<string, LeadMagnetConfig>;
 
 export type LeadMagnetSlug = keyof typeof LEAD_MAGNETS;

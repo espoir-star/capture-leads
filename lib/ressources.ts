@@ -108,6 +108,28 @@ export const RESSOURCES: Record<string, Ressource> = {
     merci: { titre: "Votre ressource est dans votre boîte mail." },
   },
   /* ─────────────────────────────────────────────────────────────
+   * 10 prompts pour les appels d'offres (post du 01/12/2026, lien ao1), PME, BE, BTP, ESN.
+   * Formulaire : entreprise obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "10-prompts-appels-offres": {
+    slug: "10-prompts-appels-offres",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Un DCE de 300 pages, <accent>la synthèse en 10 minutes.</accent>",
+    sousTitre:
+      "Pour les dirigeants de PME, bureaux d'études, entreprises du BTP et ESN qui répondent aux marchés publics. Les 10 prompts que j'utilise, du DCE au contrôle final : analyser le dossier, préparer la réponse, contrôler avant l'envoi.",
+    resourceCard: {
+      titre: "10 prompts pour répondre aux appels d'offres",
+      description: "Synthèse du DCE, clauses à risque, exigences du CCTP, mémoire technique et contrôles avant l'envoi.",
+      meta: "Lecture estimée : 5 minutes",
+    },
+    pills: ["10 prompts prêts à copier", "Du DCE au dépôt", "Claude, ChatGPT ou une autre IA", "Pré-audit 100\u00a0% gratuit"],
+    urlRessource: "/g/10-prompts-appels-offres",
+    style: "modal",
+    cta: "Recevoir les 10 prompts",
+    signature: "Espoir Mwami · Althoce",
+    merci: { titre: "Votre ressource est dans votre boîte mail." },
+  },
+  /* ─────────────────────────────────────────────────────────────
    * Saisie des pièces comptables (post du 20/11/2026, lien sp1), experts-comptables.
    * Formulaire : entreprise obligatoire, sans horizon.
    * ──────────────────────────────────────────────────────────── */

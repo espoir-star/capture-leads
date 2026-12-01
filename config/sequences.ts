@@ -47,6 +47,7 @@ export const SEQUENCES = {
   "guide-saisie-pieces-v1": genericGuide("guide-saisie-pieces-v1", "Saisie des pièces comptables"),
   "guide-revue-fec-v1": genericGuide("guide-revue-fec-v1", "Revue de dossier à partir du FEC"),
   "guide-claude-sage-v1": genericGuide("guide-claude-sage-v1", "L'IA dans Sage"),
+  "guide-appels-offres-v1": genericGuide("guide-appels-offres-v1", "10 prompts pour les appels d'offres"),
   "guide-claude-meta-ads-v1": genericGuide("guide-claude-meta-ads-v1", "Claude × Meta Ads"),
   "guide-copilot-8-cas-v1": genericGuide("guide-copilot-8-cas-v1", "Copilot : 8 cas d'usage"),
   "guide-claude-droit-v1": genericGuide("guide-claude-droit-v1", "Claude pour le droit"),
