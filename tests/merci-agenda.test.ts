@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { PRE_AUDIT_BOOKING_EMBED, PRE_AUDIT_BOOKING_URL, getRdvPage } from "@/config/rdvPages";
+import { DEMO_CONNECTEURS_BOOKING_EMBED, DEMO_CONNECTEURS_BOOKING_URL, MERCI_AGENDAS, PRE_AUDIT_BOOKING_EMBED, PRE_AUDIT_BOOKING_URL, getRdvPage } from "@/config/rdvPages";
+import { RESSOURCES, getRessource } from "@/lib/ressources";
 import { CTA_URL } from "@/lib/sequences/links";
 
 /** Code sans commentaires : seuls les textes affichés et les composants comptent. */
@@ -9,11 +10,37 @@ const code = (path: string) => readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\
 const page = code("app/r/[slug]/merci/page.tsx");
 const status = code("components/DeliveryStatus.tsx");
 
-test("page merci : agenda du pré-audit affiché ouvert (Espoir, 18/11)", () => {
-  assert.match(page, /<BookingCalendar embedUrl=\{PRE_AUDIT_BOOKING_EMBED\}/);
+test("page merci : agenda du pré-audit affiché ouvert par défaut (Espoir, 18/11)", () => {
+  assert.match(page, /const agenda = MERCI_AGENDAS\[r\.merci\?\.agenda \?\? "pre-audit"\]/);
+  assert.match(page, /<BookingCalendar embedUrl=\{agenda\.embedUrl\} url=\{agenda\.url\} title=\{agenda\.title\} slug=\{agenda\.slug\} \/>/);
+  assert.match(page, /\{agenda\.eyebrow\}/);
+  assert.equal(MERCI_AGENDAS["pre-audit"].embedUrl, PRE_AUDIT_BOOKING_EMBED);
+  assert.equal(MERCI_AGENDAS["pre-audit"].url, PRE_AUDIT_BOOKING_URL);
+  assert.equal(MERCI_AGENDAS["pre-audit"].slug, "pre-audit-merci");
   assert.match(page, /id="creneaux"/);
   assert.match(page, /100 % gratuit/);
   assert.match(page, /dans votre boîte mail/);
+});
+
+test("page merci : la ressource Sage ouvre l'agenda de la démo promise par le post (Espoir, 01/12)", () => {
+  const demo = MERCI_AGENDAS["demo-connecteurs"];
+  assert.equal(demo.embedUrl, DEMO_CONNECTEURS_BOOKING_EMBED);
+  assert.equal(demo.url, DEMO_CONNECTEURS_BOOKING_URL);
+  assert.match(demo.eyebrow, /^DÉMO EN DIRECT · 100 % GRATUIT$/);
+  // un slug GA4 par agenda, distinct de celui de la page /g/claude-sage (demo-claude-sage)
+  assert.notEqual(demo.slug, MERCI_AGENDAS["pre-audit"].slug);
+  assert.notEqual(demo.slug, "demo-claude-sage");
+  const sage = getRessource("claude-sage")!;
+  assert.equal(sage.merci?.agenda, "demo-connecteurs");
+  assert.match(sage.merci?.ctaTitre ?? "", /Sage, en live/);
+  assert.match(sage.merci?.ctaTexte ?? "", /MCP Sage d'Althoce/);
+  for (const t of [sage.merci?.ctaTitre ?? "", sage.merci?.ctaTexte ?? ""]) {
+    assert.doesNotMatch(t, /—/);
+    assert.doesNotMatch(t, / [:?!;»%€]|« /, t);
+  }
+  // Les autres ressources gardent le pré-audit
+  const autres = Object.values(RESSOURCES).filter((r) => r.slug !== "claude-sage" && r.merci?.agenda);
+  assert.deepEqual(autres.map((r) => r.slug), []);
 });
 
 test("page merci : bouton bleu de secours vers le guide, SOUS l'agenda (Espoir, 27/11, emails en quarantaine dans les cabinets)", () => {

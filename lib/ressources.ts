@@ -18,6 +18,8 @@
  *  Pas d'extrapolation. Voir incident Pennylane.
  */
 
+import type { MerciAgenda } from "@/config/rdvPages";
+
 export type StylePage = "modal" | "page";
 
 export interface Ressource {
@@ -63,6 +65,8 @@ export interface Ressource {
     texte?: string;
     ctaTitre?: string;
     ctaTexte?: string;
+    /** Agenda de la page merci (config/rdvPages.ts, MERCI_AGENDAS) : pré-audit par défaut */
+    agenda?: MerciAgenda;
   };
 }
 
@@ -105,7 +109,14 @@ export const RESSOURCES: Record<string, Ressource> = {
     style: "modal",
     cta: "Recevoir les 10 prompts",
     signature: "Espoir Mwami · Althoce",
-    merci: { titre: "Votre ressource est dans votre boîte mail." },
+    // Le post promet une démo : la page merci ouvre l'agenda de la démo des connecteurs (Espoir, 01/12)
+    merci: {
+      titre: "Votre ressource est dans votre boîte mail.",
+      agenda: "demo-connecteurs",
+      ctaTitre: "Voir votre IA travailler dans Sage, en live\u00a0?",
+      ctaTexte:
+        "30 minutes en visio, sur un vrai dossier\u00a0: l'IA lit les pièces, crée les tiers, propose les écritures et lettre dans Sage, via le MCP Sage d'Althoce. Sans engagement.",
+    },
   },
   /* ─────────────────────────────────────────────────────────────
    * 10 prompts pour les appels d'offres (post du 01/12/2026, lien ao1), PME, BE, BTP, ESN.

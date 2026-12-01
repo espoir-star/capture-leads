@@ -145,6 +145,29 @@ export const DEMO_CONNECTEURS_BOOKING_URL = "https://calendar.app.google/m6thfjD
 export const DEMO_CONNECTEURS_BOOKING_EMBED =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1V23SISY0aSuyhcnrP4bc_sW4fiTlVVr4FmYIMIGcBSEmD5RiEkyMrrO4YWE9SY_-YTHJxE6I_?gv=true&hl=fr";
 
+/**
+ * Agenda affiché sur la page merci des captures (app/r/[slug]/merci). Par défaut le pré-audit ;
+ * une ressource qui promet une démo (connecteurs, comme Sage) affiche l'agenda de la démo
+ * (lib/ressources.ts, merci.agenda). Le slug sert au suivi GA4 (rdv_slug) : un par agenda.
+ */
+export const MERCI_AGENDAS = {
+  "pre-audit": {
+    eyebrow: "PRÉ-AUDIT · 100 % GRATUIT",
+    url: PRE_AUDIT_BOOKING_URL,
+    embedUrl: PRE_AUDIT_BOOKING_EMBED,
+    title: "Pré-audit IA offert",
+    slug: "pre-audit-merci",
+  },
+  "demo-connecteurs": {
+    eyebrow: "DÉMO EN DIRECT · 100 % GRATUIT",
+    url: DEMO_CONNECTEURS_BOOKING_URL,
+    embedUrl: DEMO_CONNECTEURS_BOOKING_EMBED,
+    title: "Démo gratuite",
+    slug: "demo-connecteurs-merci",
+  },
+} as const;
+export type MerciAgenda = keyof typeof MERCI_AGENDAS;
+
 export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
   "audit-connecteurs": {
     slug: "audit-connecteurs",
