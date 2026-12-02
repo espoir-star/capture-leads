@@ -100,7 +100,8 @@ test("audit connecteurs : le texte du post, l'agenda des connecteurs, les logici
   const p = getRdvPage("audit-connecteurs");
   assert.ok(p);
   // Ordre validé le 28/10 : ce que l'audit apporte, l'agenda, puis le détail
-  assert.deepEqual(p.blocks.map((b) => b.kind), ["apports", "agenda", "travail", "liste"]);
+  // 02/12 : la liste des IA (Claude, ChatGPT, Copilot) s'ajoute après les logiciels
+  assert.deepEqual(p.blocks.map((b) => b.kind), ["apports", "agenda", "travail", "liste", "liste"]);
   // Même agenda que althoce.com/connecteurs (« Connecteurs IA MCP - By Althoce », 30 min)
   assert.equal(p.booking.url, "https://calendar.app.google/m6thfjDsXzEqKdkKA");
   assert.match(p.eyebrow, /100 % gratuit/);
@@ -127,6 +128,24 @@ test("audit connecteurs : le texte du post, l'agenda des connecteurs, les logici
   for (const name of ["Pennylane", "ACD", "Cegid Loop", "Sage Génération Experts", "MyUnisoft", "Inqom"]) assert.equal(status(name), "Lecture et écriture", name);
   for (const name of ["Cegid Quadra", "Quadratus", "Coala", "Isacompta"]) assert.equal(status(name), "Sur mesure", name);
   for (const t of texts(p)) assert.doesNotMatch(t, /\bFEC\b/, `fichier FEC retiré : ${t}`);
+});
+
+test("audit connecteurs : ça marche aussi avec Copilot (post republié le 02/12)", () => {
+  const p = getRdvPage("audit-connecteurs");
+  assert.ok(p);
+  // Le post cite « Claude, ChatGPT et Copilot » et « le bon compte Claude, ChatGPT ou Copilot »
+  assert.match(p.subtitle, /Claude, ChatGPT ou Copilot/);
+  assert.match(p.metaDescription, /Copilot/);
+  assert.ok(bloc(p, "apports").items.some((i) => /Claude, ChatGPT ou Copilot/.test(i.title)));
+  const ia = blocks(p, "liste").find((b) => b.id === "assistants");
+  assert.ok(ia);
+  assert.deepEqual(ia.items.map((i) => i.title), ["Claude", "ChatGPT", "Copilot"]);
+  const copilot = ia.items[2];
+  assert.match(copilot.text, /Copilot Studio/);
+  assert.match(copilot.source?.url ?? "", /^https:\/\/learn\.microsoft\.com\//);
+  // Aucune confirmation propre à Copilot promise : l'accord passe par le réglage du connecteur
+  assert.match(bloc(p, "travail").aside.text, /Avec Copilot, le connecteur est réglé à l'installation/);
+  assert.match(ia.cta, /RGPD/);
 });
 
 test("démo agents IA : les tâches du post d'abord, puis l'agenda du pré-audit offert, puis la démo", () => {
