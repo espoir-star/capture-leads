@@ -106,8 +106,12 @@ test("audit connecteurs : le texte du post, l'agenda des connecteurs, les logici
   assert.equal(p.booking.url, "https://calendar.app.google/m6thfjDsXzEqKdkKA");
   assert.match(p.eyebrow, /100 % gratuit/);
   assert.equal(p.priceLabel, "Gratuit");
-  // 21/11 : page de la démo gratuite du post ACD (Espoir) : boutons et ACD mis en avant
-  assert.equal(p.ctaLabel, "Réserver ma démo gratuite");
+  // 21/11 : ACD mis en avant (post ACD) ; 02/12 : Espoir repasse la page en audit d'installation gratuit, comme le post
+  assert.equal(p.ctaLabel, "Réserver mon audit gratuit");
+  assert.match(p.eyebrow, /^Audit d'installation · /);
+  assert.equal(p.booking.title, "Audit d'installation gratuit");
+  assert.equal(bloc(p, "apports").title, "Ce que l'audit d'installation vous apporte");
+  for (const t of texts(p)) assert.doesNotMatch(t, /\bdémo\b/i, `plus de démo sur la page d'audit : ${t}`);
   assert.match(p.subtitle, /ACD/);
   assert.equal(bloc(p, "liste").items[0].title, "ACD");
   const travail = bloc(p, "travail");
