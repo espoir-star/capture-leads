@@ -25,6 +25,9 @@
  * dans Microsoft 365 Copilot et Teams. La confirmation avant exécution d'un outil Copilot Studio
  * est désactivée par défaut : la page ne promet donc pas de confirmation propre à Copilot,
  * l'accord est porté par le réglage du connecteur à l'installation (même mention que Sage).
+ * Le même jour, Espoir repasse la page en « audit d'installation gratuit », comme le post
+ * (« Ce que l'audit d'installation vous apporte », « Audit d'installation 100 % gratuit ») :
+ * bandeau, titre de l'onglet, agenda, boutons « Réserver mon audit gratuit ». ACD reste en avant.
  *
  * demo-agents-ia, post du 10/11/2026 « Saisie, rapprochement, collecte des pièces »
  * (démo de la plateforme d'agents IA, texte d'Espoir, dont « plus de 20 cabinets ») :
@@ -178,33 +181,33 @@ export type MerciAgenda = keyof typeof MERCI_AGENDAS;
 export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
   "audit-connecteurs": {
     slug: "audit-connecteurs",
-    metaTitle: "Démo gratuite : votre IA écrit dans ACD et dans votre logiciel",
+    metaTitle: "Audit d'installation gratuit : votre IA dans votre logiciel",
     metaDescription:
-      "30 minutes en visio pour voir Claude, ChatGPT ou Copilot lire et écrire dans votre logiciel, ACD compris, et ce que votre IA peut préparer à votre place.",
-    eyebrow: "Démo en direct · 100 % gratuit",
+      "30 minutes en visio pour savoir ce que Claude, ChatGPT ou Copilot peuvent lire et écrire dans votre logiciel, ACD compris, et ce que votre IA peut préparer à votre place.",
+    eyebrow: "Audit d'installation · 100 % gratuit",
     title: "Votre IA peut-elle <accent>écrire dans votre logiciel ?</accent>",
-    subtitle: "En 30 minutes de visio, vous voyez Claude, ChatGPT ou Copilot écrire dans ACD ou dans votre logiciel, et vous savez par où commencer.",
+    subtitle: "En 30 minutes de visio, vous savez ce que Claude, ChatGPT ou Copilot peuvent faire dans ACD ou dans votre logiciel, et par où commencer.",
     priceLabel: "Gratuit",
-    ctaLabel: "Réserver ma démo gratuite",
+    ctaLabel: "Réserver mon audit gratuit",
     booking: {
       // Agenda « Connecteurs IA MCP - By Althoce » (le même que althoce.com/connecteurs) : 30 min, Google Meet.
       url: DEMO_CONNECTEURS_BOOKING_URL,
       embedUrl: DEMO_CONNECTEURS_BOOKING_EMBED,
-      title: "Démo gratuite",
+      title: "Audit d'installation gratuit",
       durationMin: 30,
     },
     host: ESPOIR,
     blocks: [
       {
         kind: "apports",
-        title: "Ce que la démo vous apporte",
+        title: "Ce que l'audit d'installation vous apporte",
         items: [
           { icon: "plug", title: "Ce qui est branchable", text: "Sur votre logiciel : lecture, écriture, ou les deux." },
           { icon: "route", title: "La méthode adaptée", text: "Connecteur officiel ou sur mesure, adapté aux spécificités de votre logiciel." },
           { icon: "listChecks", title: "Les tâches à confier en premier", text: "Et le temps gagné sur chacune." },
           { icon: "userCheck", title: "Le bon compte Claude, ChatGPT ou Copilot", text: "Pour traiter des données clients." },
         ],
-        note: { icon: "shieldCheck", text: "Si votre logiciel ne permet pas l'écriture, on vous le dit pendant la démo." },
+        note: { icon: "shieldCheck", text: "Si votre logiciel ne permet pas l'écriture, on vous le dit dès l'audit." },
       },
       { kind: "agenda" },
       {
@@ -259,7 +262,7 @@ export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
             text: "Logiciels fermés : on construit un connecteur sur mesure.",
           },
         ],
-        cta: "Votre logiciel n'est pas dans la liste ? Réservez quand même votre démo.",
+        cta: "Votre logiciel n'est pas dans la liste ? C'est l'objet de l'audit.",
       },
       {
         kind: "liste",
@@ -284,7 +287,7 @@ export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
             },
           },
         ],
-        cta: "Le bon compte pour traiter vos données comptables dans les règles du RGPD : on le choisit ensemble pendant la démo.",
+        cta: "Le bon compte pour traiter vos données comptables dans les règles du RGPD : on le choisit ensemble pendant l'audit.",
       },
     ],
     webinarSlug: "connecteurs-mcp-cabinets",
