@@ -18,6 +18,13 @@
  * 28/10/2026, Isacompta édité par AGIRIS pour les cabinets (agiris.fr). Le 21/11/2026,
  * Espoir en fait la page de la démo gratuite du post « connecteur ACD en écriture »
  * (mot clé DEMO, même lien au1) : boutons « Réserver ma démo gratuite » et ACD mis en avant.
+ * Le 02/12/2026, Espoir republie le post avec Copilot à côté de Claude et ChatGPT (mot clé
+ * CONNECTEURS, lien au2) et demande d'ajouter Copilot à la page. Faits Copilot vérifiés le
+ * 30/11/2026 sur Microsoft Learn et déjà publiés dans la ressource Sage (content/guides/
+ * claude-sage.ts) : un agent Copilot Studio se connecte à un serveur MCP existant, il se publie
+ * dans Microsoft 365 Copilot et Teams. La confirmation avant exécution d'un outil Copilot Studio
+ * est désactivée par défaut : la page ne promet donc pas de confirmation propre à Copilot,
+ * l'accord est porté par le réglage du connecteur à l'installation (même mention que Sage).
  *
  * demo-agents-ia, post du 10/11/2026 « Saisie, rapprochement, collecte des pièces »
  * (démo de la plateforme d'agents IA, texte d'Espoir, dont « plus de 20 cabinets ») :
@@ -173,10 +180,10 @@ export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
     slug: "audit-connecteurs",
     metaTitle: "Démo gratuite : votre IA écrit dans ACD et dans votre logiciel",
     metaDescription:
-      "30 minutes en visio pour voir votre IA lire et écrire dans votre logiciel, ACD compris, et ce qu'elle peut préparer à votre place.",
+      "30 minutes en visio pour voir Claude, ChatGPT ou Copilot lire et écrire dans votre logiciel, ACD compris, et ce que votre IA peut préparer à votre place.",
     eyebrow: "Démo en direct · 100 % gratuit",
     title: "Votre IA peut-elle <accent>écrire dans votre logiciel ?</accent>",
-    subtitle: "En 30 minutes de visio, vous voyez votre IA écrire dans ACD ou dans votre logiciel, et vous savez par où commencer.",
+    subtitle: "En 30 minutes de visio, vous voyez Claude, ChatGPT ou Copilot écrire dans ACD ou dans votre logiciel, et vous savez par où commencer.",
     priceLabel: "Gratuit",
     ctaLabel: "Réserver ma démo gratuite",
     booking: {
@@ -195,7 +202,7 @@ export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
           { icon: "plug", title: "Ce qui est branchable", text: "Sur votre logiciel : lecture, écriture, ou les deux." },
           { icon: "route", title: "La méthode adaptée", text: "Connecteur officiel ou sur mesure, adapté aux spécificités de votre logiciel." },
           { icon: "listChecks", title: "Les tâches à confier en premier", text: "Et le temps gagné sur chacune." },
-          { icon: "userCheck", title: "Le bon compte Claude ou ChatGPT", text: "Pour traiter des données clients." },
+          { icon: "userCheck", title: "Le bon compte Claude, ChatGPT ou Copilot", text: "Pour traiter des données clients." },
         ],
         note: { icon: "shieldCheck", text: "Si votre logiciel ne permet pas l'écriture, on vous le dit pendant la démo." },
       },
@@ -221,7 +228,7 @@ export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
         aside: {
           icon: "shieldCheck",
           title: "Votre IA propose, vous décidez.",
-          text: "Rien ne part dans le dossier sans votre accord. Dans Claude, chaque type d'action se règle sur « toujours autorisé », « validation requise » ou « bloqué ». Dans ChatGPT, les écritures demandent une confirmation par défaut.",
+          text: "Rien ne part dans le dossier sans votre accord. Dans Claude, chaque type d'action se règle sur « toujours autorisé », « validation requise » ou « bloqué ». Dans ChatGPT, les écritures demandent une confirmation par défaut. Avec Copilot, le connecteur est réglé à l'installation pour demander votre accord avant d'écrire.",
         },
       },
       {
@@ -253,6 +260,31 @@ export const RDV_PAGES: Readonly<Record<string, RdvPage>> = {
           },
         ],
         cta: "Votre logiciel n'est pas dans la liste ? Réservez quand même votre démo.",
+      },
+      {
+        kind: "liste",
+        id: "assistants",
+        eyebrow: "Votre IA",
+        title: "Claude, ChatGPT ou Copilot : le même connecteur",
+        items: [
+          {
+            title: "Claude",
+            text: "Avec un compte Team ou Enterprise : un propriétaire de l'organisation ajoute le connecteur, puis chacun s'y connecte.",
+          },
+          {
+            title: "ChatGPT",
+            text: "Avec un compte Business ou Enterprise. Les écritures demandent une confirmation par défaut.",
+          },
+          {
+            title: "Copilot",
+            text: "Avec votre compte Microsoft professionnel : le connecteur s'ajoute à un agent Copilot Studio, que vous utilisez depuis Microsoft 365 Copilot ou Teams.",
+            source: {
+              label: "learn.microsoft.com",
+              url: "https://learn.microsoft.com/fr-fr/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
+            },
+          },
+        ],
+        cta: "Le bon compte pour traiter vos données comptables dans les règles du RGPD : on le choisit ensemble pendant la démo.",
       },
     ],
     webinarSlug: "connecteurs-mcp-cabinets",

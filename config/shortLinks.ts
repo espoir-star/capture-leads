@@ -83,6 +83,15 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // Post « Catégoriser, lettrer, saisir » (audit d'installation gratuit), publié le 29/10/2026 (date donnée par Espoir).
     utm_content: "LI_EC_20261029_01",
   },
+  au2: {
+    kind: "rdv",
+    slug: "audit-connecteurs",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "audit_installation_connecteurs",
+    // Même post republié le 02/12/2026 avec Copilot (activity 7533832413114908672, mot clé CONNECTEURS).
+    utm_content: "LI_EC_20261202_01",
+  },
   pr1: {
     kind: "lecteur",
     slug: "10-prompts-production-cabinet",
