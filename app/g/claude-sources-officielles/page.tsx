@@ -110,20 +110,50 @@ export default function Page() {
           </ul>
         </div>
 
-        <Section id="sources" eyebrow="Le connecteur Althoce" title="Toutes les sources officielles, dans Claude">
+        <Section id="sources" eyebrow="Le connecteur Althoce" title={r.sourcesTitle}>
           <p className="max-w-[620px] text-[14.5px] leading-relaxed text-secondaire">{r.sourcesIntro}</p>
+          <dl className="mt-6 grid grid-cols-3 gap-3">
+            {[
+              [String(r.totalSources), "sources officielles"],
+              [String(r.familles.length), "familles"],
+              ["1", "seul branchement"],
+            ].map(([n, t]) => (
+              <div key={t} className={`${card} px-4 py-3 sm:px-5`}>
+                <dt className="sr-only">{t}</dt>
+                <dd>
+                  <span className="block text-[24px] font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-[28px]">{n}</span>
+                  <span className="mt-1.5 block text-[12.5px] leading-snug text-secondaire">{t}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className={`${label} mr-1 text-discret`}>Fonctionne avec</span>
+            {r.ias.map((ia) => (
+              <span key={ia} className="rounded-full border border-bordure bg-carte-2/40 px-3 py-1 text-[12.5px] font-medium">{ia}</span>
+            ))}
+          </div>
           <ul className={`${card} mt-6 divide-y divide-bordure`}>
             {r.familles.map((f) => (
-              <li key={f.title} className="flex gap-4 px-5 py-4 sm:px-6">
-                <span className={`${tile} mt-0.5`}><Icon name={f.icon} size={14} /></span>
-                <div className="min-w-0">
+              <li key={f.title} className="px-5 py-4 sm:px-6">
+                <div className="flex items-center gap-3">
+                  <span className={tile}><Icon name={f.icon} size={14} /></span>
                   <p className="text-[15px] font-semibold leading-snug">{f.title}</p>
-                  <p className="mt-1 text-[13.5px] leading-relaxed text-secondaire">{f.text}</p>
+                  <span className="ml-auto text-[12px] tabular-nums text-discret">{f.sources.length}</span>
                 </div>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {f.sources.map((src) => (
+                    <li key={src} className="rounded-lg border border-bordure bg-carte-2/40 px-2.5 py-1 text-[12.5px] leading-snug text-secondaire">{src}</li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <p className="mt-3 flex gap-2 text-[13px] leading-relaxed text-secondaire">
+            <Icon name="refreshCw" size={14} className="mt-[3px] shrink-0 text-discret" />
+            <span>{r.veille}</span>
+          </p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {r.reponse.map((x) => (
               <div key={x.title} className={`${card} p-4`}>
                 <span className={tile}><Icon name={x.icon} size={14} /></span>
@@ -132,11 +162,15 @@ export default function Page() {
               </div>
             ))}
           </div>
-          <figure className="mt-4 rounded-[18px] border border-bordure bg-carte-2/40 p-5 sm:p-6">
-            <p className={`${label} text-discret`}>{r.exemple.label}</p>
-            <blockquote className="mt-3 text-[15px] font-medium leading-snug">{r.exemple.question}</blockquote>
-            <figcaption className="mt-2 text-[13.5px] leading-relaxed text-secondaire">{r.exemple.reponse}</figcaption>
-          </figure>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {r.exemples.map((x) => (
+              <figure key={x.label} className="rounded-[18px] border border-bordure bg-carte-2/40 p-5 sm:p-6">
+                <p className={`${label} text-discret`}>{x.label}</p>
+                <blockquote className="mt-3 text-[15px] font-medium leading-snug">{x.question}</blockquote>
+                <figcaption className="mt-2 text-[13.5px] leading-relaxed text-secondaire">{x.reponse}</figcaption>
+              </figure>
+            ))}
+          </div>
           <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
             <DemoButton />
             <p className="text-[13.5px] text-secondaire">{r.sourcesCta}, en 30 minutes.</p>
@@ -176,6 +210,7 @@ export default function Page() {
         </section>
 
         <Section id="demarche" eyebrow="La démarche" title="Brancher Claude aux sources officielles, étape par étape">
+          <p className="mb-5 max-w-[620px] text-[14px] leading-relaxed text-secondaire">{r.etapesNote}</p>
           <ol className={`${card} divide-y divide-bordure`}>
             {r.etapes.map((e, i) => (
               <li key={e.title} className="flex gap-4 px-5 py-4 sm:px-6">

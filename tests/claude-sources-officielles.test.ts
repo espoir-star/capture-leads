@@ -10,9 +10,9 @@ import { DEMO_CONNECTEURS_BOOKING_URL, getRdvPage } from "@/config/rdvPages";
 function texts(): string[] {
   const g = r.gratuit;
   return [
-    r.metaTitle, r.metaDescription, r.eyebrow, r.title, r.subtitle, ...r.promises, r.sourcesIntro,
-    ...r.familles.flatMap((f) => [f.title, f.text]), ...r.reponse.flatMap((x) => [x.title, x.text]),
-    r.exemple.label, r.exemple.question, r.exemple.reponse, r.sourcesCta,
+    r.metaTitle, r.metaDescription, r.eyebrow, r.title, r.subtitle, ...r.promises, r.sourcesTitle, r.sourcesIntro,
+    ...r.familles.flatMap((f) => [f.title, ...f.sources]), r.veille, ...r.reponse.flatMap((x) => [x.title, x.text]),
+    ...r.exemples.flatMap((x) => [x.label, x.question, x.reponse]), r.sourcesCta, r.etapesNote,
     r.demo.title, r.demo.text, ...r.demo.apports.flatMap((a) => [a.title, a.text]), r.demo.rappelTitle, r.demo.rappelText,
     ...r.etapes.flatMap((e) => [e.title, e.text]),
     g.intro, g.skill.title, g.skill.text, ...g.skill.steps, g.skill.prerequisite, g.skill.phrase,
@@ -34,9 +34,21 @@ test("Sources officielles : ce que promet le post (démarche, 10 questions) et l
     assert.match(q.prompt, /la référence, le lien officiel et la date de la source/, q.number);
     assert.match(q.prompt, /n'invente rien/, q.number);
   }
-  // le connecteur Althoce regroupe les sources citées dans le post
-  const familles = r.familles.map((f) => f.text).join(" ");
-  for (const v of ["BOFiP", "BOSS", "conventions collectives", "Journal officiel", "Cour de cassation", "Sirene", "BODACC", "Plan comptable général", "ANC", "NEP"]) assert.ok(familles.includes(v), v);
+  // le connecteur Althoce regroupe les sources citées dans le post, et le catalogue complet
+  // recoupé avec agent-flow.pro/sources (Espoir, 04/12) : plus de 50 sources en 7 familles
+  const familles = r.familles.flatMap((f) => f.sources).join(" ");
+  for (const v of ["BOFiP", "BOSS", "Conventions collectives", "Journal officiel", "Cour de cassation", "Sirene", "BODACC", "Plan comptable général", "ANC", "NEP", "Valeurs foncières (DVF)", "Cadastre", "RNA", "BALO", "Taux AT/MP"]) assert.ok(familles.includes(v), v);
+  assert.equal(r.familles.length, 7);
+  assert.equal(r.totalSources, r.familles.reduce((n, f) => n + f.sources.length, 0));
+  assert.ok(r.totalSources > 50, String(r.totalSources));
+  assert.equal(new Set(r.familles.flatMap((f) => f.sources)).size, r.totalSources);
+  assert.match(r.subtitle, /plus de 50 sources officielles/);
+  // compatible avec plusieurs IA, Copilot confirmé par Espoir le 04/12
+  assert.deepEqual(r.ias, ["Claude", "ChatGPT", "Copilot", "Mistral", "Perplexity"]);
+  // deux réponses réelles du connecteur, dont le plafond 2027 déjà publié
+  assert.equal(r.exemples.length, 2);
+  assert.match(r.exemples[1].reponse, /4\u00a0075\u00a0€ par mois/);
+  assert.ok(r.sources.some((s) => s.href.endsWith("JORFTEXT000055159295")));
   assert.match(r.sourcesIntro, /Développé par Althoce/);
   assert.match(r.subtitle, /connecteur Sources officielles d'Althoce/);
   assert.equal(r.etapes.length, 4);

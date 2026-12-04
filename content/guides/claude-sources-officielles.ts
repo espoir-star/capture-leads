@@ -17,9 +17,14 @@
  * Journal officiel, Cour de cassation, cours d'appel, Conseil d'État, Conseil constitutionnel ;
  * Sirene, RNE, BODACC et procédures collectives, comptes annuels déposés, TVA intracommunautaire,
  * marques ; plan comptable général, règlements ANC, NEP, taux d'usure, taux de l'intérêt légal).
+ * Liste complète des sources (7 familles) : voir `familles` plus bas, recoupée le 04/12/2026 avec
+ * agent-flow.pro/sources. IA compatibles : Claude, ChatGPT, Mistral, Perplexity, et Copilot
+ * (confirmé par Espoir le 04/12/2026).
  * Exemple réel du 04/12/2026 : pour une clôture au 31/12/2026, le connecteur déclare le taux des
  * comptes courants d'associés « non déterminable » (taux du 4e trimestre 2026 pas encore publié),
- * donne la méthode et le lien BOFiP (BOI-BIC-CHG-50-50-30) et n'avance aucun chiffre.
+ * donne la méthode et le lien BOFiP (BOI-BIC-CHG-50-50-30) et n'avance aucun chiffre. Second
+ * exemple du même jour : plafond de la sécurité sociale 2027 = 4 075 €/mois, 48 900 €/an (arrêté du
+ * 18/11/2026, JORFTEXT000055159295), plafond 2026 = 4 005 € jusqu'au 31/12.
  *
  * Faits vérifiés : connecteurs personnalisés ouverts sur Free, Pro, Max, Team et Enterprise ; sur
  * Team et Enterprise, un propriétaire l'ajoute, puis chacun s'y connecte (centre d'aide Claude,
@@ -47,14 +52,108 @@ export interface SourcesQuestion {
   prompt: string;
 }
 
-/** Ce que le connecteur regroupe : une ligne par famille de sources */
-const familles: { icon: IconName; title: string; text: string }[] = [
-  { icon: "landmark", title: "Fiscal", text: "BOFiP en vigueur et ses actualités, calendrier fiscal, conventions fiscales, réponses ministérielles, taux des comptes courants d'associés." },
-  { icon: "users", title: "Social et paie", text: "BOSS, conventions collectives et accords d'entreprise, SMIC et plafonds, taux AT/MP, versement mobilité." },
-  { icon: "scale", title: "Juridique", text: "Codes en vigueur, Journal officiel, décisions de la Cour de cassation, des cours d'appel, du Conseil d'État et du Conseil constitutionnel." },
-  { icon: "building", title: "Entreprises", text: "Sirene, registre national des entreprises, annonces BODACC et procédures collectives, comptes annuels déposés, TVA intracommunautaire, marques." },
-  { icon: "receipt", title: "Comptabilité et audit", text: "Plan comptable général, règlements de l'ANC, normes d'exercice professionnel (NEP), taux d'usure, taux de l'intérêt légal." },
+/**
+ * Ce que le connecteur regroupe, famille par famille. Chaque ligne correspond à un outil réel du
+ * serveur MCP Sources officielles, relevé et recoupé le 04/12/2026 avec la page agent-flow.pro/sources
+ * transmise par Espoir (« annonces légales » non reprises : dans le connecteur, ce sont les annonces
+ * BODACC). Ne rien ajouter ici sans outil correspondant dans le connecteur.
+ */
+const familles: { icon: IconName; title: string; sources: string[] }[] = [
+  {
+    icon: "landmark",
+    title: "Fiscal",
+    sources: [
+      "BOFiP : doctrine en vigueur et actualités",
+      "Conventions fiscales internationales",
+      "États et territoires non coopératifs",
+      "Barème kilométrique",
+      "Taux des impôts locaux, commune par commune",
+      "Taux maximal des intérêts de comptes courants",
+      "Calendrier fiscal",
+      "Taux de change douaniers",
+      "Facturation électronique : obligations par taille d'entreprise",
+      "Plateformes agréées (liste DGFiP)",
+    ],
+  },
+  {
+    icon: "users",
+    title: "Social et paie",
+    sources: [
+      "BOSS",
+      "Code du travail",
+      "Code de la sécurité sociale",
+      "Conventions collectives : grilles, minima, avenants",
+      "Accords d'entreprise publiés",
+      "Versement mobilité, par commune",
+      "Taux AT/MP",
+      "Bonus-malus assurance chômage",
+      "Barème des saisies sur rémunérations",
+      "SMIC et plafond de la sécurité sociale",
+    ],
+  },
+  {
+    icon: "receipt",
+    title: "Comptabilité et audit",
+    sources: ["Plan comptable général", "Règlements de l'ANC", "Normes d'exercice professionnel (NEP)"],
+  },
+  {
+    icon: "scale",
+    title: "Juridique",
+    sources: [
+      "Codes en vigueur : CGI, LPF, commerce, civil…",
+      "Cour de cassation",
+      "Conseil d'État, cours administratives d'appel, tribunaux administratifs",
+      "Cours d'appel",
+      "Conseil constitutionnel",
+      "Journal officiel",
+      "Réponses ministérielles",
+      "Circulaires",
+      "Dossiers législatifs et lois de finances",
+      "Taux d'usure",
+      "Taux de l'intérêt légal",
+    ],
+  },
+  {
+    icon: "building",
+    title: "Entreprises",
+    sources: [
+      "Sirene",
+      "Registre national des entreprises : actes et comptes annuels",
+      "BODACC : vie juridique, dépôts des comptes, procédures collectives",
+      "BALO",
+      "Registre des associations (RNA)",
+      "Journal officiel des associations (JOAFE)",
+      "Marques déposées (INPI)",
+      "TVA intracommunautaire",
+      "Aides publiques aux entreprises",
+    ],
+  },
+  {
+    icon: "route",
+    title: "Immobilier et urbanisme",
+    sources: [
+      "Valeurs foncières (DVF)",
+      "Cadastre",
+      "Indices INSEE : ILC, ILAT, IRL, IPC",
+      "Taxe d'aménagement, par commune",
+      "Documents d'urbanisme : PLU, PLUi, servitudes",
+    ],
+  },
+  {
+    icon: "trendingUp",
+    title: "Économie et administration",
+    sources: [
+      "Séries économiques de l'INSEE",
+      "Climat des affaires",
+      "Défaillances et créations d'entreprises, par département",
+      "Fiches service-public.fr",
+      "Annuaire de l'administration : SIE, Urssaf, greffe…",
+    ],
+  },
 ];
+
+/** IA compatibles : Claude, ChatGPT, Mistral et Perplexity (agent-flow.pro/sources), Copilot (Espoir, 04/12/2026) */
+const IAS = ["Claude", "ChatGPT", "Copilot", "Mistral", "Perplexity"];
 
 /** Comment il répond */
 const reponse: { icon: IconName; title: string; text: string }[] = [
@@ -208,22 +307,36 @@ export const CLAUDE_SOURCES = {
   /** <accent>…</accent> = mot mis en avant (bleu du site) */
   title: fr("Votre IA lit le BOFiP, le BOSS et Légifrance <accent>avant de vous répondre.</accent>"),
   subtitle: fr(
-    "Le connecteur Sources officielles d'Althoce regroupe dans Claude les sources de votre métier : doctrine fiscale, paie, textes, jurisprudence, conventions collectives, registres d'entreprises, normes comptables. Chaque réponse arrive avec la référence, le lien officiel et la date. Réservez la démo pour le voir en live, et récupérez la démarche, le skill et les 10 questions à tester."
+    "Le connecteur Sources officielles d'Althoce regroupe plus de 50 sources officielles dans votre IA : doctrine fiscale, paie, textes, jurisprudence, conventions collectives, registres d'entreprises, normes comptables, urbanisme. Chaque réponse arrive avec la référence, le lien officiel et la date. Réservez la démo pour le voir en live, et récupérez la démarche, le skill et les 10 questions à tester."
   ),
-  promises: ["Démo en live, 100 % gratuite", "Un seul connecteur, toutes les sources", "Skill Claude offert", "10 questions à tester"].map(fr),
+  promises: ["Démo en live, 100 % gratuite", "Plus de 50 sources, un seul connecteur", "Skill Claude offert", "10 questions à tester"].map(fr),
   ctaDemo: "Réserver ma démo gratuite",
+  sourcesTitle: fr("Plus de 50 sources officielles, dans votre IA"),
   sourcesIntro: fr(
-    "Un seul connecteur, ajouté une fois dans Claude. Il interroge les sources officielles au moment de la question et renvoie le texte en vigueur, avec sa référence et son lien. Développé par Althoce."
+    "Un seul connecteur, ajouté une fois dans votre IA. Il interroge les sources officielles au moment de la question et renvoie le texte en vigueur, avec sa référence, son lien et sa date. Quand une donnée n'est pas publiée, il dit ce qui manque et où le lire, sans inventer de chiffre. Développé par Althoce."
   ),
-  familles: familles.map((f) => ({ ...f, title: fr(f.title), text: fr(f.text) })),
+  familles: familles.map((f) => ({ ...f, title: fr(f.title), sources: f.sources.map(fr) })),
+  totalSources: familles.reduce((n, f) => n + f.sources.length, 0),
+  ias: IAS,
+  veille: fr("En plus, la veille : ce qui a changé au BOFiP, au BOSS, au Journal officiel et à l'ANC, en une question."),
   reponse: reponse.map((r) => ({ ...r, title: fr(r.title), text: fr(r.text) })),
-  exemple: {
-    label: fr("Exemple réel, 4 décembre 2026"),
-    question: fr("« Quel taux de compte courant d'associé puis-je déduire pour une clôture au 31/12/2026 ? »"),
-    reponse: fr(
-      "Le connecteur répond que le taux n'est pas encore déterminable : celui du 4e trimestre 2026 n'est pas publié. Il donne la méthode de calcul et le lien BOFiP (BOI-BIC-CHG-50-50-30), sans avancer de chiffre. Une IA sans connecteur aurait donné un taux."
-    ),
-  },
+  /** Deux réponses réelles du connecteur, interrogé le 04/12/2026 */
+  exemples: [
+    {
+      label: fr("Exemple réel, 4 décembre 2026 · Fiscal"),
+      question: fr("« Quel taux de compte courant d'associé puis-je déduire pour une clôture au 31/12/2026 ? »"),
+      reponse: fr(
+        "Le connecteur répond que le taux n'est pas encore déterminable : celui du 4e trimestre 2026 n'est pas publié. Il donne la méthode de calcul et le lien BOFiP (BOI-BIC-CHG-50-50-30), sans avancer de chiffre. Une IA sans connecteur aurait donné un taux."
+      ),
+    },
+    {
+      label: fr("Exemple réel, 4 décembre 2026 · Paie"),
+      question: fr("« Quel plafond de la sécurité sociale pour la paie de janvier 2027 ? »"),
+      reponse: fr(
+        "4 075 € par mois, 48 900 € par an : arrêté du 18 novembre 2026, applicable au 1er janvier 2027, avec le lien Légifrance. Le connecteur précise que le plafond 2026 (4 005 €) reste en vigueur jusqu'au 31 décembre. Sans connecteur, rien ne garantit que le chiffre donné soit celui de la bonne année."
+      ),
+    },
+  ],
   sourcesCta: fr("Le voir en live sur vos questions"),
   demo: {
     eyebrow: fr("Démo en live · 100 % gratuit"),
@@ -232,13 +345,14 @@ export const CLAUDE_SOURCES = {
     apports: [
       { icon: "messageSquareText" as IconName, title: fr("Vos questions, en direct"), text: fr("Apportez 2 ou 3 questions de la semaine : fiscal, paie, juridique ou une vérification client.") },
       { icon: "listChecks" as IconName, title: fr("Les sources de votre métier"), text: fr("Cabinet, paie, juridique ou direction financière : ce que le connecteur couvre pour vous.") },
-      { icon: "plug" as IconName, title: fr("L'installation dans votre Claude"), text: fr("Pour vous seul ou pour toute l'équipe, sur Team ou Enterprise.") },
+      { icon: "plug" as IconName, title: fr("L'installation dans votre IA"), text: fr("Claude, ChatGPT, Copilot, Mistral ou Perplexity : pour vous seul ou pour toute l'équipe.") },
       { icon: "shieldCheck" as IconName, title: fr("Le bon compte IA"), text: fr("Pour poser des questions qui parlent de vos clients.") },
     ],
     rappelTitle: fr("Le voir en live sur vos questions ?"),
-    rappelText: fr("30 minutes pour voir le connecteur Sources officielles d'Althoce répondre à vos questions de la semaine, et savoir comment l'ajouter à votre Claude."),
+    rappelText: fr("30 minutes pour voir le connecteur Sources officielles d'Althoce répondre à vos questions de la semaine, et savoir comment l'ajouter à votre IA."),
   },
   /** La démarche avec le connecteur Althoce */
+  etapesNote: fr("La démarche ci-dessous est celle de Claude. Pour ChatGPT, Copilot, Mistral ou Perplexity, on l'installe avec vous pendant la démo."),
   etapes: [
     { title: fr("Choisissez le bon compte"), text: fr("Vos questions parlent souvent de vos clients : Claude Team ou Enterprise, avec un accord de traitement des données. Les connecteurs personnalisés sont ouverts sur toutes les offres.") },
     { title: fr("Ajoutez le connecteur"), text: fr("Dans Claude, Paramètres > Connecteurs, puis « Ajouter un connecteur personnalisé », avec l'adresse que nous vous donnons à l'installation. Sur Team ou Enterprise, un propriétaire l'ajoute une fois, puis chacun s'y connecte.") },
@@ -292,6 +406,7 @@ export const CLAUDE_SOURCES = {
     { label: "Centre d'aide Claude : addendum de traitement des données", href: "https://support.claude.com/fr/articles/7996862-comment-puis-je-consulter-et-signer-votre-addendum-de-traitement-des-donnees-dpa" },
     { label: "data.gouv.fr : serveur MCP officiel", href: "https://github.com/datagouv/datagouv-mcp" },
     { label: "BOFiP : BOI-BIC-CHG-50-50-30", href: "https://bofip.impots.gouv.fr/bofip/5505-PGP.html/identifiant=BOI-BIC-CHG-50-50-30-20261125" },
+    { label: "Légifrance : arrêté du 18 novembre 2026, plafond de la sécurité sociale pour 2027", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055159295" },
   ],
   verifiedOn: "04/12/2026",
   author: "Espoir Mwami",
