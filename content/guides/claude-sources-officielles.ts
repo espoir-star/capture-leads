@@ -155,6 +155,9 @@ const familles: { icon: IconName; title: string; sources: string[] }[] = [
 /** IA compatibles : Claude, ChatGPT, Mistral et Perplexity (agent-flow.pro/sources), Copilot (Espoir, 04/12/2026) */
 const IAS = ["Claude", "ChatGPT", "Copilot", "Mistral", "Perplexity"];
 
+/** Nombre de sources du connecteur, repris dans les rappels du skill */
+const TOTAL = familles.reduce((n, f) => n + f.sources.length, 0);
+
 /** Comment il répond */
 const reponse: { icon: IconName; title: string; text: string }[] = [
   { icon: "scanSearch", title: "Il lit avant de répondre", text: "Le texte en vigueur, interrogé au moment de la question, pas une réponse de mémoire." },
@@ -316,7 +319,7 @@ export const CLAUDE_SOURCES = {
     "Un seul connecteur, ajouté une fois dans votre IA. Il interroge les sources officielles au moment de la question et renvoie le texte en vigueur, avec sa référence, son lien et sa date. Quand une donnée n'est pas publiée, il dit ce qui manque et où le lire, sans inventer de chiffre. Développé par Althoce."
   ),
   familles: familles.map((f) => ({ ...f, title: fr(f.title), sources: f.sources.map(fr) })),
-  totalSources: familles.reduce((n, f) => n + f.sources.length, 0),
+  totalSources: TOTAL,
   ias: IAS,
   veille: fr("En plus, la veille : ce qui a changé au BOFiP, au BOSS, au Journal officiel et à l'ANC, en une question."),
   reponse: reponse.map((r) => ({ ...r, title: fr(r.title), text: fr(r.text) })),
@@ -355,13 +358,13 @@ export const CLAUDE_SOURCES = {
   etapesNote: fr("La démarche ci-dessous est celle de Claude. Pour ChatGPT, Copilot, Mistral ou Perplexity, on l'installe avec vous pendant la démo."),
   etapes: [
     { title: fr("Choisissez le bon compte"), text: fr("Vos questions parlent souvent de vos clients : Claude Team ou Enterprise, avec un accord de traitement des données. Les connecteurs personnalisés sont ouverts sur toutes les offres.") },
-    { title: fr("Ajoutez le connecteur"), text: fr("Dans Claude, Paramètres > Connecteurs, puis « Ajouter un connecteur personnalisé », avec l'adresse que nous vous donnons à l'installation. Sur Team ou Enterprise, un propriétaire l'ajoute une fois, puis chacun s'y connecte.") },
-    { title: fr("Installez le skill"), text: fr("Il oblige Claude à citer la référence, le lien et la date, et à dire quand il ne trouve pas. Il est offert plus bas.") },
+    { title: fr("Ajoutez le connecteur"), text: fr("Dans Claude, Paramètres > Connecteurs, puis « Ajouter un connecteur personnalisé », avec l'adresse que nous vous donnons à l'installation : prenez rendez-vous pour l'obtenir. Sur Team ou Enterprise, un propriétaire l'ajoute une fois, puis chacun s'y connecte.") },
+    { title: fr("Installez le skill"), text: fr("Il oblige Claude à citer la référence, le lien et la date, et à dire quand il ne trouve pas. Il est offert plus bas, mais il ne remplace pas le connecteur.") },
     { title: fr("Posez la question, ouvrez le lien"), text: fr("Commencez par « Via les sources officielles ». Cliquez sur la référence et lisez le paragraphe cité avant de l'utiliser dans un dossier.") },
   ],
   /** Ce qui se branche seul, gratuitement */
   gratuit: {
-    intro: fr("Deux choses se branchent dès aujourd'hui, sans nous attendre."),
+    intro: fr("Deux choses se branchent dès aujourd'hui, sans nous attendre. Elles ne remplacent pas le connecteur : les sources officielles réunies dans un seul connecteur, c'est sur rendez-vous."),
     skill: {
       title: fr("Le skill « Réponses sourcées »"),
       text: fr(
@@ -376,6 +379,14 @@ export const CLAUDE_SOURCES = {
       ],
       prerequisite: fr("Prérequis : l'exécution de code activée (Paramètres > Capacités). Sur Team et Enterprise, un propriétaire l'active d'abord pour tous."),
       phrase: fr("Crée une compétence à partir de ce fichier SKILL.md. Garde exactement le nom, la description et la procédure, sans rien ajouter."),
+      /** Rappel affiché à chaque endroit où le skill est donné (Espoir, 04/12/2026 : « il faut vraiment insister ») */
+      connecteur: {
+        title: fr(`Toutes les sources dans un seul connecteur : sur rendez-vous`),
+        text: fr(
+          `Le skill seul ne branche aucune source : il fait chercher Claude sur le web, site par site, sans garantie de tomber sur le bon article. Pour avoir les ${TOTAL} sources officielles dans un seul connecteur, prenez rendez-vous : on vous le montre en live sur vos questions et on voit ensemble comment l'ajouter à votre IA.`
+        ),
+      },
+      rappelCopie: fr(`Rappel : ce skill organise la réponse, il ne branche pas les sources. Pour les ${TOTAL} sources dans un seul connecteur, réservez la démo.`),
     },
     datagouv: {
       title: fr("Le serveur officiel de data.gouv.fr"),
@@ -386,12 +397,12 @@ export const CLAUDE_SOURCES = {
       steps: [fr("Dans Claude, Paramètres > Connecteurs, puis « Ajouter un connecteur personnalisé »."), fr("Nom : data.gouv. Adresse : celle ci-dessous. Laissez les champs OAuth vides.")],
     },
     limite: fr(
-      "Sans connecteur, Claude passe par la recherche web : il trouve souvent la bonne page, pas toujours l'article ou la décision précise, et certains sites officiels refusent la lecture automatique. Le connecteur Althoce interroge les sources directement."
+      `Sans connecteur, Claude passe par la recherche web : il trouve souvent la bonne page, pas toujours l'article ou la décision précise, et certains sites officiels refusent la lecture automatique. Le connecteur Althoce interroge les ${TOTAL} sources directement : réservez la démo pour l'avoir.`
     ),
   },
   questions: questions.map((q) => ({ ...q, tag: fr(q.tag), title: fr(q.title), prompt: fr(q.prompt) })),
   questionsNote: fr(
-    "Dans une nouvelle conversation, connecteur activé : remplacez les [crochets] et collez. Sans le connecteur, le skill fait chercher Claude sur les sites officiels, et la réponse dépend de ce que la recherche web trouve."
+    "Dans une nouvelle conversation, connecteur activé : remplacez les [crochets] et collez. Sans le connecteur, le skill fait chercher Claude sur les sites officiels, et la réponse dépend de ce que la recherche web trouve. Pour avoir toutes les sources dans un seul connecteur, réservez la démo."
   ),
   before: [
     { icon: "shieldCheck" as IconName, title: fr("Un compte IA professionnel"), text: fr("Les sources sont publiques, mais vos questions parlent souvent de vos clients : Claude Team ou Enterprise, avec un accord de traitement des données.") },

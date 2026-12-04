@@ -16,6 +16,7 @@ function texts(): string[] {
     r.demo.title, r.demo.text, ...r.demo.apports.flatMap((a) => [a.title, a.text]), r.demo.rappelTitle, r.demo.rappelText,
     ...r.etapes.flatMap((e) => [e.title, e.text]),
     g.intro, g.skill.title, g.skill.text, ...g.skill.steps, g.skill.prerequisite, g.skill.phrase,
+    g.skill.connecteur.title, g.skill.connecteur.text, g.skill.rappelCopie,
     g.datagouv.title, g.datagouv.text, ...g.datagouv.steps, g.limite,
     ...r.questions.flatMap((q) => [q.tag, q.title, q.prompt]), r.questionsNote,
     ...r.before.flatMap((b) => [b.title, b.text]), r.guarantee,
@@ -69,6 +70,29 @@ test("Sources officielles : le skill offert est valide pour Claude", () => {
   assert.equal(r.gratuit.skill.href, `/g/${r.slug}/${r.gratuit.skill.file}`);
   assert.ok(readFileSync(`app/g/${r.slug}/${r.gratuit.skill.file}/route.ts`, "utf8").includes("skillZip()"));
   assert.equal(r.gratuit.datagouv.url, "https://mcp.data.gouv.fr/mcp");
+});
+
+test("Sources officielles : chaque skill donné rappelle que le connecteur complet passe par un rendez-vous", () => {
+  // consigne d'Espoir (04/12/2026) : « pour avoir un connecteur qui relie toutes ces sources, qu'ils prennent rendez-vous, il faut vraiment insister »
+  const g = r.gratuit;
+  assert.match(g.skill.connecteur.title, /rendez-vous/);
+  assert.match(g.skill.connecteur.text, /prenez rendez-vous/);
+  assert.ok(g.skill.connecteur.text.includes(`${r.totalSources}\u00a0sources`) || g.skill.connecteur.text.includes(`${r.totalSources} sources`));
+  assert.match(g.skill.rappelCopie, /réservez la démo/);
+  assert.match(g.intro, /sur rendez-vous/);
+  assert.match(g.limite, /réservez la démo/);
+  assert.match(r.questionsNote, /réservez la démo/);
+  assert.match(r.etapes[1].text, /prenez rendez-vous/);
+  assert.match(r.etapes[2].text, /ne remplace pas le connecteur/);
+  const page = readFileSync(`app/g/${r.slug}/page.tsx`, "utf8");
+  // dans la carte du skill : le rappel encadré (téléchargement) et la ligne sous le fichier à copier, avec le lien vers l'agenda
+  const gratuit = page.slice(page.indexOf('id="gratuit"'), page.indexOf('id="questions"'));
+  assert.ok(gratuit.includes("<ConnecteurRappel />"));
+  assert.ok(gratuit.indexOf("<ConnecteurRappel />") < gratuit.indexOf("<details"));
+  assert.ok(gratuit.includes("{g.skill.rappelCopie}"));
+  assert.ok(gratuit.includes('href="#creneaux"'));
+  assert.ok((gratuit.match(/<DemoButton \/>/g) ?? []).length >= 1);
+  assert.match(page, /function ConnecteurRappel\(\)[\s\S]*?<DemoButton \/>/);
 });
 
 test("Sources officielles : typographie française, pas de tiret long, jamais FEC", () => {

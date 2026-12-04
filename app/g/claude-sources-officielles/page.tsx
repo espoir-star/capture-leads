@@ -64,6 +64,23 @@ function DemoButton() {
   );
 }
 
+/** Rappel posé à chaque skill donné : les sources réunies dans un seul connecteur, c'est sur rendez-vous */
+function ConnecteurRappel() {
+  const c = r.gratuit.skill.connecteur;
+  return (
+    <div className="mt-5 rounded-xl border border-accent/30 bg-accent/5 p-4 sm:p-5">
+      <p className="flex items-start gap-2.5 text-[15px] font-semibold leading-snug">
+        <Icon name="plug" size={16} className="mt-[2px] shrink-0 text-accent" />
+        {c.title}
+      </p>
+      <p className="mt-2 text-[13.5px] leading-relaxed text-secondaire">{c.text}</p>
+      <div className="mt-4">
+        <DemoButton />
+      </div>
+    </div>
+  );
+}
+
 function Steps({ steps }: { steps: readonly string[] }) {
   return (
     <ol className="mt-4 space-y-2">
@@ -240,6 +257,7 @@ export default function Page() {
               </div>
               <Steps steps={g.skill.steps} />
               <p className="mt-4 text-[12.5px] leading-relaxed text-discret">{g.skill.prerequisite}</p>
+              <ConnecteurRappel />
               <details className="group mt-4">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md text-[12.5px] text-secondaire transition-colors duration-150 hover:text-texte [&::-webkit-details-marker]:hidden">
                   Ou le copier-coller dans Claude
@@ -252,6 +270,15 @@ export default function Page() {
                     <CopyPillButton text={g.skill.phrase} label="Copier la phrase" done="Copiée" />
                   </div>
                   <TextBlock text={skillFile()} />
+                  <p className="flex items-start gap-2 text-[13px] leading-relaxed text-secondaire">
+                    <Icon name="plug" size={14} className="mt-[3px] shrink-0 text-accent" />
+                    <span>
+                      {g.skill.rappelCopie}{" "}
+                      <a href="#creneaux" className="font-medium text-accent underline-offset-4 hover:underline">
+                        Voir les créneaux
+                      </a>
+                    </span>
+                  </p>
                 </div>
               </details>
             </div>
@@ -269,6 +296,9 @@ export default function Page() {
             <Icon name="triangleAlert" size={15} className="mt-[3px] shrink-0 text-discret" />
             {g.limite}
           </p>
+          <div className="mt-5">
+            <DemoButton />
+          </div>
         </Section>
 
         <Section id="questions" eyebrow="Les questions" title="Les 10 questions à tester">
@@ -300,6 +330,9 @@ export default function Page() {
             <Icon name="shieldCheck" size={16} className="mt-[3px] shrink-0 text-accent" />
             {r.guarantee}
           </p>
+          <div className="mt-6">
+            <DemoButton />
+          </div>
         </Section>
 
         <section id="avant" aria-labelledby="avant-titre" className="mt-16 scroll-mt-8">
