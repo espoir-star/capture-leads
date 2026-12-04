@@ -170,6 +170,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "claude-sources-officielles": {
+    slug: "claude-sources-officielles", resource: "claude-sources-officielles",
+    brevoListId: 32, brevoListName: "LM - Claude sources officielles",
+    vertical: "FINANCE", subsector: null,
+    note: "Liste 32 et champs MG_*_32 créés et relus via API (npm run brevo:guide) le 04/12/2026. Post du 04/12 « J'ai branché Claude sur le BOFiP, le BOSS et Légifrance » (mot clé SOURCES) : experts-comptables, collaborateurs, paie, juristes, DAF : finance, sans cible métier unique. Formulaire comme Sage : entreprise obligatoire, sans horizon.",
+    sequence: "guide-sources-officielles-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
   "10-prompts-appels-offres": {
     slug: "10-prompts-appels-offres", resource: "10-prompts-appels-offres",
     brevoListId: 31, brevoListName: "LM - 10 prompts appels d'offres",
