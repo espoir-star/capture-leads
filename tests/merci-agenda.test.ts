@@ -38,8 +38,12 @@ test("page merci : la ressource Sage ouvre l'agenda de la démo promise par le p
     assert.doesNotMatch(t, /—/);
     assert.doesNotMatch(t, / [:?!;»%€]|« /, t);
   }
+  // Sources officielles (04/12) : même démo, celle du connecteur Althoce promise par le post
+  const sources = getRessource("claude-sources-officielles")!;
+  assert.equal(sources.merci?.agenda, "demo-connecteurs");
   // Les autres ressources gardent le pré-audit
-  const autres = Object.values(RESSOURCES).filter((r) => r.slug !== "claude-sage" && r.merci?.agenda);
+  const demos = ["claude-sage", "claude-sources-officielles"];
+  const autres = Object.values(RESSOURCES).filter((r) => !demos.includes(r.slug) && r.merci?.agenda);
   assert.deepEqual(autres.map((r) => r.slug), []);
 });
 

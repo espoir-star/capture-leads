@@ -119,6 +119,36 @@ export const RESSOURCES: Record<string, Ressource> = {
     },
   },
   /* ─────────────────────────────────────────────────────────────
+   * Claude et les sources officielles (post du 04/12/2026, lien so1, mot clé SOURCES),
+   * experts-comptables, paie, juristes, DAF. Objectif : la démo du connecteur Sources
+   * officielles d'Althoce (Espoir, 04/12). Formulaire : entreprise obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "claude-sources-officielles": {
+    slug: "claude-sources-officielles",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Votre IA lit le BOFiP, le BOSS et Légifrance <accent>avant de vous répondre.</accent>",
+    sousTitre:
+      "Pour les experts-comptables, collaborateurs, gestionnaires de paie, juristes et DAF. La démarche pour brancher Claude aux sources officielles, étape par étape, le skill qui l'oblige à citer ses sources et les 10 questions à tester. Avec la démo du connecteur Sources officielles d'Althoce.",
+    resourceCard: {
+      titre: "Claude et les sources officielles : la démarche et les 10 questions",
+      description: "BOFiP, BOSS, Légifrance, conventions collectives, registres d'entreprises : la démarche pas à pas, le skill offert et les 10 questions à tester.",
+      meta: "Lecture estimée : 5 minutes",
+    },
+    pills: ["Démarche étape par étape", "Skill Claude offert", "10 questions à tester", "Démo en live, 100 % gratuite"],
+    urlRessource: "/g/claude-sources-officielles",
+    style: "modal",
+    cta: "Recevoir la démarche",
+    signature: "Espoir Mwami · Althoce",
+    // Le post mène à la démo du connecteur : la page merci ouvre l'agenda de la démo des connecteurs
+    merci: {
+      titre: "Votre ressource est dans votre boîte mail.",
+      agenda: "demo-connecteurs",
+      ctaTitre: "Voir Claude interroger les sources officielles, en live ?",
+      ctaTexte:
+        "30 minutes en visio : vos questions de la semaine posées en direct, avec la référence, le lien et la date. Sans engagement.",
+    },
+  },
+  /* ─────────────────────────────────────────────────────────────
    * 10 prompts pour les appels d'offres (post du 01/12/2026, lien ao1), PME, BE, BTP, ESN.
    * Formulaire : entreprise obligatoire, sans horizon.
    * ──────────────────────────────────────────────────────────── */
