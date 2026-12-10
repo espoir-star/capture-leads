@@ -13,9 +13,10 @@ import { PRE_AUDIT_BOOKING_EMBED, PRE_AUDIT_BOOKING_URL, ESPOIR } from "@/config
  * envoyée par email après la page de capture /r/direction-financiere-claude.
  * Consigne d'Espoir du 10/12/2026 : partager les prompts et une dizaine d'agents, et mettre en avant
  * La Centrale (plateforme d'IA souveraine d'Althoce) pour les agents qui agissent dans les logiciels,
- * avec une démo à réserver sur la page. Ordre : par où commencer, la fiche entreprise, les 24 agents
- * (10 à installer, 14 sur La Centrale), La Centrale et son agenda, les prompts, les routines, les
- * workflows, le branchement du logiciel, avant de commencer, un dernier rappel de la démo.
+ * avec une démo à réserver sur la page. Ordre : par où commencer, la fiche entreprise, le pitch
+ * « Claude prépare, La Centrale agit » (Espoir, 10/12 au soir), les 24 agents (10 à installer,
+ * 14 sur La Centrale), La Centrale et son agenda, les prompts, les routines, les workflows,
+ * le branchement du logiciel, avant de commencer, puis un dernier pitch avec la démo à réserver.
  */
 
 export const metadata: Metadata = {
@@ -200,6 +201,37 @@ export default function Page() {
           </div>
         </Section>
 
+        <section id="plateforme" aria-labelledby="plateforme-titre" className="mt-20 scroll-mt-8 rounded-[18px] border border-accent/25 bg-accent/5 p-5 sm:p-8">
+          <p className={`${label} text-accent`}>{r.niveaux.eyebrow}</p>
+          <h2 id="plateforme-titre" className="mt-3 text-[24px] font-semibold leading-[1.15] tracking-[-0.03em] text-balance sm:text-[28px]">{r.niveaux.title}</h2>
+          <p className="mt-4 max-w-[640px] text-[14.5px] leading-relaxed text-secondaire">{r.niveaux.intro}</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {r.niveaux.colonnes.map((c, i) => (
+              <div key={c.title} className={`rounded-xl border p-4 sm:p-5 ${i === 1 ? "border-accent/40 bg-fond/70" : "border-bordure bg-fond/40"}`}>
+                <div className="flex items-center gap-2.5">
+                  <span className={i === 1 ? "flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent" : tile}><Icon name={c.icon} size={14} /></span>
+                  <div className="min-w-0">
+                    <p className="text-[15px] font-semibold leading-snug">{c.title}</p>
+                    <p className="text-[12.5px] leading-snug text-secondaire">{c.sousTitre}</p>
+                  </div>
+                </div>
+                <ul className="mt-4 space-y-2">
+                  {c.points.map((x) => (
+                    <li key={x} className="flex gap-2 text-[13.5px] leading-relaxed text-secondaire">
+                      <Icon name="check" size={14} className={`mt-[3px] shrink-0 ${i === 1 ? "text-accent" : "text-discret"}`} />
+                      <span className={i === 1 ? "text-texte" : undefined}>{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
+            <DemoButton />
+            <p className="text-[13px] text-secondaire">{r.niveaux.note}</p>
+          </div>
+        </section>
+
         <Section id="agents" eyebrow="Les agents" title={r.agents.title}>
           <p className="max-w-[620px] text-[14.5px] leading-relaxed text-secondaire">{r.agents.intro}</p>
           <div className="mt-4 flex flex-wrap items-center gap-2 text-[12.5px] text-secondaire">
@@ -275,8 +307,8 @@ export default function Page() {
             {r.centrale.question}
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {r.centrale.points.map((x) => (
-              <div key={x.title} className={`${card} p-4`}>
+            {r.centrale.points.map((x, i) => (
+              <div key={x.title} className={`${card} p-4 ${i === 0 ? "border-accent/30 sm:col-span-2" : ""}`}>
                 <span className={tile}><Icon name={x.icon} size={14} /></span>
                 <p className="mt-3 text-[14px] font-semibold leading-snug">{x.title}</p>
                 <p className="mt-1 text-[13px] leading-relaxed text-secondaire">{x.text}</p>
@@ -284,7 +316,7 @@ export default function Page() {
             ))}
           </div>
           <div className={`${card} mt-4 px-5 py-4 sm:px-6`}>
-            <p className={`${label} text-discret`}>Les 14 agents de La Centrale</p>
+            <p className={`${label} text-discret`}>{r.centrale.listeTitre}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {r.liste
                 .filter((a) => a.mode === "centrale")
@@ -295,6 +327,7 @@ export default function Page() {
                     </a>
                   </li>
                 ))}
+              <li className="inline-block rounded-lg border border-dashed border-accent/40 px-2.5 py-1 text-[12.5px] font-medium leading-snug text-accent">{r.centrale.autres}</li>
             </ul>
           </div>
           <p className="mt-4 text-[13.5px] leading-relaxed text-secondaire">
@@ -478,14 +511,26 @@ export default function Page() {
           </ul>
         </section>
 
-        <section id="rappel" aria-labelledby="rappel-titre" className="mt-16 rounded-[18px] border border-accent/25 bg-accent/5 p-6 text-center sm:p-8">
-          <h2 id="rappel-titre" className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[24px]">{r.demo.rappelTitle}</h2>
-          <p className="mx-auto mt-3 max-w-md text-[14px] leading-relaxed text-secondaire">{r.demo.rappelText}</p>
-          <div className="mt-5 flex justify-center">
+        <section id="rappel" aria-labelledby="rappel-titre" className="mt-16 rounded-[18px] border border-accent/25 bg-accent/5 p-6 sm:p-8">
+          <div className="text-center">
+            <p className={`${label} text-accent`}>{r.demo.rappelEyebrow}</p>
+            <h2 id="rappel-titre" className="mt-3 text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-balance sm:text-[26px]">{r.demo.rappelTitle}</h2>
+            <p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-relaxed text-secondaire">{r.demo.rappelText}</p>
+          </div>
+          <ul className="mx-auto mt-6 grid max-w-[620px] gap-2.5 sm:grid-cols-2">
+            {r.demo.rappelPoints.map((x) => (
+              <li key={x} className="flex gap-2.5 rounded-xl border border-bordure bg-fond/60 px-4 py-3 text-[13.5px] leading-relaxed text-texte">
+                <Icon name="check" size={14} className="mt-[3px] shrink-0 text-accent" />
+                {x}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-col items-center gap-3">
             <a href="#creneaux" className={primary}>
               {r.ctaDemo}
               <Icon name="arrowUpRight" size={14} />
             </a>
+            <p className="text-[12.5px] text-secondaire">{r.demo.rappelNote}</p>
           </div>
         </section>
 

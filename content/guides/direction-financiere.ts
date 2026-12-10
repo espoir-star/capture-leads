@@ -24,6 +24,7 @@
  */
 import type { IconName } from "@/components/icons/lucide";
 import { createZip } from "@/lib/zip";
+import { LIVRABLE_ALTHOCE_PY } from "@/content/guides/livrables/livrable-althoce";
 
 /** Typographie française : espaces insécables avant : ; ? ! » % € et après « */
 function fr(s: string): string {
@@ -146,6 +147,297 @@ ${sortie}
 ${LIMITES}
 ${limites}`;
 }
+
+/* ───────────────────── Le livrable : un fichier propre, pas du texte brut ─────────────────────
+ * Consigne d'Espoir (10/12/2026) : les agents rendent des fichiers travaillés (Excel, Word), propres,
+ * avec la signature Althoce discrète. Chaque compétence embarque scripts/livrable_althoce.py, qui met en
+ * forme le fichier à partir d'un JSON ; le SKILL.md donne le modèle de JSON propre à l'agent.
+ */
+
+export type FormatColonne = "texte" | "euros" | "euros0" | "nombre" | "pourcent" | "date" | "statut" | "lien";
+
+export interface Onglet {
+  nom: string;
+  colonnes: [string, FormatColonne][];
+  total?: string[];
+  graphique?: { type: "ligne" | "barres"; titre: string; x: string; series: string[] };
+  /** Ce que contiennent les notes sous le tableau */
+  notes?: string;
+}
+
+export interface Livrable {
+  type: "xlsx" | "docx";
+  /** Modèle de nom, sans espace */
+  fichier: string;
+  titre: string;
+  /** Ce que contient le fichier, en clair */
+  contenu: string;
+  chiffres?: [string, FormatColonne][];
+  /** Ce que disent les messages de l'onglet Synthèse */
+  messages?: string;
+  onglets?: Onglet[];
+  /** Word : les blocs dans l'ordre, au format du script */
+  blocs?: Record<string, unknown>[];
+  pdf?: boolean;
+}
+
+const EXEMPLE: Record<FormatColonne, string | number> = {
+  texte: "…",
+  euros: 0,
+  euros0: 0,
+  nombre: 0,
+  pourcent: 0,
+  date: "AAAA-MM-JJ",
+  statut: "Haute",
+  lien: "https://…",
+};
+
+/** Modèle de JSON du livrable, tel que Claude le remplit */
+function modeleJson(l: Livrable, agent: string): string {
+  const base: Record<string, unknown> = {
+    type: l.type,
+    fichier: l.fichier,
+    titre: l.titre,
+    sous_titre: "[Entreprise] · [périmètre] · [période]",
+    donnees_au: "AAAA-MM-JJ",
+    agent,
+  };
+  if (l.type === "xlsx") {
+    if (l.chiffres) base.chiffres = l.chiffres.map(([t, f]) => [t, EXEMPLE[f], f]);
+    if (l.messages) base.messages = [l.messages];
+    base.onglets = (l.onglets ?? []).map((o) => ({
+      nom: o.nom,
+      colonnes: o.colonnes,
+      lignes: [o.colonnes.map(([, f]) => EXEMPLE[f])],
+      ...(o.total ? { total: o.total } : {}),
+      ...(o.graphique ? { graphique: o.graphique } : {}),
+      ...(o.notes ? { notes: [o.notes] } : {}),
+    }));
+  } else {
+    if (l.pdf) base.pdf = true;
+    base.blocs = l.blocs ?? [];
+  }
+  // les tableaux les plus courts tiennent sur une ligne
+  return JSON.stringify(base, null, 2).replace(/\[\s+([^[\]{}]*?)\s+\]/g, (_, inner: string) => `[${inner.replace(/\s*\n\s*/g, " ")}]`);
+}
+
+function sectionLivrable(livrables: Livrable[], agent: string): string {
+  const quoi = livrables.map((l) => `${l.type === "xlsx" ? "un fichier Excel" : "un document Word"}${l.pdf ? " (et sa version PDF)" : ""} : ${l.contenu}`);
+  const modeles = livrables
+    .map((l, i) => `${livrables.length > 1 ? `Fichier ${i + 1}, ${l.type === "xlsx" ? "Excel" : "Word"} :\n\n` : ""}\`\`\`json\n${modeleJson(l, agent)}\n\`\`\``)
+    .join("\n\n");
+  return `## Livrable
+
+Tu livres ${livrables.length > 1 ? "deux fichiers propres" : "un fichier propre"}, pas un tableau brut dans la conversation : ${quoi.join(" ; et ")}.
+
+1. Rédige le contenu (voir le format de sortie), puis écris-le dans un fichier JSON sur ${livrables.length > 1 ? "ces modèles" : "ce modèle"} : remplace les exemples, une ligne du tableau par élément.
+
+${modeles}
+
+Les montants sont des nombres (1234.5, sans espace ni symbole), les dates au format AAAA-MM-JJ, les pourcentages en fraction (0.12 pour 12 %). Le nom du fichier reprend la période, sans espace.
+
+2. Lance le script de cette compétence : \`python3 scripts/livrable_althoce.py livrable.json\` (le dossier scripts est à côté de ce fichier SKILL.md). Il met le fichier en forme : titre, date des données, en-têtes, montants au format comptable, couleurs des priorités, filtres, mise en page pour l'impression et la mention discrète « Préparé avec l'agent ${agent} · Althoce » en pied de page. ${livrables.length > 1 ? "Lance-le une fois par fichier." : ""}
+3. Présente ${livrables.length > 1 ? "les fichiers créés" : "le fichier créé"}. Dans la conversation, écris 5 lignes au plus : ce que contient le fichier, ce qui demande une décision, la date des données. Ne recopie pas le tableau.
+4. Si la bibliothèque openpyxl ou python-docx manque, installe-la (pip install openpyxl python-docx) et relance. Si c'est impossible, crée le fichier avec tes outils habituels en gardant la même présentation.
+
+`;
+}
+
+/** Les fichiers rendus par chacun des 10 agents à installer */
+const LIVRABLES: Record<string, Livrable[]> = {
+  "rapprochement-bancaire": [
+    {
+      type: "xlsx",
+      fichier: "Rapprochement-bancaire-AAAA-MM.xlsx",
+      titre: "Rapprochement bancaire",
+      contenu: "l'état de rapprochement en synthèse, l'onglet des écarts et celui des opérations en suspens depuis plus de 30 jours",
+      chiffres: [["Solde du relevé", "euros"], ["Opérations en suspens", "euros"], ["Solde comptable", "euros"], ["Écart résiduel", "euros"]],
+      messages: "Ce qu'il faut retenir, en une phrase par point (3 au plus)",
+      onglets: [
+        {
+          nom: "Écarts",
+          colonnes: [["Date", "date"], ["Libellé", "texte"], ["Montant", "euros"], ["Côté", "texte"], ["Explication probable", "texte"], ["Action proposée", "texte"], ["Priorité", "statut"]],
+          total: ["Montant"],
+          notes: "La tolérance de date retenue et toute réserve sur les données",
+        },
+        { nom: "En suspens +30 j", colonnes: [["Date", "date"], ["Libellé", "texte"], ["Montant", "euros"], ["Jours en suspens", "nombre"], ["Action", "texte"]], total: ["Montant"] },
+      ],
+    },
+  ],
+  "revision-avant-cloture": [
+    {
+      type: "xlsx",
+      fichier: "Revision-avant-cloture-AAAA-MM.xlsx",
+      titre: "Révision avant la clôture",
+      contenu: "la synthèse, les comptes à justifier par priorité et les demandes regroupées par interlocuteur",
+      chiffres: [["Points à traiter", "nombre"], ["Dont bloquants pour la clôture", "nombre"]],
+      messages: "La synthèse, en 3 lignes au plus",
+      onglets: [
+        {
+          nom: "Points à justifier",
+          colonnes: [["Priorité", "statut"], ["Compte", "texte"], ["Libellé", "texte"], ["Solde", "euros"], ["Ce qui pose question", "texte"], ["Pièce ou réponse à obtenir", "texte"]],
+        },
+        { nom: "Demandes", colonnes: [["Interlocuteur", "texte"], ["Demande", "texte"], ["Comptes concernés", "texte"]] },
+      ],
+    },
+  ],
+  "prevision-tresorerie": [
+    {
+      type: "xlsx",
+      fichier: "Prevision-tresorerie-AAAA-MM-JJ.xlsx",
+      titre: "Prévision de trésorerie, 13 semaines",
+      contenu: "la synthèse (point bas, alertes, leviers), le tableau des 13 semaines avec sa courbe et les hypothèses",
+      chiffres: [["Trésorerie du jour", "euros0"], ["Point bas sur 13 semaines", "euros0"], ["Semaine du point bas", "texte"], ["Seuil de la fiche entreprise", "euros0"]],
+      messages: "Ce qui a changé depuis la dernière prévision, puis les alertes et les leviers",
+      onglets: [
+        {
+          nom: "13 semaines",
+          colonnes: [["Semaine", "texte"], ["Du", "date"], ["Encaissements", "euros0"], ["Décaissements", "euros0"], ["Solde de fin de semaine", "euros0"], ["Sous le seuil ?", "statut"]],
+          total: ["Encaissements", "Décaissements"],
+          graphique: { type: "ligne", titre: "Solde de fin de semaine", x: "Semaine", series: ["Solde de fin de semaine"] },
+          notes: "Les hypothèses retenues (retards clients, factures incertaines hors total)",
+        },
+      ],
+    },
+  ],
+  "ecarts-budget": [
+    {
+      type: "xlsx",
+      fichier: "Ecarts-budget-AAAA-MM.xlsx",
+      titre: "Écarts au budget",
+      contenu: "la synthèse des écarts, le tableau du mois et celui du cumul, avec la cause de chaque écart",
+      chiffres: [["Résultat du mois", "euros0"], ["Écart au budget du mois", "euros0"], ["Écart au budget en cumul", "euros0"]],
+      messages: "Le commentaire de chaque écart retenu, en 2 phrases au plus",
+      onglets: [
+        {
+          nom: "Mois",
+          colonnes: [["Ligne", "texte"], ["Réalisé", "euros0"], ["Budget", "euros0"], ["Écart en euros", "euros0"], ["Écart en %", "pourcent"], ["Cause", "texte"], ["Calendrier ou fond", "statut"]],
+          notes: "Ce qu'il faut vérifier, et les comptes non rattachés au budget",
+        },
+        {
+          nom: "Cumul",
+          colonnes: [["Ligne", "texte"], ["Réalisé", "euros0"], ["Budget", "euros0"], ["Écart en euros", "euros0"], ["Écart en %", "pourcent"], ["Cause", "texte"], ["Calendrier ou fond", "statut"]],
+        },
+      ],
+    },
+  ],
+  "construction-budget": [
+    {
+      type: "xlsx",
+      fichier: "Budget-AAAA.xlsx",
+      titre: "Budget de l'exercice",
+      contenu: "les hypothèses à valider, le budget mois par mois et les risques avec leur sensibilité",
+      messages: "Les 3 risques principaux et ce que coûtent 10 % de chiffre d'affaires en moins",
+      onglets: [
+        { nom: "Hypothèses", colonnes: [["N°", "texte"], ["Hypothèse", "texte"], ["Statut", "statut"]], notes: "Statut : « Donnée par la direction » ou « Proposée, à valider »" },
+        {
+          nom: "Budget mensuel",
+          colonnes: [["Poste", "texte"], ["Mois 1", "euros0"], ["Mois 2", "euros0"], ["Mois 3", "euros0"], ["Mois 4", "euros0"], ["Mois 5", "euros0"], ["Mois 6", "euros0"], ["Mois 7", "euros0"], ["Mois 8", "euros0"], ["Mois 9", "euros0"], ["Mois 10", "euros0"], ["Mois 11", "euros0"], ["Mois 12", "euros0"], ["Total", "euros0"]],
+          notes: "Remplace « Mois 1 » à « Mois 12 » par les mois de l'exercice (Janv. 2027…)",
+        },
+        { nom: "Trésorerie", colonnes: [["Mois", "texte"], ["Trésorerie de fin de mois", "euros0"]], graphique: { type: "ligne", titre: "Trésorerie de fin de mois", x: "Mois", series: ["Trésorerie de fin de mois"] } },
+      ],
+    },
+  ],
+  "scenarios-financiers": [
+    {
+      type: "xlsx",
+      fichier: "Scenarios-[sujet]-AAAA-MM.xlsx",
+      titre: "Scénarios financiers",
+      contenu: "la lecture pour la direction, le comparatif des 3 scénarios, la trésorerie mois par mois en courbes et les hypothèses",
+      chiffres: [["Point de bascule", "texte"]],
+      messages: "Les 5 lignes de lecture pour la direction",
+      onglets: [
+        { nom: "Comparatif", colonnes: [["Scénario", "texte"], ["Résultat", "euros0"], ["Trésorerie au plus bas", "euros0"], ["Mois du plus bas", "texte"]] },
+        {
+          nom: "Mois par mois",
+          colonnes: [["Mois", "texte"], ["Prudent", "euros0"], ["Central", "euros0"], ["Ambitieux", "euros0"]],
+          graphique: { type: "ligne", titre: "Trésorerie de fin de mois", x: "Mois", series: ["Prudent", "Central", "Ambitieux"] },
+        },
+        { nom: "Hypothèses", colonnes: [["Hypothèse", "texte"], ["Prudent", "texte"], ["Central", "texte"], ["Ambitieux", "texte"], ["Statut", "statut"]] },
+      ],
+    },
+  ],
+  "reporting-mensuel": [
+    {
+      type: "docx",
+      pdf: true,
+      fichier: "Reporting-AAAA-MM.docx",
+      titre: "Reporting de [mois AAAA]",
+      contenu: "le reporting du mois, prêt à relire : chiffres clés, commentaire, décisions et points à vérifier",
+      blocs: [
+        { encadre: "**À vérifier avant l'envoi :** … (seulement si la clôture du mois n'est pas terminée)" },
+        {
+          titre: "Les chiffres clés",
+          tableau: { colonnes: [["Indicateur", "texte"], ["Mois", "euros0"], ["Budget", "euros0"], ["An passé", "euros0"], ["Cumul", "euros0"], ["Budget cumulé", "euros0"]], lignes: [["…", 0, 0, 0, 0, 0]] },
+        },
+        { titre: "Le commentaire", texte: "…" },
+        { titre: "Les décisions à prendre", puces: ["…"] },
+        { titre: "À vérifier avant l'envoi", puces: ["…"] },
+      ],
+    },
+  ],
+  "synthese-direction": [
+    {
+      type: "docx",
+      pdf: true,
+      fichier: "Synthese-[destinataire]-AAAA-MM.docx",
+      titre: "Synthèse financière, [période]",
+      contenu: "une page pour la direction, les associés ou la banque, prête à imprimer",
+      blocs: [
+        { titre: "1. [Premier message, en une phrase]", texte: "Le chiffre, ce qu'il veut dire, ce qu'on fait." },
+        { titre: "2. [Deuxième message]", texte: "…" },
+        { titre: "3. [Troisième message]", texte: "…" },
+        { titre: "Les chiffres", tableau: { colonnes: [["Indicateur", "texte"], ["Montant", "euros0"], ["Évolution", "pourcent"]], lignes: [["…", 0, 0]] } },
+        { titre: "Les décisions attendues", puces: ["… (avant le JJ/MM)"] },
+      ],
+    },
+  ],
+  "relances-clients": [
+    {
+      type: "xlsx",
+      fichier: "Relances-clients-AAAA-MM-JJ.xlsx",
+      titre: "Relances clients",
+      contenu: "le tableau des relances par client et les factures écartées",
+      chiffres: [["Montant en retard", "euros"], ["Clients à relancer", "nombre"]],
+      onglets: [
+        {
+          nom: "Relances",
+          colonnes: [["Client", "texte"], ["Factures", "texte"], ["Montant dû", "euros"], ["Retard le plus ancien (jours)", "nombre"], ["Niveau", "statut"], ["Action", "texte"]],
+          total: ["Montant dû"],
+          notes: "Niveau : Basse (moins de 15 jours), Moyenne (15 à 60 jours), Haute (plus de 60 jours)",
+        },
+        { nom: "Écartées", colonnes: [["Client", "texte"], ["Facture", "texte"], ["Montant", "euros"], ["Pourquoi", "texte"]] },
+      ],
+    },
+    {
+      type: "docx",
+      fichier: "Brouillons-relances-AAAA-MM-JJ.docx",
+      titre: "Brouillons de relance",
+      contenu: "un brouillon de mail par client, prêt à relire et à envoyer",
+      blocs: [
+        { titre: "[Client 1]", mail: { a: "[adresse du client]", objet: "…", corps: "Bonjour,\n\n…\n\nBien cordialement,\n[Signature]" } },
+        { saut_de_page: true, titre: "[Client 2]", mail: { a: "…", objet: "…", corps: "…" } },
+      ],
+    },
+  ],
+  "echeances-fiscales-sociales": [
+    {
+      type: "xlsx",
+      fichier: "Echeances-AAAA-MM-JJ.xlsx",
+      titre: "Échéances fiscales, sociales et contractuelles",
+      contenu: "les 3 actions de la semaine et le tableau des échéances avec le lien officiel de chacune",
+      messages: "Les 3 actions de la semaine",
+      onglets: [
+        {
+          nom: "Échéances",
+          colonnes: [["Date", "date"], ["Échéance", "texte"], ["Source", "lien"], ["À préparer", "texte"], ["Qui", "texte"], ["Statut", "statut"]],
+          notes: "Les échéances qui tombent pendant une clôture ou des congés",
+        },
+      ],
+    },
+  ],
+};
 
 /* ─────────────────────────────── Les 24 agents ─────────────────────────────── */
 
@@ -852,10 +1144,15 @@ Remplacez les [crochets]. N'y mettez ni mot de passe, ni code d'accès, ni coord
 
 /* ─────────────────────────────── Fichiers à télécharger ─────────────────────────────── */
 
-const frSkill = (s: Skill): Skill => ({ name: s.name, description: fr(s.description), body: fr(s.body) });
+/** Compétence finale : typographie française, et la section Livrable avant les limites */
+function frSkill(s: Skill, agent: string): Skill {
+  const livrables = LIVRABLES[s.name];
+  if (!livrables) throw new Error(`Livrable manquant pour ${s.name}`);
+  return { name: s.name, description: fr(s.description), body: fr(s.body.replace("## Limites", `${sectionLivrable(livrables, agent)}## Limites`)) };
+}
 
 /** Les 24 agents, typographie française appliquée (page et fichiers téléchargés identiques) */
-const LISTE: Agent[] = AGENTS.map((a) => ({ ...a, name: fr(a.name), mission: fr(a.mission), skill: a.skill ? frSkill(a.skill) : undefined }));
+const LISTE: Agent[] = AGENTS.map((a) => ({ ...a, name: fr(a.name), mission: fr(a.mission), skill: a.skill ? frSkill(a.skill, a.name) : undefined }));
 
 const SKILL_AGENTS = LISTE.filter((a): a is Agent & { skill: Skill } => a.mode === "installer" && !!a.skill);
 
@@ -864,9 +1161,12 @@ export function skillFile(s: Skill): string {
   return `---\nname: ${s.name}\ndescription: ${s.description}\n---\n\n${s.body}\n`;
 }
 
-/** ZIP d'un agent, au format attendu par Claude : `<nom>/SKILL.md` */
+/** ZIP d'un agent, au format attendu par Claude : `<nom>/SKILL.md` et le script de mise en forme du livrable */
 export function agentZip(s: Skill): Uint8Array {
-  return createZip([{ path: `${s.name}/SKILL.md`, data: skillFile(s) }]);
+  return createZip([
+    { path: `${s.name}/SKILL.md`, data: skillFile(s) },
+    { path: `${s.name}/scripts/livrable_althoce.py`, data: LIVRABLE_ALTHOCE_PY },
+  ]);
 }
 
 export function agentFile(s: Skill): string {
@@ -915,9 +1215,11 @@ Prérequis : l'exécution de code activée (Paramètres > Capacités).
 
 ${installer}
 
-## Les 14 agents de La Centrale
+Chaque agent livre un fichier propre (Excel ou Word) : le script scripts/livrable_althoce.py, inclus dans chaque agent, le met en forme.
 
-Ils agissent directement dans vos logiciels. Ils tournent sur La Centrale, la plateforme d'IA souveraine d'Althoce : hébergée en France ou sur vos propres serveurs, avec des modèles open source par défaut.
+## Sur La Centrale : ces 14 agents, et bien d'autres
+
+Ils agissent directement dans vos logiciels. Ils tournent sur La Centrale, la plateforme d'IA souveraine d'Althoce : hébergée en France ou sur vos propres serveurs, avec des modèles open source par défaut. Plus besoin de passer par Claude : tout passe par une seule plateforme.
 Démo gratuite de 30 minutes : https://guide-gratuit-pi.vercel.app${BASE}#creneaux
 
 ${centrale}
@@ -1020,10 +1322,44 @@ export const DIRECTION_FINANCIERE = {
     contenu: fr(FICHE_ENTREPRISE),
   },
 
+  /** Le pitch, avant les agents (consigne d'Espoir du 10/12 au soir) */
+  niveaux: {
+    eyebrow: fr("Claude ou La Centrale"),
+    title: fr("Dans Claude, vos agents préparent. Sur La Centrale, ils agissent."),
+    intro: fr(
+      "Les 10 agents de ce guide fonctionnent dans Claude : ils lisent vos chiffres et vous rendent un fichier prêt à relire. Pour aller plus loin, il faut des agents qui écrivent dans vos logiciels : saisir, lettrer, imputer la banque, préparer les paiements, envoyer les relances. Cela demande une solution faite pour ça, avec des accès réglés, vos règles et une trace de chaque action : La Centrale, la solution agentique d'Althoce. Et vos chiffres ne sont pas confiés à Claude : La Centrale est hébergée en France ou sur vos propres serveurs."
+    ),
+    colonnes: [
+      {
+        icon: "folderCheck" as IconName,
+        title: fr("Dans Claude"),
+        sousTitre: fr("Les 10 agents à installer de ce guide"),
+        points: [
+          fr("Ils lisent vos chiffres et préparent l'analyse"),
+          fr("Ils livrent un fichier Excel ou Word propre, prêt à relire"),
+          fr("Vous saisissez et vous envoyez vous-même"),
+          fr("Vos données sont traitées par Claude : prenez un compte professionnel"),
+        ],
+      },
+      {
+        icon: "server" as IconName,
+        title: fr("Sur La Centrale"),
+        sousTitre: fr("Les 14 agents de ce guide, et bien d'autres"),
+        points: [
+          fr("Ils saisissent, lettrent, paient et relancent dans vos logiciels, après votre accord"),
+          fr("Vos données restent en France ou chez vous, avec des modèles open source par défaut"),
+          fr("Chaque accès est réglé, chaque action est tracée"),
+          fr("Plus besoin de passer par Claude : tout passe par une seule plateforme"),
+        ],
+      },
+    ],
+    note: fr("30 minutes en visio, 100 % gratuit, sans engagement."),
+  },
+
   agents: {
     title: fr("Les 24 agents, une seule mission chacun"),
     intro: fr(
-      "Chaque agent a une mission, une méthode et des limites claires. Les 10 agents à installer lisent vos chiffres et préparent : un tableau, une analyse, un brouillon. Les 14 autres agissent dans vos logiciels : ils saisissent, lettrent, paient, envoient ou surveillent chaque jour. Ceux-là tournent sur La Centrale."
+      "Chaque agent a une mission, une méthode et des limites claires. Les 10 agents à installer lisent vos chiffres et vous rendent un fichier propre, Excel ou Word, prêt à relire. Les 14 autres agissent dans vos logiciels : ils saisissent, lettrent, paient, envoient ou surveillent chaque jour. Ceux-là tournent sur La Centrale."
     ),
     pack: {
       title: fr("Les 10 agents, en un seul dossier"),
@@ -1043,12 +1379,17 @@ export const DIRECTION_FINANCIERE = {
 
   centrale: {
     eyebrow: fr("La Centrale by Althoce"),
-    title: fr("Les 14 agents qui agissent dans vos logiciels tournent sur La Centrale"),
+    title: fr("Ces 14 agents, et bien d'autres, tournent sur La Centrale"),
     intro: fr(
       "Saisir, lettrer, imputer la banque, préparer les paiements, envoyer les relances, surveiller chaque jour : ces agents écrivent dans vos logiciels de production. Nous les installons sur La Centrale, la plateforme d'IA souveraine d'Althoce, où vos agents, vos accès et vos règles sont au même endroit."
     ),
     question: fr("Vous ne voulez pas confier vos chiffres à une IA dont vous ne maîtrisez pas l'hébergement ? C'est pour cela que La Centrale existe."),
     points: [
+      {
+        icon: "layoutDashboard" as IconName,
+        title: fr("Plus besoin de passer par Claude"),
+        text: fr("Les agents de ce guide, ceux qui agissent dans vos logiciels, vos routines : tout passe par une seule plateforme."),
+      },
       {
         icon: "server" as IconName,
         title: fr("Vos données restent chez vous"),
@@ -1070,7 +1411,9 @@ export const DIRECTION_FINANCIERE = {
         text: fr("Écritures, paiements, envois : les agents préparent, vous validez."),
       },
     ],
-    surMesure: fr("Chaque agent est paramétré avec vous, sur vos logiciels et vos règles. On commence par un seul : celui qui vous fait gagner le plus de temps."),
+    listeTitre: fr("Les 14 agents de ce guide"),
+    autres: fr("Et bien d'autres"),
+    surMesure: fr("La Centrale propose aussi bien d'autres agents. Chacun est paramétré avec vous, sur vos logiciels et vos règles. On commence par un seul : celui qui vous fait gagner le plus de temps."),
     lien: { label: fr("Découvrir La Centrale"), href: "https://althoce.com/ia-souveraine/" },
     rappel: {
       title: fr("Les 14 autres agents : sur La Centrale"),
@@ -1090,10 +1433,18 @@ export const DIRECTION_FINANCIERE = {
       { icon: "plug" as IconName, title: fr("Vos logiciels"), text: fr("Comptabilité, banque, facturation : comment on les branche, même sans API.") },
       { icon: "route" as IconName, title: fr("Par où commencer"), text: fr("Un premier agent, sur la tâche qui vous coûte le plus de temps.") },
     ],
-    rappelTitle: fr("Vos agents IA, chez vous, sur une seule plateforme"),
+    rappelEyebrow: fr("La Centrale by Althoce"),
+    rappelTitle: fr("Tous vos agents sur une seule plateforme, vos données chez vous"),
     rappelText: fr(
-      "Les 10 agents se testent dès aujourd'hui dans Claude. Pour les 14 qui agissent dans vos logiciels, avec vos données hébergées en France ou chez vous, réservez la démo de La Centrale."
+      "Les 10 agents se testent dès aujourd'hui dans Claude. Pour passer à la vitesse supérieure, La Centrale réunit tous vos agents au même endroit, sans passer par Claude : ceux de ce guide, ceux qui agissent dans vos logiciels, et bien d'autres."
     ),
+    rappelPoints: [
+      fr("Les agents saisissent, lettrent, paient et relancent dans vos logiciels"),
+      fr("Hébergée en France ou sur vos serveurs, modèles open source par défaut"),
+      fr("Chaque action est tracée, rien ne part sans votre accord"),
+      fr("On commence par un agent, sur la tâche qui vous coûte le plus de temps"),
+    ],
+    rappelNote: fr("Démo de 30 minutes en visio, 100 % gratuite, sans engagement."),
   },
 
   prompts: PROMPTS.map((p) => ({ ...p, title: fr(p.title), prompt: fr(p.prompt) })),

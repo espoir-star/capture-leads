@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   DIRECTION_FINANCIERE as r,
   FICHE_ENTREPRISE,
@@ -16,6 +19,7 @@ import { getLeadMagnet, guideFormOptions } from "@/config/leadMagnets";
 import { getRessource } from "@/lib/ressources";
 import { shortLinkTarget } from "@/config/shortLinks";
 import { SEQUENCES } from "@/config/sequences";
+import { LIVRABLE_ALTHOCE_PY } from "@/content/guides/livrables/livrable-althoce";
 
 const installer = r.liste.filter((a) => a.mode === "installer");
 const centrale = r.liste.filter((a) => a.mode === "centrale");
@@ -25,11 +29,12 @@ function texts(): string[] {
     r.metaTitle, r.metaDescription, r.eyebrow, r.title, r.subtitle, ...r.promises, r.ctaDemo,
     r.commencer.title, ...r.commencer.etapes.flatMap((e) => [e.title, e.text]),
     r.fiche.title, r.fiche.text, ...r.fiche.steps,
+    r.niveaux.eyebrow, r.niveaux.title, r.niveaux.intro, r.niveaux.note, ...r.niveaux.colonnes.flatMap((c) => [c.title, c.sousTitre, ...c.points]),
     r.agents.title, r.agents.intro, r.agents.pack.title, r.agents.pack.text, ...r.agents.install, r.agents.prerequisite,
     ...r.poles.map((p) => p.title), ...r.liste.flatMap((a) => [a.name, a.mission, a.skill?.description ?? "x"]),
     r.centrale.eyebrow, r.centrale.title, r.centrale.intro, r.centrale.question, ...r.centrale.points.flatMap((x) => [x.title, x.text]),
-    r.centrale.surMesure, r.centrale.lien.label, r.centrale.rappel.title, r.centrale.rappel.text,
-    r.demo.eyebrow, r.demo.title, r.demo.text, ...r.demo.apports.flatMap((a) => [a.title, a.text]), r.demo.rappelTitle, r.demo.rappelText,
+    r.centrale.surMesure, r.centrale.listeTitre, r.centrale.autres, r.centrale.lien.label, r.centrale.rappel.title, r.centrale.rappel.text,
+    r.demo.eyebrow, r.demo.title, r.demo.text, ...r.demo.apports.flatMap((a) => [a.title, a.text]), r.demo.rappelEyebrow, r.demo.rappelTitle, r.demo.rappelText, ...r.demo.rappelPoints, r.demo.rappelNote,
     ...r.prompts.flatMap((p) => [p.title, p.prompt]), r.promptsNote,
     ...r.routines.flatMap((x) => [x.title, x.quand, x.prompt, ...x.agents]), ...r.routinesNote.steps, r.routinesNote.mensuel, r.routinesNote.prerequis,
     ...r.workflows.flatMap((w) => [w.title, w.prompt, ...w.steps.flatMap((s) => [s.agent, s.text])]), r.workflowsNote,
@@ -88,13 +93,35 @@ test("Direction financière : les 10 agents à installer sont des compétences C
     names.add(s.name);
     const file = skillFile(s);
     assert.ok(file.startsWith(`---\nname: ${s.name}\ndescription: `));
-    for (const h of ["## Rôle", "## Avant de commencer", "## Procédure", "## Format de sortie", "## Limites"]) assert.ok(file.includes(h), `${s.name} ${h}`);
+    const titres = ["## Rôle", "## Avant de commencer", "## Procédure", "## Format de sortie", "## Livrable", "## Limites"];
+    for (const h of titres) assert.ok(file.includes(h), `${s.name} ${h}`);
+    assert.deepEqual(titres.map((h) => file.indexOf(h)), [...titres.map((h) => file.indexOf(h))].sort((x, y) => x - y), s.name);
+    // le livrable : un fichier propre mis en forme par le script joint, pas un tableau brut (Espoir, 10/12)
+    assert.match(file, /python3 scripts\/livrable_althoce\.py livrable\.json/);
+    assert.match(file, /Ne recopie pas le tableau/);
+    const modeles = [...file.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => JSON.parse(m[1]));
+    assert.ok(modeles.length >= 1, s.name);
+    for (const m of modeles) {
+      assert.ok(["xlsx", "docx"].includes(m.type), s.name);
+      assert.ok(m.fichier.endsWith(`.${m.type}`) && !/\s/.test(m.fichier), m.fichier);
+      assert.equal(m.agent, a.name);
+      if (m.type === "xlsx") {
+        for (const o of m.onglets) {
+          const cols = o.colonnes.map((c: [string, string]) => c[0]);
+          for (const t of o.total ?? []) assert.ok(cols.includes(t), `${s.name} total ${t}`);
+          if (o.graphique) for (const x of [o.graphique.x, ...o.graphique.series]) assert.ok(cols.includes(x), `${s.name} graphique ${x}`);
+          assert.equal(o.lignes[0].length, cols.length, `${s.name} ${o.nom}`);
+        }
+      } else assert.ok(m.blocs.length > 0, s.name);
+    }
     assert.match(file, /Tu n'écris rien dans la comptabilité, tu n'envoies rien et tu ne paies rien/);
     assert.match(file, /N'invente aucun montant/);
     assert.match(file, /fiche entreprise/);
     const zip = agentZip(s);
     assert.equal(zip[0], 0x50); // « PK »
     assert.ok(Buffer.from(zip).includes(Buffer.from(`${s.name}/SKILL.md`)));
+    assert.ok(Buffer.from(zip).includes(Buffer.from(`${s.name}/scripts/livrable_althoce.py`)));
+    assert.ok(Buffer.from(zip).includes(Buffer.from("Préparé avec l'agent ")));
     assert.equal(agentHref(s), `/g/${r.slug}/agents/${s.name}.zip`);
     assert.equal(skillByFile(agentFile(s))?.name, s.name);
   }
@@ -119,6 +146,31 @@ test("Direction financière : les 10 agents à installer sont des compétences C
   assert.equal(r.fiche.href, `/g/${r.slug}/${r.fiche.file}`);
 });
 
+test("Direction financière : le script des livrables (Excel, Word, signature Althoce discrète)", () => {
+  // le module embarqué est la copie exacte du script Python (node scripts/livrables/generer.mjs)
+  assert.equal(LIVRABLE_ALTHOCE_PY, readFileSync("content/guides/livrables/livrable_althoce.py", "utf8"));
+  assert.match(LIVRABLE_ALTHOCE_PY, /Préparé avec l'agent " \+ agent/);
+  assert.match(LIVRABLE_ALTHOCE_PY, /althoce\.com/);
+  assert.doesNotMatch(LIVRABLE_ALTHOCE_PY, /—/);
+  const python = spawnSync("python3", ["--version"]);
+  if (python.status !== 0) return;
+  const dir = mkdtempSync(join(tmpdir(), "livrable-"));
+  const script = join(dir, "livrable_althoce.py");
+  writeFileSync(script, LIVRABLE_ALTHOCE_PY);
+  execFileSync("python3", ["-m", "py_compile", script]);
+  // avec openpyxl et python-docx, chaque modèle de JSON des 10 agents produit son fichier
+  if (spawnSync("python3", ["-c", "import openpyxl, docx"]).status !== 0) return;
+  for (const a of installer) {
+    const modeles = [...skillFile(a.skill!).matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => JSON.parse(m[1]));
+    modeles.forEach((m, i) => {
+      const spec = join(dir, `${a.skill!.name}-${i}.json`);
+      writeFileSync(spec, JSON.stringify({ ...m, fichier: join(dir, `${a.skill!.name}-${i}.${m.type}`) }));
+      const out = execFileSync("python3", [script, spec], { encoding: "utf8" });
+      assert.match(out, /Fichier créé/, a.skill!.name);
+    });
+  }
+});
+
 test("Direction financière : règles vérifiées le 10/12/2026 (routines, relances)", () => {
   // Claude ne propose pas de fréquence mensuelle : les routines du mois tournent les jours ouvrés et s'arrêtent seules
   for (const x of r.routines) {
@@ -140,20 +192,32 @@ test("Direction financière : règles vérifiées le 10/12/2026 (routines, relan
 
 test("Direction financière : La Centrale mise en avant, avec la démo sur la page (Espoir, 10/12)", () => {
   assert.match(r.subtitle, /La Centrale, notre plateforme d'IA souveraine/);
-  assert.match(r.centrale.points[0].text, /France ou sur vos propres serveurs, avec des modèles open source par défaut/);
+  assert.match(r.centrale.points.find((x) => x.title === "Vos données restent chez vous")!.text, /France ou sur vos propres serveurs, avec des modèles open source par défaut/);
   assert.match(r.centrale.question, /hébergement/);
   assert.equal(r.centrale.lien.href, "https://althoce.com/ia-souveraine/");
   const page = readFileSync(`app/g/${r.slug}/page.tsx`, "utf8");
   assert.match(page, /robots: \{ index: false, follow: false \}/);
   assert.match(page, /<BookingCalendar embedUrl=\{PRE_AUDIT_BOOKING_EMBED\} url=\{PRE_AUDIT_BOOKING_URL\} title="Démo de La Centrale"/);
   // ordre : commencer, fiche, agents, La Centrale et son agenda, prompts, routines, workflows, logiciel, avant, rappel
-  const order = ['id="commencer"', 'id="fiche"', 'id="agents"', 'id="centrale"', 'id="creneaux"', 'id="prompts"', 'id="routines"', 'id="workflows"', 'id="brancher"', 'id="avant"', 'id="rappel"'].map((k) => page.indexOf(k));
+  const order = ['id="commencer"', 'id="fiche"', 'id="plateforme"', 'id="agents"', 'id="centrale"', 'id="creneaux"', 'id="prompts"', 'id="routines"', 'id="workflows"', 'id="brancher"', 'id="avant"', 'id="rappel"'].map((k) => page.indexOf(k));
   assert.ok(order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1])), String(order));
   // le rappel La Centrale est posé là où les agents sont donnés
   const agents = page.slice(page.indexOf('id="agents"'), page.indexOf('id="centrale"'));
   assert.ok(agents.includes("<CentraleRappel />"));
   assert.match(page, /function CentraleRappel\(\)[\s\S]*?<DemoButton \/>/);
-  assert.ok((page.match(/<DemoButton \/>/g) ?? []).length >= 3);
+  assert.ok((page.match(/<DemoButton \/>/g) ?? []).length >= 4);
+  // pitch avant les agents, « et bien d'autres », plus besoin de passer par Claude, pitch final (Espoir, 10/12 au soir)
+  const plateforme = page.slice(page.indexOf('id="plateforme"'), page.indexOf('id="agents"'));
+  assert.ok(plateforme.includes("<DemoButton />"));
+  assert.match(r.niveaux.title, /Dans Claude, vos agents préparent\. Sur La Centrale, ils agissent\./);
+  assert.match(r.niveaux.intro, /La Centrale, la solution agentique d'Althoce/);
+  assert.match(r.niveaux.intro, /vos chiffres ne sont pas confiés à Claude/);
+  assert.match(r.niveaux.colonnes[1].sousTitre, /14 agents de ce guide, et bien d'autres/);
+  assert.match(r.centrale.title, /et bien d'autres/);
+  assert.equal(r.centrale.autres, "Et bien d'autres");
+  for (const t of [r.niveaux.colonnes[1].points.join(" "), r.centrale.points[0].title, r.demo.rappelText]) assert.match(t, /(Plus besoin de passer par Claude|sans passer par Claude)/);
+  const rappel = page.slice(page.indexOf('id="rappel"'));
+  assert.ok(rappel.includes("r.demo.rappelPoints") && rappel.includes('href="#creneaux"'));
 });
 
 test("Direction financière : typographie française, pas de tiret long, jamais FEC", () => {
