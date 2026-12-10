@@ -175,6 +175,14 @@ export const MERCI_AGENDAS = {
     title: "Démo gratuite",
     slug: "demo-connecteurs-merci",
   },
+  /** Démo de La Centrale (plateforme d'IA souveraine) : même agenda de 30 min que le pré-audit, suivi à part */
+  "demo-centrale": {
+    eyebrow: "DÉMO DE LA CENTRALE · 100 % GRATUIT",
+    url: PRE_AUDIT_BOOKING_URL,
+    embedUrl: PRE_AUDIT_BOOKING_EMBED,
+    title: "Démo de La Centrale",
+    slug: "demo-centrale-merci",
+  },
 } as const;
 export type MerciAgenda = keyof typeof MERCI_AGENDAS;
 

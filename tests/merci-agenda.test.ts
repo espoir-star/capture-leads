@@ -41,8 +41,14 @@ test("page merci : la ressource Sage ouvre l'agenda de la démo promise par le p
   // Sources officielles (04/12) : même démo, celle du connecteur Althoce promise par le post
   const sources = getRessource("claude-sources-officielles")!;
   assert.equal(sources.merci?.agenda, "demo-connecteurs");
+  // Direction financière (10/12) : la démo de La Centrale, sur l'agenda de 30 min du pré-audit, suivie à part
+  const centrale = MERCI_AGENDAS["demo-centrale"];
+  assert.equal(getRessource("direction-financiere-claude")?.merci?.agenda, "demo-centrale");
+  assert.equal(centrale.url, PRE_AUDIT_BOOKING_URL);
+  assert.equal(centrale.embedUrl, PRE_AUDIT_BOOKING_EMBED);
+  assert.equal(new Set(Object.values(MERCI_AGENDAS).map((a) => a.slug)).size, Object.keys(MERCI_AGENDAS).length);
   // Les autres ressources gardent le pré-audit
-  const demos = ["claude-sage", "claude-sources-officielles"];
+  const demos = ["claude-sage", "claude-sources-officielles", "direction-financiere-claude"];
   const autres = Object.values(RESSOURCES).filter((r) => !demos.includes(r.slug) && r.merci?.agenda);
   assert.deepEqual(autres.map((r) => r.slug), []);
 });

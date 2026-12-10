@@ -179,6 +179,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "direction-financiere-claude": {
+    slug: "direction-financiere-claude", resource: "direction-financiere-claude",
+    brevoListId: 33, brevoListName: "LM - Direction financière Claude",
+    vertical: "FINANCE", subsector: "DAF_FINANCE",
+    note: "Liste 33 et champs MG_*_33 créés et relus via API (npm run brevo:guide) le 10/12/2026. Post du 10/12 « 3 jours de clôture et de reporting chaque mois » (mot clé FINANCE) : DAF, RAF, dirigeants de PME, experts-comptables ; cible principale direction financière, d'où DAF_FINANCE. Formulaire comme les dernières ressources : entreprise obligatoire, sans horizon.",
+    sequence: "guide-direction-financiere-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
   "10-prompts-appels-offres": {
     slug: "10-prompts-appels-offres", resource: "10-prompts-appels-offres",
     brevoListId: 31, brevoListName: "LM - 10 prompts appels d'offres",

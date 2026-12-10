@@ -119,6 +119,37 @@ export const RESSOURCES: Record<string, Ressource> = {
     },
   },
   /* ─────────────────────────────────────────────────────────────
+   * La direction financière dans Claude (post du 10/12/2026, lien df1, mot clé FINANCE),
+   * DAF, RAF, dirigeants de PME, experts-comptables. 10 agents à installer, 12 prompts,
+   * 8 routines, 6 workflows ; les 14 agents qui agissent dans les logiciels sont sur La Centrale
+   * (consigne d'Espoir du 10/12) : la page merci ouvre la démo de La Centrale.
+   * Formulaire : entreprise obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "direction-financiere-claude": {
+    slug: "direction-financiere-claude",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Votre direction financière dans Claude\u00a0: <accent>6 pôles, 24 agents.</accent>",
+    sousTitre:
+      "Pour les DAF, RAF, dirigeants de PME et experts-comptables. Clôture, trésorerie, budget, reporting, relances, contrôle\u00a0: 10 agents à installer dans Claude, 12 prompts, 8 routines, 6 workflows et la fiche entreprise que tous les agents lisent. Avec la démo de La Centrale, notre plateforme d'IA souveraine, pour les agents qui agissent dans vos logiciels.",
+    resourceCard: {
+      titre: "La direction financière dans Claude\u00a0: 6 pôles, 24 agents, 50 ressources",
+      description: "10 agents prêts à installer, 12 prompts, 8 routines, 6 workflows, la fiche entreprise et le guide pour brancher votre logiciel.",
+      meta: "Lecture estimée\u00a0: 10 minutes",
+    },
+    pills: ["10 agents prêts à installer", "12 prompts, 8 routines, 6 workflows", "La fiche entreprise à remplir une fois", "Démo de La Centrale, 100\u00a0% gratuite"],
+    urlRessource: "/g/direction-financiere-claude",
+    style: "modal",
+    cta: "Recevoir les 50 ressources",
+    signature: "Espoir Mwami · Althoce",
+    merci: {
+      titre: "Vos 50 ressources sont dans votre boîte mail.",
+      agenda: "demo-centrale",
+      ctaTitre: "Voir La Centrale, notre plateforme d'IA souveraine, en démo\u00a0?",
+      ctaTexte:
+        "30 minutes en visio\u00a0: les agents qui saisissent, lettrent et relancent dans vos logiciels, avec vos données hébergées en France ou chez vous. Sans engagement.",
+    },
+  },
+  /* ─────────────────────────────────────────────────────────────
    * Claude et les sources officielles (post du 04/12/2026, lien so1, mot clé SOURCES),
    * experts-comptables, paie, juristes, DAF. Objectif : la démo du connecteur Sources
    * officielles d'Althoce (Espoir, 04/12). Formulaire : entreprise obligatoire, sans horizon.

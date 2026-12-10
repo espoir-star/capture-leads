@@ -141,6 +141,14 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // Post « J'ai branché Claude sur le BOFiP, le BOSS et Légifrance » (EC, paie, juristes, DAF ; mot clé SOURCES), publié le 04/12/2026 à 11 h 59 par Buffer.
     utm_content: "LI_EC_20261204_01",
   },
+  df1: {
+    slug: "direction-financiere-claude",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "direction_financiere_claude",
+    // Post « 3 jours de clôture et de reporting chaque mois » (DAF, RAF, dirigeants de PME, EC ; mot clé FINANCE), publié par Espoir le 10/12/2026.
+    utm_content: "LI_FIN_20261210_01",
+  },
   ao1: {
     slug: "10-prompts-appels-offres",
     utm_source: "linkedin",
