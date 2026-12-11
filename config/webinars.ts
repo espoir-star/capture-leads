@@ -157,6 +157,36 @@ export const WEBINARS: Record<string, WebinarConfig> = {
     sequence: "webinar-standard-v1",
     status: "open",
   },
+  /* Webinar du 17/12/2026, demandé par Espoir le 11/12 (« agents IA souverains », démo de La Centrale,
+   * Espoir anime seul). Liste Brevo 34 créée le 11/12. Événement Agenda espoir@contact.althoce.com
+   * avec Meet ; salle dans la variable Vercel WEBINAR_JOIN_URL__AGENTS_IA_SOUVERAINS (jamais ici).
+   * Faits sur La Centrale : althoce.com/ia-souveraine (hébergement en France ou chez le client,
+   * modèles open source par défaut, accès réglés, actions tracées, rien ne sort sans accord). */
+  "agents-ia-souverains": {
+    slug: "agents-ia-souverains",
+    resource: "webinar-agents-ia-souverains-2026-12",
+    brevoListId: 34,
+    brevoListName: "WB - Agents IA souverains (17/12/2026)",
+    vertical: "FINANCE",
+    subsector: null,
+    note: "Webinar du 17/12/2026 : agents IA souverains (La Centrale), dossiers clients traités sans ChatGPT ni Claude, démo en direct.",
+    title: "Des agents IA sur vos dossiers clients, sans rien envoyer à ChatGPT ni à Claude",
+    description:
+      "Démonstration en direct : des agents IA hébergés en France ou chez vous, sur des modèles open source. Vos dossiers ne sortent pas sans votre accord.",
+    audience: "Experts-comptables, DAF, avocats et dirigeants",
+    agenda: [
+      "Ce qui part quand on colle un dossier client dans ChatGPT ou Claude",
+      "IA souveraine, concrètement : où tourne le modèle, qui y a accès, ce qui est tracé",
+      "Démo en direct : pièces manquantes, synthèse d'un dossier, réponse à un client",
+      "Par où commencer : un premier agent, sur un périmètre défini avec vous",
+    ],
+    speaker: { name: "Espoir Mwami", role: "Fondateur d'Althoce, cabinet de conseil et d'intégration IA", photo: "/webinar/espoir-mwami.jpg" },
+    startsAt: "2026-12-17T11:00:00+01:00",
+    durationMin: 60,
+    platform: "google_meet",
+    sequence: "webinar-standard-v1",
+    status: "open",
+  },
 };
 
 /**

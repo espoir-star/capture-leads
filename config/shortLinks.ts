@@ -74,6 +74,16 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // lien envoyé en message privé.
     utm_content: "LI_EC_20261028_01",
   },
+  wb2: {
+    kind: "webinar",
+    slug: "agents-ia-souverains",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "webinar_agents_souverains_20261217",
+    // Post d'annonce « Commentez SOUVERAIN » (webinar du 17/12), publication prévue le 14/12/2026 :
+    // lien envoyé en réponse aux commentaires. Changer la date ici si le post part un autre jour.
+    utm_content: "LI_FIN_20261214_01",
+  },
   au1: {
     kind: "rdv",
     slug: "audit-connecteurs",
