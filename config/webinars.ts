@@ -184,6 +184,8 @@ export const WEBINARS: Record<string, WebinarConfig> = {
     startsAt: "2026-12-17T11:00:00+01:00",
     durationMin: 60,
     platform: "google_meet",
+    /* Grille remise en fin de direct (lien partagé dans le chat Meet), puis envoyée avec le replay. */
+    resources: [{ title: "10 questions avant de confier un dossier client à une IA", url: "https://guide-gratuit-pi.vercel.app/g/grille-ia-souveraine" }],
     sequence: "webinar-standard-v1",
     status: "open",
   },
