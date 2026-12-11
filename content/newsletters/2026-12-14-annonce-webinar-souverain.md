@@ -25,7 +25,7 @@ Jeudi 17 décembre à 11 h, je vous montre en direct une autre façon de faire :
 
 - Ce qui part quand on colle un dossier client dans ChatGPT ou Claude
 - IA souveraine, concrètement : où tourne le modèle, qui y a accès, ce qui est tracé
-- Démo en direct : pièces manquantes, synthèse d'un dossier, réponse à un client
+- Démo en direct sur 5 cas : collecte des pièces, saisie, bilan, TVA et échanges du quotidien avec les clients
 - Par où commencer : un premier agent, sur un périmètre défini avec vous
 
 Une heure, gratuit, sur Google Meet. À la fin du direct, je partage une grille : les 10 questions à poser avant de confier un dossier client à une IA.

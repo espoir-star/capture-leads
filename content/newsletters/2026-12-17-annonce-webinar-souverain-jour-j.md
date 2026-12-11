@@ -19,7 +19,7 @@ Bonjour,
 
 Le webinar sur les agents IA souverains commence ce matin à 11 h, sur Google Meet.
 
-Au programme : ce qui part quand on colle un dossier client dans ChatGPT ou Claude, puis une démo en direct de trois agents qui travaillent sur un dossier, hébergés en France ou chez vous.
+Au programme : ce qui part quand on colle un dossier client dans ChatGPT ou Claude, puis 5 cas en direct (collecte des pièces, saisie, bilan, TVA et échanges du quotidien avec les clients), avec des agents hébergés en France ou chez vous.
 
 À la fin du direct, je partage la grille des 10 questions à poser avant de confier un dossier client à une IA.
 

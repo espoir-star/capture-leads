@@ -1,8 +1,8 @@
 ---
 rubric: "Demain · 11 h"
-title: "Demain 11 h : trois agents IA en direct, et vos dossiers restent sous votre contrôle."
+title: "Demain 11 h : 5 cas de cabinet confiés à des agents IA, et vos dossiers restent sous votre contrôle."
 subject: "Demain 11 h : agents IA souverains, la démo en direct"
-previewText: "Pièces manquantes, synthèse de dossier, réponse client : montré en direct."
+previewText: "Collecte des pièces, saisie, bilan, TVA, échanges clients : montré en direct."
 scheduledAt: "2026-12-16T08:30:00+01:00"
 audience: annonce
 webinar: agents-ia-souverains
@@ -17,11 +17,15 @@ cta:
 
 Bonjour,
 
-Demain à 11 h, je fais travailler en direct trois agents IA sur un dossier fictif :
+Demain à 11 h, je montre en direct des agents IA au travail sur 5 cas du quotidien d'un cabinet, sur un dossier fictif :
 
-- **Pièces manquantes** : l'agent rapproche les pièces disponibles et prépare la demande de complément. Votre équipe relit avant d'envoyer.
-- **Synthèse d'un dossier** : l'agent croise les données du dossier et prépare les points à examiner.
-- **Réponse à un client** : l'agent retrouve le contexte de la demande et propose un brouillon, que vous complétez.
+- **Collecte des pièces** : repérer ce qui manque et préparer la relance du client.
+- **Saisie** : préparer la saisie des pièces reçues.
+- **Bilan** : passer le dossier en revue et lister les points à examiner.
+- **TVA** : préparer les contrôles avant la déclaration.
+- **Échanges du quotidien** : retrouver le contexte et préparer la réponse aux mails des clients.
+
+À chaque fois, l'agent prépare et votre équipe valide.
 
 Tout tourne sur La Centrale, notre plateforme d'agents IA : hébergée en France ou chez vous, modèles open source, accès réglés par agent et par collaborateur, chaque action tracée.
 

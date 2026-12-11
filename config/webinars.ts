@@ -169,7 +169,7 @@ export const WEBINARS: Record<string, WebinarConfig> = {
     brevoListName: "WB - Agents IA souverains (17/12/2026)",
     vertical: "FINANCE",
     subsector: null,
-    note: "Webinar du 17/12/2026 : agents IA souverains (La Centrale), dossiers clients traités sans ChatGPT ni Claude, démo en direct.",
+    note: "Webinar du 17/12/2026 : agents IA souverains (La Centrale), dossiers clients traités sans ChatGPT ni Claude, démo en direct de 5 cas choisis par Espoir le 11/12 : collecte des pièces, saisie, bilan, TVA, échanges du quotidien.",
     title: "Des agents IA sur vos dossiers clients, sans rien envoyer à ChatGPT ni à Claude",
     description:
       "Démonstration en direct : des agents IA hébergés en France ou chez vous, sur des modèles open source. Vos dossiers ne sortent pas sans votre accord.",
@@ -177,7 +177,7 @@ export const WEBINARS: Record<string, WebinarConfig> = {
     agenda: [
       "Ce qui part quand on colle un dossier client dans ChatGPT ou Claude",
       "IA souveraine, concrètement : où tourne le modèle, qui y a accès, ce qui est tracé",
-      "Démo en direct : pièces manquantes, synthèse d'un dossier, réponse à un client",
+      "Démo en direct sur 5 cas : collecte des pièces, saisie, bilan, TVA et échanges du quotidien avec les clients",
       "Par où commencer : un premier agent, sur un périmètre défini avec vous",
     ],
     speaker: { name: "Espoir Mwami", role: "Fondateur d'Althoce, cabinet de conseil et d'intégration IA", photo: "/webinar/espoir-mwami.jpg" },
