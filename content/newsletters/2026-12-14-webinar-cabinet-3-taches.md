@@ -1,8 +1,8 @@
 ---
 rubric: "Webinar · jeudi 17 décembre, 11 h"
 title: "Saisie, collecte des pièces, contrôles TVA : automatisés en direct, sur un dossier."
-subject: "Saisie, pièces, TVA : automatisées en direct jeudi à 11 h"
-previewText: "Trois tâches du quotidien de vos collaborateurs, un dossier, une heure en direct."
+subject: "Saisie automatisée à 100 %, pièces manquantes, contrôles TVA"
+previewText: "Je vous montre les trois en direct, sur un dossier client. Jeudi 17 décembre, 11 h."
 scheduledAt: "2026-12-14T08:30:00+01:00"
 audience: cabinets
 webinar: agents-ia-souverains

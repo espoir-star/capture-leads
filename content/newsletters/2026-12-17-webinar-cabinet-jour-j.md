@@ -1,8 +1,8 @@
 ---
 rubric: "Aujourd'hui · 11 h"
 title: "C'est aujourd'hui à 11 h : saisie, collecte des pièces et contrôles TVA, automatisés en direct."
-subject: "Aujourd'hui 11 h : saisie, pièces et TVA automatisées en direct"
-previewText: "Il est encore temps de vous inscrire. Votre lien de connexion arrive par email."
+subject: "Saisie, pièces, TVA : un agent IA les fait devant vous"
+previewText: "C'est aujourd'hui à 11 h. Il est encore temps de vous inscrire."
 scheduledAt: "2026-12-17T08:00:00+01:00"
 audience: cabinets
 webinar: agents-ia-souverains
