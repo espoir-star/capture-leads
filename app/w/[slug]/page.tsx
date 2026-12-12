@@ -10,7 +10,8 @@ import BrandLogo from "@/components/BrandLogo";
 /**
  * Landing d'inscription webinar : formulaire court (prénom, nom, email,
  * entreprise facultative), mêmes protections et même suivi de source que les
- * guides. Pages générées pour les webinars ouverts ; la démonstration (statut
+ * guides. Le formulaire suit directement le titre et la date (mobile) et reste
+ * visible à droite (grand écran). Pages générées pour les webinars ouverts ; la démonstration (statut
  * « draft ») n'existe que hors Production, formulaire fermé. Régénérée toutes
  * les 10 minutes : après le direct, la page annonce la clôture des inscriptions.
  */
@@ -64,19 +65,19 @@ export default async function PageWebinar({ params }: Props) {
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
       />
-      <div className="relative grid w-full max-w-5xl items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <section>
+      <div className="relative grid w-full max-w-5xl items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-x-12 lg:gap-y-0">
+        <section className="lg:col-start-1 lg:row-start-1">
           <div className="flex flex-wrap items-center gap-3">
             <BrandLogo size={26}/>
             <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold tracking-wide text-accent">
               {w.internalTest ? "RECETTE INTERNE · RÉSERVÉ À L’ÉQUIPE ALTHOCE" : "WEBINAR GRATUIT · EN DIRECT"}
             </span>
           </div>
-          {w.audience && <p className="mt-6 text-sm font-medium text-accent">{w.audience}</p>}
+          {w.audience && <p className="mt-5 text-sm font-medium text-accent sm:mt-6">{w.audience}</p>}
           <h1 className="mt-2 font-display text-[28px] font-bold leading-tight text-balance sm:text-[40px]">{w.title}</h1>
-          <p className="mt-4 text-base leading-relaxed text-secondaire sm:text-lg">{w.description}</p>
+          <p className="mt-3 text-base leading-relaxed text-secondaire sm:mt-4 sm:text-lg">{w.description}</p>
 
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3 rounded-xl border border-bordure bg-carte px-4 py-3.5">
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-3 rounded-xl sm:mt-6 border border-bordure bg-carte px-4 py-3.5">
             <li className="flex items-center gap-2 whitespace-nowrap text-sm font-medium">
               <Icone d={ICONES.agenda} />
               <span>{webinarDay(new Date(w.startsAt))}</span>
@@ -92,17 +93,37 @@ export default async function PageWebinar({ params }: Props) {
               <span>Google Meet</span>
             </li>
           </ul>
-          {!preview && !closed && (
-            <a
-              href="#inscription"
-              className="mt-5 flex w-full items-center justify-center rounded-full bg-action px-6 py-3.5 font-semibold text-white transition hover:bg-action-hover lg:hidden"
-            >
-              Je réserve ma place
-            </a>
-          )}
+        </section>
 
+        <section id="inscription" className="scroll-mt-6 rounded-[18px] border border-bordure bg-carte p-6 shadow-2xl sm:p-8 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <h2 className="font-display text-xl font-bold">Réserver ma place</h2>
+          <p className="mt-2 text-sm leading-relaxed text-secondaire">
+            Gratuit. Votre lien de connexion arrive par email. Le webinar est enregistré.
+          </p>
+          <div className="mt-5">
+            {preview ? (
+              <>
+                <p role="status" className="mb-4 rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm leading-relaxed">
+                  Aperçu de démonstration&nbsp;: inscriptions fermées. Le formulaire ci-dessous est désactivé.
+                </p>
+                {/* Formulaire réel, inactif : la capture refuse de toute façon un webinar « draft ». */}
+                <fieldset disabled aria-disabled className="opacity-70">
+                  <CaptureForm slug={w.slug} kind="webinar" cta="Je réserve ma place" redirectTo={`/w/${w.slug}/confirmation`} />
+                </fieldset>
+              </>
+            ) : closed ? (
+              <p role="status" className="rounded-xl border border-bordure bg-fond p-4 text-sm leading-relaxed">
+                Ce webinar a eu lieu&nbsp;: les inscriptions sont closes. Les inscrits reçoivent le replay par email.
+              </p>
+            ) : (
+              <CaptureForm slug={w.slug} kind="webinar" cta="Je réserve ma place" redirectTo={`/w/${w.slug}/confirmation`} />
+            )}
+          </div>
+        </section>
+
+        <section className="lg:col-start-1 lg:row-start-2">
           {w.agenda && w.agenda.length > 0 && (
-            <div className="mt-8">
+            <div className="lg:mt-8">
               <h2 className="text-xs font-bold tracking-widest text-accent">AU PROGRAMME</h2>
               <ul className="mt-3 space-y-2.5">
                 {w.agenda.map((item) => (
@@ -141,32 +162,6 @@ export default async function PageWebinar({ params }: Props) {
               </div>
             </div>
           )}
-        </section>
-
-        <section id="inscription" className="scroll-mt-6 rounded-[18px] border border-bordure bg-carte p-6 shadow-2xl sm:p-8">
-          <h2 className="font-display text-xl font-bold">Réserver ma place</h2>
-          <p className="mt-2 text-sm leading-relaxed text-secondaire">
-            Gratuit. Votre lien de connexion arrive par email. Le webinar est enregistré.
-          </p>
-          <div className="mt-5">
-            {preview ? (
-              <>
-                <p role="status" className="mb-4 rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm leading-relaxed">
-                  Aperçu de démonstration&nbsp;: inscriptions fermées. Le formulaire ci-dessous est désactivé.
-                </p>
-                {/* Formulaire réel, inactif : la capture refuse de toute façon un webinar « draft ». */}
-                <fieldset disabled aria-disabled className="opacity-70">
-                  <CaptureForm slug={w.slug} kind="webinar" cta="Je réserve ma place" redirectTo={`/w/${w.slug}/confirmation`} />
-                </fieldset>
-              </>
-            ) : closed ? (
-              <p role="status" className="rounded-xl border border-bordure bg-fond p-4 text-sm leading-relaxed">
-                Ce webinar a eu lieu&nbsp;: les inscriptions sont closes. Les inscrits reçoivent le replay par email.
-              </p>
-            ) : (
-              <CaptureForm slug={w.slug} kind="webinar" cta="Je réserve ma place" redirectTo={`/w/${w.slug}/confirmation`} />
-            )}
-          </div>
         </section>
       </div>
     </main>
