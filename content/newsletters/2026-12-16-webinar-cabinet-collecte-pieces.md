@@ -9,7 +9,7 @@ webinar: agents-ia-souverains
 tag: WEBINAR_FINANCE
 utmCampaign: webinar_agents_souverains_20261217
 utmContent: email_focus_pieces
-status: created
+status: scheduled
 cta:
   label: "Je réserve ma place"
   url: "https://guide-gratuit-pi.vercel.app/w/agents-ia-souverains"
