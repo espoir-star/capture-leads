@@ -4,7 +4,7 @@ title: "C'est aujourd'hui à 11 h : saisie, collecte des pièces et contrôles T
 subject: "Saisie, pièces, TVA : un agent IA les fait devant vous"
 previewText: "C'est aujourd'hui à 11 h. Il est encore temps de vous inscrire."
 scheduledAt: "2026-12-17T08:00:00+01:00"
-audience: cabinets
+audience: finance
 webinar: agents-ia-souverains
 tag: WEBINAR_FINANCE
 utmCampaign: webinar_agents_souverains_20261217

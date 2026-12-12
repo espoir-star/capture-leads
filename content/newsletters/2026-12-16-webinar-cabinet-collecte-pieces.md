@@ -4,7 +4,7 @@ title: "Demain 11 h : les pièces manquantes, repérées et réclamées par un a
 subject: "Les pièces manquantes, repérées et réclamées par un agent IA"
 previewText: "En direct demain à 11 h : l'agent trouve ce qui manque et prépare la relance du client."
 scheduledAt: "2026-12-16T08:30:00+01:00"
-audience: cabinets
+audience: finance
 webinar: agents-ia-souverains
 tag: WEBINAR_FINANCE
 utmCampaign: webinar_agents_souverains_20261217

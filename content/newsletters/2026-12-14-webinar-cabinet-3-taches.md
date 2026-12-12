@@ -4,7 +4,7 @@ title: "Saisie, collecte des pièces, contrôles TVA : automatisés en direct, s
 subject: "Saisie automatisée à 100 %, pièces manquantes, contrôles TVA"
 previewText: "Je vous montre les trois en direct, sur un dossier client. Jeudi 17 décembre, 11 h."
 scheduledAt: "2026-12-14T08:30:00+01:00"
-audience: cabinets
+audience: finance
 webinar: agents-ia-souverains
 tag: WEBINAR_FINANCE
 utmCampaign: webinar_agents_souverains_20261217
