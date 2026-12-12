@@ -121,6 +121,12 @@ export const AUDIENCES: Record<string, Audience> = {
   },
   daf: { label: "Newsletter DAF", segment: SEGMENTS.newsletterDaf, exclude: [SEGMENTS.dqRejected] },
   annonce: { label: "Annonce : toute la base envoyable", list: LISTS.annonceBase, exclude: [SEGMENTS.dqRejected] },
+  /* Webinar 17/12 (demande d'Espoir, 12/12/2026) : cibler les cabinets. Finance autorisée, hors DAF identifiés. */
+  cabinets: {
+    label: "Cabinets : newsletter Finance hors DAF",
+    segment: SEGMENTS.newsletterFinance,
+    exclude: [SEGMENTS.dqRejected, SEGMENTS.financeDaf],
+  },
 };
 
 /** Fuseau d'affichage des dates en dry run */
