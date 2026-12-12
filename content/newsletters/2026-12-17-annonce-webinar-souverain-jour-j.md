@@ -9,10 +9,11 @@ webinar: agents-ia-souverains
 tag: WEBINAR_FINANCE
 utmCampaign: webinar_agents_souverains_20261217
 utmContent: email_jour_j
-status: ready
+status: scheduled
 cta:
   label: "Je m'inscris pour 11 h"
   url: "https://guide-gratuit-pi.vercel.app/w/agents-ia-souverains"
+brevoCampaignId: 73
 ---
 
 Bonjour,
