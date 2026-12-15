@@ -292,7 +292,7 @@ for (const r of $input.all().map((i) => i.json).filter((r) => r && r.event_key &
 }
 return extra.map((id) => ({ json: { id } }));"""
 
-LOTS = r"""// Lots de 500 lignes au plus pour /api/marketing/score ; l'historique d'un contact n'est jamais coupé.
+LOTS = r"""// Lots de 150 lignes au plus (≈ 75 contacts, ≈ 20 s) pour /api/marketing/score, qui s'arrête à 60 s ; l'historique d'un contact n'est jamais coupé.
 const by = new Map();
 for (const r of $input.all().map((i) => i.json).filter((r) => r && r.event_key)) {
   if (!by.has(r.contact_id)) by.set(r.contact_id, []);
@@ -301,7 +301,7 @@ for (const r of $input.all().map((i) => i.json).filter((r) => r && r.event_key))
 const out = [];
 let batch = [];
 for (const rows of by.values()) {
-  if (batch.length && batch.length + rows.length > 500) { out.push({ json: { rows: batch } }); batch = []; }
+  if (batch.length && batch.length + rows.length > 150) { out.push({ json: { rows: batch } }); batch = []; }
   batch.push(...rows);
 }
 if (batch.length) out.push({ json: { rows: batch } });
