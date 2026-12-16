@@ -197,6 +197,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "claude-silae": {
+    slug: "claude-silae", resource: "claude-silae",
+    brevoListId: 36, brevoListName: "LM - Claude dans Silae",
+    vertical: "FINANCE", subsector: "EXPERTISE_COMPTABLE",
+    note: "Liste 36 et champs MG_*_36 créés et relus via API (npm run brevo:guide) le 16/12/2026. Post du 17/12 « Fin de mois : des jours entiers à monter la paie » (connecteur Claude × Silae, mot clé SILAE) : experts-comptables, responsables et gestionnaires de paie. Formulaire comme les dernières ressources : entreprise obligatoire, sans horizon.",
+    sequence: "guide-claude-silae-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
   "10-prompts-appels-offres": {
     slug: "10-prompts-appels-offres", resource: "10-prompts-appels-offres",
     brevoListId: 31, brevoListName: "LM - 10 prompts appels d'offres",
