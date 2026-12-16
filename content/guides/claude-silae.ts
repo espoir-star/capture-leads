@@ -57,7 +57,7 @@ const etapes: { title: string; text: string }[] = [
 /** Ce qu'il faut savoir */
 const savoir: { icon: IconName; title: string; text: string }[] = [
   { icon: "lock", title: "Les données des salariés sont anonymisées", text: "Le numéro de sécurité sociale, l'IBAN et les autres identifiants sensibles sont masqués avant d'arriver à l'IA, puis remis dans la réponse. Serveur en France, aucune donnée conservée, accord de traitement des données signé avec le cabinet." },
-  { icon: "plug", title: "C'est votre Silae", text: "Mêmes dossiers, mêmes droits, rien à changer dans le logiciel. Le connecteur passe par l'API que Silae ouvre aux cabinets et ne voit que les dossiers que votre clé désigne. Ce n'est pas un connecteur édité par Silae." },
+  { icon: "plug", title: "C'est votre Silae", text: "Mêmes dossiers, mêmes droits, rien à changer dans le logiciel. Le connecteur passe par l'API que Silae ouvre aux cabinets et ne voit que les dossiers que votre clé désigne." },
   { icon: "userCheck", title: "Votre gestionnaire relit, il valide", text: "Ce qui sort du cabinet demande toujours une confirmation : aucune déclaration préalable à l'embauche ne part à l'Urssaf sans votre oui." },
   { icon: "users", title: "Sans limite d'usage", text: "Un dossier ou tout le portefeuille. Avec Claude, ou une autre IA compatible comme ChatGPT ou Mistral." },
 ];
