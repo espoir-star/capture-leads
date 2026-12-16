@@ -48,7 +48,9 @@ test("page merci : la ressource Sage ouvre l'agenda de la démo promise par le p
   assert.equal(centrale.embedUrl, PRE_AUDIT_BOOKING_EMBED);
   assert.equal(new Set(Object.values(MERCI_AGENDAS).map((a) => a.slug)).size, Object.keys(MERCI_AGENDAS).length);
   // Les autres ressources gardent le pré-audit
-  const demos = ["claude-sage", "claude-sources-officielles", "direction-financiere-claude"];
+  // Cabinet d'expertise comptable (16/12) : même démo de La Centrale
+  assert.equal(getRessource("cabinet-expertise-comptable-claude")?.merci?.agenda, "demo-centrale");
+  const demos = ["claude-sage", "claude-sources-officielles", "direction-financiere-claude", "cabinet-expertise-comptable-claude"];
   const autres = Object.values(RESSOURCES).filter((r) => !demos.includes(r.slug) && r.merci?.agenda);
   assert.deepEqual(autres.map((r) => r.slug), []);
 });

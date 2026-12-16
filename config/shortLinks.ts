@@ -159,6 +159,15 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // Post « 3 jours de clôture et de reporting chaque mois » (DAF, RAF, dirigeants de PME, EC ; mot clé FINANCE), publié par Espoir le 10/12/2026.
     utm_content: "LI_FIN_20261210_01",
   },
+  cb1: {
+    slug: "cabinet-expertise-comptable-claude",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "cabinet_expertise_comptable_claude",
+    // Post « La saison des bilans, c'est 3 mois de rush » (5 pôles, 25 agents ; experts-comptables, dirigeants de cabinet, collaborateurs),
+    // transmis par Espoir le 16/12/2026. Mot clé et date de publication à confirmer : changer la date ici si le post part un autre jour.
+    utm_content: "LI_EC_20261216_01",
+  },
   ao1: {
     slug: "10-prompts-appels-offres",
     utm_source: "linkedin",
