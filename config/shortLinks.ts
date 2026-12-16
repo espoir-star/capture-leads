@@ -168,6 +168,15 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // transmis par Espoir le 16/12/2026. Mot clé et date de publication à confirmer : changer la date ici si le post part un autre jour.
     utm_content: "LI_EC_20261216_01",
   },
+  sl1: {
+    slug: "claude-silae",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "claude_silae",
+    // Post « Fin de mois : des jours entiers à monter la paie » (connecteur Claude × Silae, mot clé SILAE),
+    // programmé par Espoir le 17/12/2026 à 11 h. Changer la date ici si le post part un autre jour.
+    utm_content: "LI_EC_20261217_01",
+  },
   ao1: {
     slug: "10-prompts-appels-offres",
     utm_source: "linkedin",

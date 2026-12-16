@@ -150,6 +150,36 @@ export const RESSOURCES: Record<string, Ressource> = {
     },
   },
   /* ─────────────────────────────────────────────────────────────
+   * Claude dans Silae (post du 17/12/2026 « Fin de mois : des jours entiers à monter la paie »,
+   * lien sl1, mot clé SILAE) : la carte des 285 opérations et la marche à suivre. Objectif :
+   * le rendez-vous (consigne d'Espoir du 16/12) ; la page merci ouvre l'agenda des connecteurs.
+   * Ne pas dire qui a construit le connecteur. Formulaire : entreprise obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "claude-silae": {
+    slug: "claude-silae",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Le connecteur Claude\u00a0×\u00a0Silae\u00a0: <accent>la carte des 285 opérations.</accent>",
+    sousTitre:
+      "Pour les experts-comptables, responsables et gestionnaires de paie. Ce que Claude sait faire dans Silae, en lecture et en écriture, et la marche à suivre pour le brancher dans votre cabinet, en trois étapes.",
+    resourceCard: {
+      titre: "Claude dans Silae\u00a0: la carte des 285\u00a0opérations et la marche à suivre",
+      description: "Les 10 familles d'opérations, ce que votre service paie peut lui demander et les trois étapes pour le brancher.",
+      meta: "Lecture estimée\u00a0: 4 minutes",
+    },
+    pills: ["285 opérations, en lecture et en écriture", "Données des salariés anonymisées", "Claude, ChatGPT ou Mistral", "Rendez-vous 100\u00a0% gratuit"],
+    urlRessource: "/g/claude-silae",
+    style: "modal",
+    cta: "Recevoir la carte",
+    signature: "Espoir Mwami · Althoce",
+    merci: {
+      titre: "La carte est dans votre boîte mail.",
+      agenda: "demo-connecteurs",
+      ctaTitre: "Le brancher dans votre cabinet\u00a0?",
+      ctaTexte:
+        "30 minutes en visio, sur votre cas\u00a0: votre contrat Silae, vos dossiers de paie, ce que votre service fait encore à la main. Vous repartez en sachant ce que Claude prend en charge chez vous. Sans engagement.",
+    },
+  },
+  /* ─────────────────────────────────────────────────────────────
    * La direction financière dans Claude (post du 10/12/2026, lien df1, mot clé FINANCE),
    * DAF, RAF, dirigeants de PME, experts-comptables. 10 agents à installer, 12 prompts,
    * 8 routines, 6 workflows ; les 14 agents qui agissent dans les logiciels sont sur La Centrale
