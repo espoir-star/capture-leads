@@ -119,6 +119,37 @@ export const RESSOURCES: Record<string, Ressource> = {
     },
   },
   /* ─────────────────────────────────────────────────────────────
+   * Le cabinet d'expertise comptable dans Claude (post du 16/12/2026 « La saison des bilans,
+   * c'est 3 mois de rush »), experts-comptables, dirigeants de cabinet, collaborateurs.
+   * 10 agents à installer, 12 prompts, 8 routines, 5 workflows ; les 15 agents qui agissent
+   * dans les logiciels sont sur La Centrale (même schéma que la Direction financière) :
+   * la page merci ouvre la démo de La Centrale. Formulaire : entreprise obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "cabinet-expertise-comptable-claude": {
+    slug: "cabinet-expertise-comptable-claude",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Votre cabinet d'expertise comptable dans Claude\u00a0: <accent>5 pôles, 25 agents.</accent>",
+    sousTitre:
+      "Pour les experts-comptables, dirigeants de cabinet et collaborateurs. Production, révision, fiscal, social, relation client\u00a0: 10 agents à installer dans Claude, 12 prompts, 8 routines, 5 workflows et la fiche cabinet que tous les agents lisent. Avec la démo de La Centrale, notre plateforme d'IA souveraine, pour les agents qui agissent dans vos logiciels.",
+    resourceCard: {
+      titre: "Le cabinet d'expertise comptable dans Claude\u00a0: 5 pôles, 25 agents, 50 ressources",
+      description: "10 agents prêts à installer, 12 prompts, 8 routines, 5 workflows, la fiche cabinet et le guide pour brancher votre logiciel.",
+      meta: "Lecture estimée\u00a0: 10 minutes",
+    },
+    pills: ["10 agents prêts à installer", "12 prompts, 8 routines, 5 workflows", "La fiche cabinet à remplir une fois", "Démo de La Centrale, 100\u00a0% gratuite"],
+    urlRessource: "/g/cabinet-expertise-comptable-claude",
+    style: "modal",
+    cta: "Recevoir les 50 ressources",
+    signature: "Espoir Mwami · Althoce",
+    merci: {
+      titre: "Vos 50 ressources sont dans votre boîte mail.",
+      agenda: "demo-centrale",
+      ctaTitre: "Voir La Centrale, notre plateforme d'IA souveraine, en démo\u00a0?",
+      ctaTexte:
+        "30 minutes en visio\u00a0: les agents qui saisissent, lettrent, préparent les déclarations et relancent dans vos logiciels, avec les données de vos clients hébergées en France ou chez vous. Sans engagement.",
+    },
+  },
+  /* ─────────────────────────────────────────────────────────────
    * La direction financière dans Claude (post du 10/12/2026, lien df1, mot clé FINANCE),
    * DAF, RAF, dirigeants de PME, experts-comptables. 10 agents à installer, 12 prompts,
    * 8 routines, 6 workflows ; les 14 agents qui agissent dans les logiciels sont sur La Centrale

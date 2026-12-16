@@ -188,6 +188,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "cabinet-expertise-comptable-claude": {
+    slug: "cabinet-expertise-comptable-claude", resource: "cabinet-expertise-comptable-claude",
+    brevoListId: 35, brevoListName: "LM - Cabinet expertise comptable Claude",
+    vertical: "FINANCE", subsector: "EXPERTISE_COMPTABLE",
+    note: "Liste 35 et champs MG_*_35 créés et relus via API (npm run brevo:guide) le 16/12/2026. Post « La saison des bilans, c'est 3 mois de rush » (5 pôles, 25 agents) : experts-comptables, dirigeants de cabinet, collaborateurs. Formulaire comme les dernières ressources : entreprise obligatoire, sans horizon.",
+    sequence: "guide-cabinet-expertise-comptable-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
   "10-prompts-appels-offres": {
     slug: "10-prompts-appels-offres", resource: "10-prompts-appels-offres",
     brevoListId: 31, brevoListName: "LM - 10 prompts appels d'offres",
