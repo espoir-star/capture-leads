@@ -209,14 +209,34 @@ export default function Page() {
 
         <Section id="rgpd" eyebrow={r.rgpd.eyebrow} title={r.rgpd.title}>
           <p className="max-w-[620px] text-[14.5px] leading-relaxed text-secondaire">{r.rgpd.intro}</p>
-          <div className="mt-5 rounded-xl border border-accent/30 bg-accent/5 p-4 sm:p-5">
+          <div id="connecteur" className="mt-5 scroll-mt-8 rounded-[18px] border border-accent/30 bg-accent/5 p-5 sm:p-6">
+            <p className="flex items-start gap-2.5 text-[16px] font-semibold leading-snug">
+              <Icon name="plug" size={17} className="mt-[2px] shrink-0 text-accent" />
+              {r.rgpd.connecteur.title}
+            </p>
+            <p className="mt-2.5 text-[13.5px] leading-relaxed text-secondaire">{r.rgpd.connecteur.text}</p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {r.rgpd.connecteur.points.map((x) => (
+                <li key={x} className="flex items-start gap-2 text-[13px] leading-snug text-texte">
+                  <Icon name="check" size={14} className="mt-[2px] shrink-0 text-accent" />
+                  {x}
+                </li>
+              ))}
+            </ul>
+            <a href="#creneaux" className={`${primary} mt-5`}>
+              {r.rgpd.connecteur.cta}
+              <Icon name="arrowDown" size={14} />
+            </a>
+          </div>
+          <div className="mt-4 rounded-xl border border-bordure bg-carte p-4 sm:p-5">
             <p className="flex items-start gap-2.5 text-[15px] font-semibold leading-snug">
               <Icon name="shieldCheck" size={16} className="mt-[2px] shrink-0 text-accent" />
               {r.rgpd.compte.title}
             </p>
             <p className="mt-2 text-[13.5px] leading-relaxed text-secondaire">{r.rgpd.compte.text}</p>
           </div>
-          <ol className={`${card} mt-4 divide-y divide-bordure`}>
+          <p className={`${label} mt-7 text-discret`}>{r.rgpd.etapesTitre}</p>
+          <ol className={`${card} mt-3 divide-y divide-bordure`}>
             {r.rgpd.etapes.map((e, i) => (
               <li key={e.title} className="flex gap-4 px-5 py-4 sm:px-6">
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent/10 text-[12.5px] font-semibold tabular-nums text-accent">{i + 1}</span>
@@ -274,6 +294,19 @@ export default function Page() {
             <span className="mr-3">{installer} agents à installer dans Claude</span>
             <ModeBadge mode="centrale" />
             <span>{centrale} agents sur La Centrale</span>
+          </div>
+          <div className="mt-5 flex flex-col items-start gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+            <div className="min-w-0">
+              <p className="flex items-start gap-2.5 text-[15px] font-semibold leading-snug">
+                <Icon name="plug" size={16} className="mt-[2px] shrink-0 text-accent" />
+                {r.agents.connecteur.title}
+              </p>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-secondaire">{r.agents.connecteur.text}</p>
+            </div>
+            <a href="#connecteur" className={smallGhost}>
+              {r.agents.connecteur.lien}
+              <Icon name="arrowUpRight" size={13} />
+            </a>
           </div>
           <div className="mt-6 grid gap-4">
             {r.poles.map((p) => (
