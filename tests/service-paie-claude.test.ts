@@ -29,7 +29,8 @@ function texts(): string[] {
     r.metaTitle, r.metaDescription, r.eyebrow, r.title, r.subtitle, ...r.promises, r.ctaDemo,
     r.commencer.title, ...r.commencer.etapes.flatMap((e) => [e.title, e.text]),
     r.fiche.title, r.fiche.text, ...r.fiche.steps,
-    r.rgpd.eyebrow, r.rgpd.title, r.rgpd.intro, r.rgpd.compte.title, r.rgpd.compte.text, ...r.rgpd.etapes.flatMap((e) => [e.title, e.text]), r.rgpd.note, r.rgpd.contenu,
+    r.rgpd.eyebrow, r.rgpd.title, r.rgpd.intro, r.rgpd.connecteur.title, r.rgpd.connecteur.text, ...r.rgpd.connecteur.points, r.rgpd.connecteur.cta, r.rgpd.etapesTitre,
+    r.agents.connecteur.title, r.agents.connecteur.text, r.agents.connecteur.lien, r.rgpd.compte.title, r.rgpd.compte.text, ...r.rgpd.etapes.flatMap((e) => [e.title, e.text]), r.rgpd.note, r.rgpd.contenu,
     r.niveaux.eyebrow, r.niveaux.title, r.niveaux.intro, r.niveaux.note, ...r.niveaux.colonnes.flatMap((c) => [c.title, c.sousTitre, ...c.points]),
     r.agents.title, r.agents.intro, r.agents.pack.title, r.agents.pack.text, ...r.agents.install, r.agents.prerequisite,
     ...r.poles.map((p) => p.title), ...r.liste.flatMap((a) => [a.name, a.mission, a.skill?.description ?? "x"]),
@@ -95,7 +96,15 @@ test("Service paie : la méthode RGPD du post (compte professionnel, données ma
   assert.match(r.rgpd.compte.text, /Claude Team ou Enterprise, jamais un compte personnel/);
   assert.match(r.rgpd.compte.text, /ne servent pas à entraîner les modèles par défaut/);
   assert.deepEqual(r.rgpd.etapes.map((e) => e.title), ["Le matricule à la place du nom", "Seulement les colonnes utiles", "Jamais de données de santé", "Les noms, remis chez vous"]);
-  assert.match(r.rgpd.note, /pseudonymisées, pas anonymes/);
+  assert.match(r.rgpd.note, /pseudonymisation/);
+  // le connecteur sécurisé, quel que soit le logiciel, qui anonymise les données (consigne d'Espoir du 19/12), sans jargon
+  assert.match(r.rgpd.connecteur.text, /Quel que soit votre logiciel de paie.*anonymise les données des salariés avant qu'elles n'arrivent à Claude/);
+  assert.match(r.agents.connecteur.text, /anonymise les données des salariés/);
+  assert.match(METHODE_RGPD, /## Le plus simple : le connecteur sécurisé/);
+  assert.doesNotMatch(texts().join(" ") + METHODE_RGPD, /\bMCP\b/);
+  const pageRgpd = readFileSync(`app/g/${r.slug}/page.tsx`, "utf8");
+  assert.ok(pageRgpd.indexOf('id="connecteur"') > pageRgpd.indexOf('id="rgpd"'));
+  assert.ok(pageRgpd.includes('href="#connecteur"'));
   assert.ok(METHODE_RGPD.includes("## Le compte IA professionnel à utiliser"));
   assert.equal(r.rgpd.href, `/g/${r.slug}/${r.rgpd.file}`);
   assert.ok(readFileSync(`app/g/${r.slug}/methode-rgpd.md/route.ts`, "utf8").includes("rgpd.contenu"));

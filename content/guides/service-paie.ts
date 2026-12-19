@@ -1140,21 +1140,40 @@ const RGPD_ETAPES = [
   },
 ];
 
+const CONNECTEUR = {
+  title: "Le connecteur sécurisé entre votre logiciel de paie et Claude",
+  text: "Quel que soit votre logiciel de paie, Althoce construit le connecteur qui le relie à Claude de façon sécurisée. Il anonymise les données des salariés avant qu'elles n'arrivent à Claude : le nom devient un matricule, et le numéro de sécurité sociale, l'IBAN, l'adresse et les données de santé ne sortent jamais. Les agents travaillent sur les vraies données du dossier, sans export ni copier-coller.",
+  points: [
+    "Quel que soit votre logiciel de paie, même sans API",
+    "Les données des salariés anonymisées avant d'arriver à Claude",
+    "En lecture seule pour les agents de ce guide : rien n'est modifié dans votre logiciel",
+    "Installé sur rendez-vous, sur vos serveurs ou sur un serveur hébergé en France",
+  ],
+};
+
 const RGPD_COMPTE =
   "Claude Team ou Enterprise, jamais un compte personnel. Sur ces offres, vos conversations ne servent pas à entraîner les modèles par défaut, et l'addendum de traitement des données d'Anthropic s'applique. Ou La Centrale, hébergée en France ou sur vos propres serveurs.";
 
 const RGPD_NOTE =
-  "Des données masquées par matricule restent des données personnelles : elles sont pseudonymisées, pas anonymes. Le compte professionnel reste donc indispensable. C'est le principe de minimisation du RGPD : seulement les données nécessaires à la tâche.";
+  "Connecteur ou exports masqués, seules les données utiles à la tâche partent : c'est le principe de minimisation du RGPD. Au sens du RGPD, des données rattachées à un matricule restent des données personnelles (on parle de pseudonymisation) : le compte professionnel reste donc indispensable.";
 
 export const METHODE_RGPD = `# La méthode RGPD : masquer les données des salariés avant l'envoi
 
 Une paie, ce sont des données personnelles, et parfois des données de santé. Deux règles avant d'envoyer quoi que ce soit à une IA : un compte professionnel, et seulement les données utiles à la tâche.
 
+## Le plus simple : le connecteur sécurisé
+
+${CONNECTEUR.text}
+
+${CONNECTEUR.points.map((x) => `- ${x}`).join("\n")}
+
+Il se met en place sur rendez-vous : https://guide-gratuit-pi.vercel.app${BASE}#creneaux
+
 ## Le compte IA professionnel à utiliser
 
 ${RGPD_COMPTE}
 
-## Masquer les données, en 4 étapes
+## Sans connecteur : masquer vos exports, en 4 étapes
 
 ${RGPD_ETAPES.map((e, i) => `${i + 1}. ${e.title}. ${e.text}`).join("\n")}
 
@@ -1222,7 +1241,7 @@ La page complète : https://guide-gratuit-pi.vercel.app${BASE}
 ## Par où commencer
 
 1. Remplissez fiche-dossier-paie.md pour chaque dossier et ajoutez les fiches à un projet Claude « Paie ».
-2. Lisez methode-rgpd.md : un compte IA professionnel, le matricule à la place du nom, rien de médical. Puis branchez votre logiciel de paie, ou préparez les exports masqués (journal de paie, bulletins, DSN, relevés d'heures).
+2. Lisez methode-rgpd.md. Le plus simple : le connecteur sécurisé d'Althoce relie votre logiciel de paie à Claude et anonymise les données des salariés (sur rendez-vous). Sans connecteur : un compte IA professionnel et des exports masqués (le matricule à la place du nom, rien de médical).
 3. Installez trois agents pour commencer : Variables, Contrôle et Questions.
 
 ## Installer un agent
@@ -1320,8 +1339,8 @@ export const SERVICE_PAIE = {
         text: fr("Convention collective, temps de travail, primes habituelles, calendrier de la paie : une seule fois par dossier. Ajoutez les fiches à un projet Claude « Paie » : tous les agents les lisent."),
       },
       {
-        title: fr("Masquez les données, puis branchez vos outils"),
-        text: fr("Un compte IA professionnel, le matricule à la place du nom, rien de médical : la méthode RGPD est juste en dessous. Puis le connecteur de votre logiciel de paie, ou vos exports."),
+        title: fr("Branchez votre logiciel de paie, en sécurité"),
+        text: fr("Le connecteur sécurisé d'Althoce relie votre logiciel de paie à Claude et anonymise les données des salariés avant qu'elles n'arrivent à Claude. Sans connecteur : un compte IA professionnel et vos exports masqués, avec la méthode juste en dessous."),
       },
       {
         title: fr("Installez trois agents"),
@@ -1350,8 +1369,15 @@ export const SERVICE_PAIE = {
     eyebrow: fr("La méthode RGPD"),
     title: fr("Masquer les données des salariés avant l'envoi"),
     intro: fr(
-      "Une paie, ce sont des données personnelles, et parfois des données de santé. Deux règles avant d'envoyer quoi que ce soit à une IA : un compte professionnel, et seulement les données utiles à la tâche."
+      "Une paie, ce sont des données personnelles, et parfois des données de santé. Deux règles avant d'envoyer quoi que ce soit à une IA : un compte professionnel, et seulement les données utiles à la tâche. Le plus simple : un connecteur qui s'en charge pour vous."
     ),
+    connecteur: {
+      title: fr(CONNECTEUR.title),
+      text: fr(CONNECTEUR.text),
+      points: CONNECTEUR.points.map(fr),
+      cta: fr("Voir le connecteur en démo"),
+    },
+    etapesTitre: fr("Sans connecteur : masquer vos exports, en 4 étapes"),
     compte: { title: fr("Le compte IA professionnel à utiliser"), text: fr(RGPD_COMPTE) },
     etapes: RGPD_ETAPES.map((e) => ({ title: fr(e.title), text: fr(e.text) })),
     note: fr(RGPD_NOTE),
@@ -1376,7 +1402,7 @@ export const SERVICE_PAIE = {
           fr("Ils lisent les données de paie et préparent le travail"),
           fr("Ils livrent un fichier Excel ou Word propre, prêt à relire"),
           fr("Vous saisissez, déclarez et envoyez vous-même"),
-          fr("Les données sont traitées par Claude : compte professionnel et données masquées"),
+          fr("Les données des salariés passent par le connecteur sécurisé, qui les anonymise"),
         ],
       },
       {
@@ -1411,6 +1437,13 @@ export const SERVICE_PAIE = {
       fr("Choisissez le fichier : l'agent apparaît dans votre liste. Recommencez pour chaque agent."),
     ],
     prerequisite: fr("Prérequis : l'exécution de code activée (Paramètres > Capacités). Sur Team et Enterprise, un propriétaire l'active d'abord pour tous."),
+    connecteur: {
+      title: fr("Branchés sur votre logiciel de paie, avec des données anonymisées"),
+      text: fr(
+        "Quel que soit votre logiciel de paie, Althoce construit le connecteur sécurisé qui le relie à Claude. Les agents lisent les vraies données du dossier, et le connecteur anonymise les données des salariés avant qu'elles n'arrivent à Claude."
+      ),
+      lien: fr("Voir le connecteur sécurisé"),
+    },
   },
   poles: POLES.map((p) => ({ ...p, title: fr(p.title) })),
   liste: LISTE,
@@ -1521,7 +1554,7 @@ export const SERVICE_PAIE = {
       {
         icon: "plug" as IconName,
         title: fr("Votre logiciel de paie"),
-        text: fr("Althoce construit le connecteur de votre logiciel de paie, même s'il n'a pas d'API. Il s'installe sur rendez-vous, en local, sur vos serveurs ou sur un serveur hébergé en France. Les 10 agents à installer n'ont besoin que d'un accès en lecture."),
+        text: fr("Quel que soit votre logiciel de paie, même sans API, Althoce construit le connecteur sécurisé qui le relie à Claude. Il anonymise les données des salariés avant qu'elles n'arrivent à Claude. Il s'installe sur rendez-vous, sur vos serveurs ou sur un serveur hébergé en France. Les 10 agents à installer n'ont besoin que d'un accès en lecture."),
       },
       {
         icon: "scale" as IconName,
@@ -1543,7 +1576,7 @@ export const SERVICE_PAIE = {
   },
 
   before: [
-    { icon: "shieldCheck" as IconName, title: fr("Un compte IA professionnel"), text: fr("Les données des salariés sont personnelles : Claude Team ou Enterprise, avec l'addendum de traitement des données, et la méthode RGPD de cette page. Ou La Centrale, hébergée chez vous.") },
+    { icon: "shieldCheck" as IconName, title: fr("Un compte IA professionnel"), text: fr("Les données des salariés sont personnelles : Claude Team ou Enterprise, avec l'addendum de traitement des données, et le connecteur sécurisé qui les anonymise (ou la méthode RGPD de cette page). Ou La Centrale, hébergée chez vous.") },
     { icon: "lock" as IconName, title: fr("Des accès en lecture"), text: fr("Pour les 10 agents à installer, un connecteur en lecture suffit : ils ne modifient rien dans votre logiciel de paie.") },
     { icon: "calendar" as IconName, title: fr("La date des données"), text: fr("Chaque agent écrit la date des données qu'il a lues. Un export d'hier donne un contrôle d'hier.") },
     { icon: "userCheck" as IconName, title: fr("L'IA prépare, le gestionnaire valide"), text: fr("Rien ne part sans son accord : ni bulletin, ni déclaration, ni réponse à un salarié.") },
