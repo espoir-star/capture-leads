@@ -169,13 +169,21 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     utm_content: "LI_EC_20261216_01",
   },
   sl1: {
-    slug: "claude-silae",
+    // Ancien post SILAE du 17/12, retiré par Espoir le 18/12 : le lien mène à la ressource paie qui le remplace.
+    slug: "service-paie-claude",
     utm_source: "linkedin",
     utm_medium: "organic",
     utm_campaign: "claude_silae",
-    // Post « Fin de mois : des jours entiers à monter la paie » (connecteur Claude × Silae, mot clé SILAE),
-    // programmé par Espoir le 17/12/2026 à 11 h. Changer la date ici si le post part un autre jour.
     utm_content: "LI_EC_20261217_01",
+  },
+  pa1: {
+    slug: "service-paie-claude",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "service_paie_claude",
+    // Post « La paie de fin de mois : 3 jours de variables, de contrôles et de déclarations » (5 pôles, 20 agents,
+    // mot clé PAIE), publié par Espoir le 18/12/2026. Changer la date ici si le post est parti un autre jour.
+    utm_content: "LI_EC_20261218_01",
   },
   ao1: {
     slug: "10-prompts-appels-offres",

@@ -57,6 +57,15 @@ const turnstileSiteKey =
 const nextConfig = {
   reactStrictMode: true,
   env: { NEXT_PUBLIC_TURNSTILE_SITE_KEY: turnstileSiteKey },
+  async redirects() {
+    // Ressource Claude dans Silae (post retiré le 18/12/2026) : remplacée par le service paie le 19/12.
+    // Temporaire (307) : les liens déjà envoyés restent utilisables.
+    return [
+      { source: "/g/claude-silae", destination: "/g/service-paie-claude", permanent: false },
+      { source: "/r/claude-silae", destination: "/r/service-paie-claude", permanent: false },
+      { source: "/r/claude-silae/merci", destination: "/r/service-paie-claude/merci", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

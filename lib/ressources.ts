@@ -150,33 +150,63 @@ export const RESSOURCES: Record<string, Ressource> = {
     },
   },
   /* ─────────────────────────────────────────────────────────────
-   * Claude dans Silae (post du 17/12/2026 « Fin de mois : des jours entiers à monter la paie »,
-   * lien sl1, mot clé SILAE) : la carte des 285 opérations et la marche à suivre. Objectif :
-   * le rendez-vous (consigne d'Espoir du 16/12) ; la page merci ouvre l'agenda des connecteurs.
-   * Ne pas dire qui a construit le connecteur. Formulaire : entreprise obligatoire, sans horizon.
+   * Le service paie dans Claude (post du 18/12/2026 « La paie de fin de mois : 3 jours de variables,
+   * de contrôles et de déclarations », lien pa1, mot clé PAIE) : 5 pôles, 20 agents, 40 ressources,
+   * la fiche dossier et la méthode RGPD. Même schéma que le Cabinet : démo de La Centrale sur la page
+   * merci. Formulaire : entreprise obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "service-paie-claude": {
+    slug: "service-paie-claude",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Votre service paie dans Claude\u00a0: <accent>5 pôles, 20 agents.</accent>",
+    sousTitre:
+      "Pour les experts-comptables, gestionnaires et responsables de paie, RAF. Variables, bulletins, entrées et sorties, déclarations, questions des salariés\u00a0: 10 agents à installer dans Claude, 10 prompts, 6 routines, 4 workflows, la fiche dossier et la méthode RGPD. Avec la démo de La Centrale, notre plateforme d'IA souveraine, pour les agents qui agissent dans vos logiciels.",
+    resourceCard: {
+      titre: "Le service paie dans Claude\u00a0: 5 pôles, 20 agents, 40 ressources",
+      description: "10 agents prêts à installer, 10 prompts, 6 routines, 4 workflows, la fiche dossier et la méthode RGPD pour masquer les données des salariés.",
+      meta: "Lecture estimée\u00a0: 10 minutes",
+    },
+    pills: ["10 agents prêts à installer", "10 prompts, 6 routines, 4 workflows", "La méthode RGPD pour les données des salariés", "Démo de La Centrale, 100\u00a0% gratuite"],
+    urlRessource: "/g/service-paie-claude",
+    style: "modal",
+    cta: "Recevoir les 40 ressources",
+    signature: "Espoir Mwami · Althoce",
+    merci: {
+      titre: "Vos 40 ressources sont dans votre boîte mail.",
+      agenda: "demo-centrale",
+      ctaTitre: "Voir La Centrale, notre plateforme d'IA souveraine, en démo\u00a0?",
+      ctaTexte:
+        "30 minutes en visio\u00a0: les agents qui saisissent les variables, déposent la DSN et envoient les bulletins dans vos logiciels, avec les données des salariés hébergées en France ou chez vous. Sans engagement.",
+    },
+  },
+  /* ─────────────────────────────────────────────────────────────
+   * Ancienne ressource Claude dans Silae (post du 17/12 retiré par Espoir le 18/12, remplacée par
+   * le service paie le 19/12). /r/claude-silae et /g/claude-silae redirigent vers la ressource paie
+   * (next.config.mjs). L'entrée reste pour les inscrits du 17 et du 18/12 : leurs emails (relance J+2)
+   * reprennent ce titre et ce lien, ceux du service paie. Plus aucune mention de Silae.
    * ──────────────────────────────────────────────────────────── */
   "claude-silae": {
     slug: "claude-silae",
     badge: "RESSOURCE GRATUITE",
-    titre: "Le connecteur Claude\u00a0×\u00a0Silae\u00a0: <accent>la carte des 285 opérations.</accent>",
+    titre: "Votre service paie dans Claude\u00a0: <accent>5 pôles, 20 agents.</accent>",
     sousTitre:
-      "Pour les experts-comptables, responsables et gestionnaires de paie. Ce que Claude sait faire dans Silae, en lecture et en écriture, et la marche à suivre pour le brancher dans votre cabinet, en trois étapes.",
+      "Pour les experts-comptables, gestionnaires et responsables de paie, RAF. Variables, bulletins, entrées et sorties, déclarations, questions des salariés\u00a0: 10 agents à installer dans Claude, 10 prompts, 6 routines, 4 workflows, la fiche dossier et la méthode RGPD. Avec la démo de La Centrale, notre plateforme d'IA souveraine, pour les agents qui agissent dans vos logiciels.",
     resourceCard: {
-      titre: "Claude dans Silae\u00a0: la carte des 285\u00a0opérations et la marche à suivre",
-      description: "Les 10 familles d'opérations, ce que votre service paie peut lui demander et les trois étapes pour le brancher.",
-      meta: "Lecture estimée\u00a0: 4 minutes",
+      titre: "Le service paie dans Claude\u00a0: 5 pôles, 20 agents, 40 ressources",
+      description: "10 agents prêts à installer, 10 prompts, 6 routines, 4 workflows, la fiche dossier et la méthode RGPD pour masquer les données des salariés.",
+      meta: "Lecture estimée\u00a0: 10 minutes",
     },
-    pills: ["285 opérations, en lecture et en écriture", "Données des salariés anonymisées", "Claude, ChatGPT ou Mistral", "Rendez-vous 100\u00a0% gratuit"],
-    urlRessource: "/g/claude-silae",
+    pills: ["10 agents prêts à installer", "10 prompts, 6 routines, 4 workflows", "La méthode RGPD pour les données des salariés", "Démo de La Centrale, 100\u00a0% gratuite"],
+    urlRessource: "/g/service-paie-claude",
     style: "modal",
-    cta: "Recevoir la carte",
+    cta: "Recevoir les 40 ressources",
     signature: "Espoir Mwami · Althoce",
     merci: {
-      titre: "La carte est dans votre boîte mail.",
-      agenda: "demo-connecteurs",
-      ctaTitre: "Le brancher dans votre cabinet\u00a0?",
+      titre: "Vos 40 ressources sont dans votre boîte mail.",
+      agenda: "demo-centrale",
+      ctaTitre: "Voir La Centrale, notre plateforme d'IA souveraine, en démo\u00a0?",
       ctaTexte:
-        "30 minutes en visio, sur votre cas\u00a0: votre contrat Silae, vos dossiers de paie, ce que votre service fait encore à la main. Vous repartez en sachant ce que Claude prend en charge chez vous. Sans engagement.",
+        "30 minutes en visio\u00a0: les agents qui saisissent les variables, déposent la DSN et envoient les bulletins dans vos logiciels, avec les données des salariés hébergées en France ou chez vous. Sans engagement.",
     },
   },
   /* ─────────────────────────────────────────────────────────────
