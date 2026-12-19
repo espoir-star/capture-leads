@@ -51,7 +51,9 @@ export const SEQUENCES = {
   "guide-sources-officielles-v1": genericGuide("guide-sources-officielles-v1", "Claude et les sources officielles"),
   "guide-direction-financiere-v1": genericGuide("guide-direction-financiere-v1", "La direction financière dans Claude"),
   "guide-cabinet-expertise-comptable-v1": genericGuide("guide-cabinet-expertise-comptable-v1", "Le cabinet d'expertise comptable dans Claude"),
-  "guide-claude-silae-v1": genericGuide("guide-claude-silae-v1", "Claude dans Silae"),
+  // Ancienne identité Silae (post retiré le 18/12) : gardée pour les inscrits du 17 et du 18/12.
+  "guide-claude-silae-v1": genericGuide("guide-claude-silae-v1", "Claude dans Silae (remplacé par le service paie)"),
+  "guide-service-paie-v1": genericGuide("guide-service-paie-v1", "Le service paie dans Claude"),
   "guide-claude-meta-ads-v1": genericGuide("guide-claude-meta-ads-v1", "Claude × Meta Ads"),
   "guide-copilot-8-cas-v1": genericGuide("guide-copilot-8-cas-v1", "Copilot : 8 cas d'usage"),
   "guide-claude-droit-v1": genericGuide("guide-claude-droit-v1", "Claude pour le droit"),
