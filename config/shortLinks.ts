@@ -159,6 +159,14 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // Post « 3 jours de clôture et de reporting chaque mois » (DAF, RAF, dirigeants de PME, EC ; mot clé FINANCE), publié par Espoir le 10/12/2026.
     utm_content: "LI_FIN_20261210_01",
   },
+  df2: {
+    slug: "direction-financiere-claude",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "direction_financiere_claude",
+    // Nouveau post « Lundi 8h : la prévision de trésorerie est à jour » (6 pôles, 24 agents, 50 ressources ; mot clé FINANCE), publié par Espoir le 21/12/2026.
+    utm_content: "LI_FIN_20261221_01",
+  },
   cb1: {
     slug: "cabinet-expertise-comptable-claude",
     utm_source: "linkedin",

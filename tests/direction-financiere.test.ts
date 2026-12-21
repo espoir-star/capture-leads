@@ -241,4 +241,8 @@ test("Direction financière : capture avec formulaire, liste 33, lien df1, séqu
     shortLinkTarget("df1"),
     "/r/direction-financiere-claude?utm_source=linkedin&utm_medium=organic&utm_campaign=direction_financiere_claude&utm_content=LI_FIN_20261210_01"
   );
+  assert.equal(
+    shortLinkTarget("df2"),
+    "/r/direction-financiere-claude?utm_source=linkedin&utm_medium=organic&utm_campaign=direction_financiere_claude&utm_content=LI_FIN_20261221_01"
+  );
 });
