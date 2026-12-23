@@ -206,6 +206,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "revision-comptable-claude": {
+    slug: "revision-comptable-claude", resource: "revision-comptable-claude",
+    brevoListId: 38, brevoListName: "LM - Révision comptable dans Claude",
+    vertical: "FINANCE", subsector: "EXPERTISE_COMPTABLE",
+    note: "Liste 38 et champs MG_*_38 créés et relus via API (npm run brevo:guide) le 23/12/2026. Post « Réviser un dossier : 2 jours. Avec 12 agents dans Claude, un par cycle : 2 heures » (11 cycles, 12 agents, 30 ressources, mot clé RÉVISION) : experts-comptables, chefs de mission, collaborateurs. Formulaire comme les dernières ressources : entreprise obligatoire, sans horizon.",
+    sequence: "guide-revision-comptable-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
   "claude-silae": {
     slug: "claude-silae", resource: "claude-silae",
     brevoListId: 36, brevoListName: "LM - Claude dans Silae",
