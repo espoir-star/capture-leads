@@ -193,6 +193,15 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // mot clé PAIE), publié par Espoir le 18/12/2026. Changer la date ici si le post est parti un autre jour.
     utm_content: "LI_EC_20261218_01",
   },
+  rc1: {
+    slug: "revision-comptable-claude",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "revision_comptable_claude",
+    // Post « Réviser un dossier : 2 jours. Avec 12 agents dans Claude, un par cycle : 2 heures » (11 cycles,
+    // 12 agents, mot clé RÉVISION), transmis par Espoir le 23/12/2026. Changer la date ici si le post part un autre jour.
+    utm_content: "LI_EC_20261223_01",
+  },
   ao1: {
     slug: "10-prompts-appels-offres",
     utm_source: "linkedin",

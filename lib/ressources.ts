@@ -180,6 +180,37 @@ export const RESSOURCES: Record<string, Ressource> = {
     },
   },
   /* ─────────────────────────────────────────────────────────────
+   * La révision d'un dossier dans Claude (post du 23/12/2026 « Réviser un dossier : 2 jours. Avec
+   * 12 agents dans Claude, un par cycle : 2 heures », lien rc1, mot clé RÉVISION) : 11 cycles,
+   * 12 agents à installer, 30 ressources, la méthode du cabinet. Les agents sont « branchés sur votre
+   * logiciel comptable » : la page merci ouvre la démo du connecteur (comme Sage et les sources
+   * officielles). Formulaire : entreprise obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "revision-comptable-claude": {
+    slug: "revision-comptable-claude",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Réviser un dossier dans Claude\u00a0: <accent>11 cycles, 12 agents.</accent>",
+    sousTitre:
+      "Pour les experts-comptables, chefs de mission et collaborateurs. Un agent par cycle, de la trésorerie aux charges et produits, et un pour la note de synthèse\u00a0: 12 agents à installer dans Claude, 10\u00a0prompts, 5 routines, 3 workflows, la méthode du cabinet et le guide pour les brancher sur votre logiciel comptable.",
+    resourceCard: {
+      titre: "La révision d'un dossier dans Claude\u00a0: 11 cycles, 12 agents, 30\u00a0ressources",
+      description: "12 agents prêts à installer, 10 prompts, 5 routines, 3 workflows, la méthode du cabinet à renseigner une fois et le guide pour brancher votre logiciel comptable.",
+      meta: "Lecture estimée\u00a0: 10 minutes",
+    },
+    pills: ["12 agents prêts à installer", "10 prompts, 5 routines, 3 workflows", "Votre méthode, renseignée une fois", "Démo du connecteur, 100\u00a0% gratuite"],
+    urlRessource: "/g/revision-comptable-claude",
+    style: "modal",
+    cta: "Recevoir les 30 ressources",
+    signature: "Espoir Mwami · Althoce",
+    merci: {
+      titre: "Vos 30 ressources sont dans votre boîte mail.",
+      agenda: "demo-connecteurs",
+      ctaTitre: "Voir les agents réviser un dossier, branchés sur un logiciel comptable\u00a0?",
+      ctaTexte:
+        "30 minutes en visio, sur un dossier de démonstration\u00a0: le connecteur lit la balance et le grand livre, les agents passent les cycles et préparent la note de synthèse. Sans engagement.",
+    },
+  },
+  /* ─────────────────────────────────────────────────────────────
    * Ancienne ressource Claude dans Silae (post du 17/12 retiré par Espoir le 18/12, remplacée par
    * le service paie le 19/12). /r/claude-silae et /g/claude-silae redirigent vers la ressource paie
    * (next.config.mjs). L'entrée reste pour les inscrits du 17 et du 18/12 : leurs emails (relance J+2)
