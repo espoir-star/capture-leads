@@ -372,7 +372,7 @@ export default function Page() {
                     <div className="min-w-0">
                       <h3 className="text-[15px] font-semibold leading-snug">{m.title}</h3>
                       <p className="mt-1 text-[13.5px] leading-relaxed text-secondaire">{m.quand}</p>
-                      <p className="mt-1.5 text-[12.5px] text-discret">Préparée par&nbsp;: {agents(m.agents)}</p>
+                      <p className="mt-1.5 text-[12.5px] text-discret">{agents(m.agents)}</p>
                     </div>
                     <a href={modeleHref(m)} download={m.file} className={smallGhost}>
                       Télécharger

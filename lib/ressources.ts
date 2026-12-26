@@ -222,10 +222,10 @@ export const RESSOURCES: Record<string, Ressource> = {
     badge: "RESSOURCE GRATUITE",
     titre: "Vos missions de conseil dans Claude\u00a0: <accent>10 agents, 3 étapes.</accent>",
     sousTitre:
-      "Pour les experts-comptables et les dirigeants de cabinets. Repérer les missions, produire le prévisionnel, le dossier de financement ou le plan de trésorerie, puis rédiger la proposition\u00a0: 10 agents à installer dans Claude, 8 prompts, 4 modèles de propositions, 3 workflows et le guide pour les brancher sur votre logiciel comptable.",
+      "Pour les experts-comptables et les dirigeants de cabinets. Repérer les missions, produire le prévisionnel, le dossier de financement ou le plan de trésorerie, puis rédiger la proposition\u00a0: 10\u00a0agents à installer dans Claude, 8\u00a0prompts, 4\u00a0modèles de propositions, 3\u00a0workflows et le guide pour les brancher sur votre logiciel comptable.",
     resourceCard: {
       titre: "Les missions de conseil dans Claude\u00a0: 10 agents, 25\u00a0ressources",
-      description: "10 agents prêts à installer, 8 prompts, 4 modèles de propositions, 3 workflows, votre offre de conseil à renseigner une fois et le guide pour brancher votre logiciel comptable.",
+      description: "10\u00a0agents prêts à installer, 8\u00a0prompts, 4\u00a0modèles de propositions, 3\u00a0workflows, votre offre de conseil à renseigner une fois et le guide pour brancher votre logiciel comptable.",
       meta: "Lecture estimée\u00a0: 10 minutes",
     },
     pills: ["10 agents prêts à installer", "8 prompts, 4 modèles, 3 workflows", "Branchés sur votre logiciel comptable", "Démo du connecteur, 100\u00a0% gratuite"],

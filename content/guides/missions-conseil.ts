@@ -1285,7 +1285,7 @@ export const CONSEIL = {
   /** <accent>…</accent> = mot mis en avant (bleu du site) */
   title: fr("Vos dossiers, vos missions de conseil : <accent>10 agents dans Claude.</accent>"),
   subtitle: fr(
-    "Pour les experts-comptables et les dirigeants de cabinets. 25\u00a0ressources : 10 agents à installer dans Claude, du repérage à la proposition, 8 prompts, 4 modèles de propositions et 3 workflows. Avec votre offre de conseil, renseignée une seule fois, et le guide pour brancher les agents sur votre logiciel comptable."
+    "Pour les experts-comptables et les dirigeants de cabinets. 25\u00a0ressources : 10\u00a0agents à installer dans Claude, du repérage à la proposition, 8\u00a0prompts, 4\u00a0modèles de propositions et 3\u00a0workflows. Avec votre offre de conseil, renseignée une seule fois, et le guide pour brancher les agents sur votre logiciel comptable."
   ),
   promises: ["10 agents prêts à installer", "8 prompts, 4 modèles, 3 workflows", "Branchés sur votre logiciel comptable", "Démo du connecteur, 100 % gratuite"].map(fr),
   ctaDemo: fr("Réserver ma démo du connecteur"),
