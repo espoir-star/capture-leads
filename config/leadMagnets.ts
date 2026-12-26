@@ -215,6 +215,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "missions-conseil-claude": {
+    slug: "missions-conseil-claude", resource: "missions-conseil-claude",
+    brevoListId: 39, brevoListName: "LM - Missions de conseil dans Claude",
+    vertical: "FINANCE", subsector: "EXPERTISE_COMPTABLE",
+    note: "Liste 39 et champs MG_*_39 créés et relus via API (npm run brevo:guide) le 26/12/2026. Post « Vos clients veulent du conseil. Vos équipes n'ont pas le temps de le produire. » (3 étapes, 10 agents, 25 ressources, mot clé CONSEIL) : experts-comptables, dirigeants de cabinets. Formulaire comme les dernières ressources : entreprise obligatoire, sans horizon.",
+    sequence: "guide-missions-conseil-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
   "claude-silae": {
     slug: "claude-silae", resource: "claude-silae",
     brevoListId: 36, brevoListName: "LM - Claude dans Silae",

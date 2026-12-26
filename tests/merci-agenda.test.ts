@@ -55,7 +55,9 @@ test("page merci : la ressource Sage ouvre l'agenda de la démo promise par le p
   assert.equal(getRessource("claude-silae")?.merci?.agenda, "demo-centrale");
   // Révision comptable (23/12) : agents « branchés sur votre logiciel comptable », la démo du connecteur
   assert.equal(getRessource("revision-comptable-claude")?.merci?.agenda, "demo-connecteurs");
-  const demos = ["claude-sage", "claude-sources-officielles", "direction-financiere-claude", "cabinet-expertise-comptable-claude", "service-paie-claude", "claude-silae", "revision-comptable-claude"];
+  // Missions de conseil (25/12) : agents « branchés sur votre logiciel comptable », la démo du connecteur
+  assert.equal(getRessource("missions-conseil-claude")?.merci?.agenda, "demo-connecteurs");
+  const demos = ["claude-sage", "claude-sources-officielles", "direction-financiere-claude", "cabinet-expertise-comptable-claude", "service-paie-claude", "claude-silae", "revision-comptable-claude", "missions-conseil-claude"];
   const autres = Object.values(RESSOURCES).filter((r) => !demos.includes(r.slug) && r.merci?.agenda);
   assert.deepEqual(autres.map((r) => r.slug), []);
 });

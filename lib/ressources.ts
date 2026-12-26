@@ -211,6 +211,37 @@ export const RESSOURCES: Record<string, Ressource> = {
     },
   },
   /* ─────────────────────────────────────────────────────────────
+   * Les missions de conseil dans Claude (post du 25/12/2026 « Vos clients veulent du conseil. Vos
+   * équipes n'ont pas le temps de le produire. », lien mc1, mot clé CONSEIL) : 3 étapes, 10 agents à
+   * installer, 25 ressources, l'offre de conseil du cabinet. Les agents sont « branchés sur votre logiciel
+   * comptable » : la page merci ouvre la démo du connecteur (comme la révision). Formulaire : entreprise
+   * obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "missions-conseil-claude": {
+    slug: "missions-conseil-claude",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Vos missions de conseil dans Claude\u00a0: <accent>10 agents, 3 étapes.</accent>",
+    sousTitre:
+      "Pour les experts-comptables et les dirigeants de cabinets. Repérer les missions, produire le prévisionnel, le dossier de financement ou le plan de trésorerie, puis rédiger la proposition\u00a0: 10\u00a0agents à installer dans Claude, 8\u00a0prompts, 4\u00a0modèles de propositions, 3\u00a0workflows et le guide pour les brancher sur votre logiciel comptable.",
+    resourceCard: {
+      titre: "Les missions de conseil dans Claude\u00a0: 10 agents, 25\u00a0ressources",
+      description: "10\u00a0agents prêts à installer, 8\u00a0prompts, 4\u00a0modèles de propositions, 3\u00a0workflows, votre offre de conseil à renseigner une fois et le guide pour brancher votre logiciel comptable.",
+      meta: "Lecture estimée\u00a0: 10 minutes",
+    },
+    pills: ["10 agents prêts à installer", "8 prompts, 4 modèles, 3 workflows", "Branchés sur votre logiciel comptable", "Démo du connecteur, 100\u00a0% gratuite"],
+    urlRessource: "/g/missions-conseil-claude",
+    style: "modal",
+    cta: "Recevoir les 25 ressources",
+    signature: "Espoir Mwami · Althoce",
+    merci: {
+      titre: "Vos 25 ressources sont dans votre boîte mail.",
+      agenda: "demo-connecteurs",
+      ctaTitre: "Voir les agents préparer une mission de conseil, branchés sur un logiciel comptable\u00a0?",
+      ctaTexte:
+        "30 minutes en visio, sur un dossier de démonstration\u00a0: le connecteur lit la balance et le grand livre, les agents repèrent la mission, préparent le dossier et rédigent la proposition. Sans engagement.",
+    },
+  },
+  /* ─────────────────────────────────────────────────────────────
    * Ancienne ressource Claude dans Silae (post du 17/12 retiré par Espoir le 18/12, remplacée par
    * le service paie le 19/12). /r/claude-silae et /g/claude-silae redirigent vers la ressource paie
    * (next.config.mjs). L'entrée reste pour les inscrits du 17 et du 18/12 : leurs emails (relance J+2)
