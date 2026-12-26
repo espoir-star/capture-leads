@@ -202,6 +202,15 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // 12 agents, mot clé RÉVISION), transmis par Espoir le 23/12/2026. Changer la date ici si le post part un autre jour.
     utm_content: "LI_EC_20261223_01",
   },
+  mc1: {
+    slug: "missions-conseil-claude",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "missions_conseil_claude",
+    // Post « Vos clients veulent du conseil. Vos équipes n'ont pas le temps de le produire. » (10 agents,
+    // 25 ressources, mot clé CONSEIL), publié par Espoir le 25/12/2026.
+    utm_content: "LI_EC_20261225_01",
+  },
   ao1: {
     slug: "10-prompts-appels-offres",
     utm_source: "linkedin",
