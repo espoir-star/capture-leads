@@ -267,6 +267,10 @@ test("Service paie : capture avec formulaire, liste 37, lien pa1, séquence déd
     shortLinkTarget("pa1"),
     "/r/service-paie-claude?utm_source=linkedin&utm_medium=organic&utm_campaign=service_paie_claude&utm_content=LI_EC_20261218_01"
   );
+  assert.equal(
+    shortLinkTarget("pa2"),
+    "/r/service-paie-claude?utm_source=linkedin&utm_medium=organic&utm_campaign=service_paie_claude&utm_content=LI_EC_20261229_01"
+  );
   // l'ancienne ressource Silae : ses liens mènent au service paie, ses inscrits reçoivent le service paie
   assert.match(shortLinkTarget("sl1") ?? "", /^\/r\/service-paie-claude\?/);
   const silae = getRessource("claude-silae")!;

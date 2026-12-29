@@ -193,6 +193,15 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // mot clé PAIE), publié par Espoir le 18/12/2026. Changer la date ici si le post est parti un autre jour.
     utm_content: "LI_EC_20261218_01",
   },
+  pa2: {
+    slug: "service-paie-claude",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "service_paie_claude",
+    // Nouveau post « Une erreur sur un bulletin de paie, c'est un salarié qui appelle » (5 pôles, 20 agents,
+    // 40 ressources ; mot clé PAIE), publié par Espoir le 29/12/2026. Même ressource que pa1, mesuré à part.
+    utm_content: "LI_EC_20261229_01",
+  },
   rc1: {
     slug: "revision-comptable-claude",
     utm_source: "linkedin",
