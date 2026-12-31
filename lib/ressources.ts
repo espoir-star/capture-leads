@@ -242,6 +242,37 @@ export const RESSOURCES: Record<string, Ressource> = {
     },
   },
   /* ─────────────────────────────────────────────────────────────
+   * Le cabinet d'avocats dans Claude (post du 30/12/2026 « Recherche de jurisprudence, relecture de
+   * contrats, premier jet de conclusions : des heures sur chaque dossier », lien av1, mot clé AVOCAT) :
+   * 5 pôles, 20 agents, 40 ressources, la fiche du cabinet et la méthode pour le secret professionnel.
+   * Même schéma que le service paie : démo de La Centrale sur la page merci. Formulaire : entreprise
+   * obligatoire, sans horizon.
+   * ──────────────────────────────────────────────────────────── */
+  "cabinet-avocats-claude": {
+    slug: "cabinet-avocats-claude",
+    badge: "RESSOURCE GRATUITE",
+    titre: "Votre cabinet d'avocats dans Claude\u00a0: <accent>5\u00a0pôles, 20\u00a0agents.</accent>",
+    sousTitre:
+      "Pour les avocats, les juristes et les dirigeants de cabinets. Recherche juridique, contrats, contentieux, conseil et veille, relation client\u00a0: 10\u00a0agents à installer dans Claude, 12\u00a0prompts, 5\u00a0routines, 3\u00a0workflows, la fiche du cabinet et la méthode pour le secret professionnel. Des agents qui lisent les codes, le Journal officiel et la jurisprudence, avec le lien de chaque décision.",
+    resourceCard: {
+      titre: "Le cabinet d'avocats dans Claude\u00a0: 5\u00a0pôles, 20\u00a0agents, 40\u00a0ressources",
+      description: "10\u00a0agents prêts à installer, 12\u00a0prompts, 5\u00a0routines, 3\u00a0workflows, la fiche du cabinet et la méthode pour masquer les données des clients avant l'envoi.",
+      meta: "Lecture estimée\u00a0: 10\u00a0minutes",
+    },
+    pills: ["10\u00a0agents prêts à installer", "12\u00a0prompts, 5\u00a0routines, 3\u00a0workflows", "La méthode pour le secret professionnel", "Démo de La Centrale, 100\u00a0% gratuite"],
+    urlRessource: "/g/cabinet-avocats-claude",
+    style: "modal",
+    cta: "Recevoir les 40\u00a0ressources",
+    signature: "Espoir Mwami · Althoce",
+    merci: {
+      titre: "Vos 40\u00a0ressources sont dans votre boîte mail.",
+      agenda: "demo-centrale",
+      ctaTitre: "Voir La Centrale, notre plateforme d'agents IA souveraine, en démo\u00a0?",
+      ctaTexte:
+        "30\u00a0minutes en visio\u00a0: les agents qui rangent les pièces, établissent les bordereaux et suivent les délais dans vos outils, avec les dossiers de vos clients hébergés en France ou chez vous. Sans engagement.",
+    },
+  },
+  /* ─────────────────────────────────────────────────────────────
    * Ancienne ressource Claude dans Silae (post du 17/12 retiré par Espoir le 18/12, remplacée par
    * le service paie le 19/12). /r/claude-silae et /g/claude-silae redirigent vers la ressource paie
    * (next.config.mjs). L'entrée reste pour les inscrits du 17 et du 18/12 : leurs emails (relance J+2)
