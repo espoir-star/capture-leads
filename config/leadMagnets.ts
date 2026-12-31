@@ -224,6 +224,15 @@ export const LEAD_MAGNETS = {
     legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
     form: { entrepriseRequise: true, sansHorizon: true },
   },
+  "cabinet-avocats-claude": {
+    slug: "cabinet-avocats-claude", resource: "cabinet-avocats-claude",
+    brevoListId: 40, brevoListName: "LM - Le cabinet d'avocats dans Claude",
+    vertical: "LEGAL", subsector: null,
+    note: "TODO sous-secteur : la taxonomie n'a pas encore de sous-secteur pour les avocats. Liste 40 et champs MG_*_40 créés le 31/12/2026. Post du 30/12 « Recherche de jurisprudence, relecture de contrats, premier jet de conclusions : des heures sur chaque dossier » (5 pôles, 20 agents, 40 ressources, mot clé AVOCAT) : avocats, juristes, dirigeants de cabinets. Formulaire comme les dernières ressources : entreprise obligatoire, sans horizon.",
+    sequence: "guide-cabinet-avocats-v1",
+    legacy: { automationId: 0, deliveryTemplateId: 0, followupTemplateIds: [] },
+    form: { entrepriseRequise: true, sansHorizon: true },
+  },
   "claude-silae": {
     slug: "claude-silae", resource: "claude-silae",
     brevoListId: 36, brevoListName: "LM - Claude dans Silae",

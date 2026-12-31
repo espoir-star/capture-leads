@@ -220,6 +220,15 @@ export const SHORT_LINKS: Readonly<Record<string, ShortLink>> = {
     // 25 ressources, mot clé CONSEIL), publié par Espoir le 25/12/2026.
     utm_content: "LI_EC_20261225_01",
   },
+  av1: {
+    slug: "cabinet-avocats-claude",
+    utm_source: "linkedin",
+    utm_medium: "organic",
+    utm_campaign: "cabinet_avocats_claude",
+    // Post « Recherche de jurisprudence, relecture de contrats, premier jet de conclusions » (5 pôles,
+    // 20 agents, 40 ressources, mot clé AVOCAT), publié par Espoir le 30/12/2026.
+    utm_content: "LI_AV_20261230_01",
+  },
   ao1: {
     slug: "10-prompts-appels-offres",
     utm_source: "linkedin",
